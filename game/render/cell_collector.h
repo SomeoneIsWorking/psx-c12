@@ -7,8 +7,8 @@
 
 #pragma once
 
+#include "draw_distance.h"
 #include "render/cell_output.h"
-#include "render/draw_distance.h"
 
 #include <array>
 #include <cstdint>
@@ -23,7 +23,7 @@ bool fitsGteInput(std::int32_t relative);
 
 class CellCollector {
 public:
-  CellCollector(Core &core, const DrawDistance &distance, CellOutput &output, std::uint32_t capacity);
+  CellCollector(Core &core, const psx::game::DrawDistance &distance, CellOutput &output, std::uint32_t capacity);
 
   // Collects for the camera object at `camera`; the guest's own return pair is left in v0 and v1.
   void run(std::uint32_t camera);
@@ -69,7 +69,7 @@ private:
   void finish();
 
   Core &core_;
-  DrawDistance distance_;
+  psx::game::DrawDistance distance_;
   CellOutput &output_;
   std::uint32_t capacity_;
 

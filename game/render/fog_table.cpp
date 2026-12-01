@@ -22,7 +22,7 @@ constexpr std::uint32_t kByteTableOffset = 8;
 constexpr std::size_t kDepthIndexCount = 0x400;
 
 // The source followed by zeros, stretched by the increase, long enough to index any depth.
-template <typename T> std::vector<T> stretch(std::span<const T> source, const DrawDistance &distance) {
+template <typename T> std::vector<T> stretch(std::span<const T> source, const psx::game::DrawDistance &distance) {
   if (source.empty()) {
     return {};
   }
@@ -43,11 +43,11 @@ template <typename T> T entry(const std::vector<T> &table, std::uint32_t index) 
 
 FogTables::FogTables(std::span<const std::uint16_t> shade,
                      std::span<const std::uint8_t> depthByte,
-                     const DrawDistance &distance)
+                     const psx::game::DrawDistance &distance)
     : shade_(stretch(shade, distance)), depthByte_(stretch(depthByte, distance)) {
 }
 
-FogTables FogTables::load(Core &core, bool paged, const DrawDistance &distance) {
+FogTables FogTables::load(Core &core, bool paged, const psx::game::DrawDistance &distance) {
   const std::uint32_t byteTable = core.mem_r32(kWorldShadeTablesAddress + kByteTableOffset);
   const std::uint32_t shadeTable = core.mem_r32(kWorldShadeTablesAddress + kShadeTableOffset);
   const std::uint32_t entries = core.mem_r16(kWorldShadeTablesAddress + kEntryCountOffset) + kPaddingEntries;

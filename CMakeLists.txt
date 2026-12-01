@@ -37,7 +37,6 @@ if(C12_BUILD_RUNTIME)
     game/frontend/publisher_card_skip.cpp
     game/render/cell_collector.cpp
     game/render/cell_output.cpp
-    game/render/draw_distance.cpp
     game/render/fog_table.cpp
     game/render/view_frustum.cpp
     game/render/visor_frame.cpp

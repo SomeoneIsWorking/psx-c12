@@ -1,6 +1,6 @@
 #include "title/enhancements.h"
 
-#include "render/draw_distance.h"
+#include "enhancement_gate.h"
 
 #include <array>
 
@@ -13,7 +13,7 @@ psx::config::Var<long> cvDrawDistance("PSXPORT_C12_DRAW_DISTANCE", kDrawDistance
 const psx::config::Registration kRegistration{cvWidescreen, cvDrawDistance};
 
 const std::array<psx::game::TitleIntSetting, 1> kTitleIntSettings{{
-    {"draw_distance", "Draw Distance", "%", &cvDrawDistance, kDrawDistanceRange},
+    {"draw_distance", "Draw Distance", "%", &cvDrawDistance, psx::game::kDrawDistanceRange},
 }};
 
 } // namespace
@@ -22,8 +22,8 @@ psx::config::Var<bool> &widescreenCvar() {
   return cvWidescreen;
 }
 
-psx::config::Var<long> &drawDistanceCvar() {
-  return cvDrawDistance;
+psx::game::DrawDistance currentDrawDistance() {
+  return psx::game::DrawDistance(psx::config::enh_int(cvDrawDistance));
 }
 
 std::span<const psx::game::TitleIntSetting> titleIntSettings() {

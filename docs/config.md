@@ -12,7 +12,7 @@ in `external/psxport/docs/config.md`.
 
 ## Draw distance
 
-`c12::DrawDistance` (`game/render/draw_distance.h`) is the one place the percentage turns into a scale
+`psx::game::DrawDistance` (psxport `runtime/psx/game/draw_distance.h`, read through `c12::currentDrawDistance`) is the one place the percentage turns into a scale
 factor, `retail * (100 + percent) / 100`. Everything the world pass culls or fades by scales through it:
 
 - the view frustum footprint the visible-cell collector walks (`game/render/cell_collector.cpp`), and the

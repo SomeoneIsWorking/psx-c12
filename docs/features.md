@@ -46,7 +46,7 @@ Title hops only. Each row is where C-12 joins a psxport feature hop (`psxport F-
 | hop | owner |
 |---|---|
 | 1 | `game/title/enhancements.cpp:titleIntSettings` — the stepped `PSXPORT_C12_DRAW_DISTANCE` menu row |
-| 2 | `game/render/draw_distance.h:DrawDistance` — the one percent-to-scale rule |
+| 2 | psxport `runtime/psx/game/draw_distance.h:DrawDistance` — the one percent-to-scale rule |
 | 3 | `game/render/cell_collector.cpp:collectVisibleCells` — `FUN_800684C0`, retail buffer plus the host list |
 | 4 | `game/render/world_mesh_pass.cpp:drawWorldMeshPass` — draws the host list with the scaled far clip |
 | 5 | `game/render/fog_table.cpp:FogTables` — fade tables stretched by the same scale |

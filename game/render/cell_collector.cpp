@@ -1,6 +1,7 @@
 #include "render/cell_collector.h"
 
 #include "runtime/session.h"
+#include "title/enhancements.h"
 
 #include "core.h"
 #include "facts/title_facts.h"
@@ -131,7 +132,10 @@ bool fitsGteInput(std::int32_t relative) {
   return relative >= std::numeric_limits<std::int16_t>::min() && relative <= std::numeric_limits<std::int16_t>::max();
 }
 
-CellCollector::CellCollector(Core &core, const DrawDistance &distance, CellOutput &output, std::uint32_t capacity)
+CellCollector::CellCollector(Core &core,
+                             const psx::game::DrawDistance &distance,
+                             CellOutput &output,
+                             std::uint32_t capacity)
     : core_(core), distance_(distance), output_(output), capacity_(capacity) {
 }
 
@@ -533,7 +537,7 @@ void installCellCollectorOverride(Game &game) {
 
 void collectVisibleCells(Core *host) {
   Core &core = *host;
-  const DrawDistance distance = currentDrawDistance();
+  const psx::game::DrawDistance distance = currentDrawDistance();
   const std::uint32_t camera = core.r[kA0];
   const std::uint32_t capacity = core.r[kA1];
   const std::uint32_t slots = core.r[kA2];
@@ -552,7 +556,7 @@ void collectVisibleCells(Core *host) {
     visibility.publish(extended.release());
   }
   GuestCellOutput retail(core, {slots, capacity});
-  CellCollector(core, DrawDistance(0), retail, capacity).run(camera);
+  CellCollector(core, psx::game::DrawDistance(0), retail, capacity).run(camera);
 }
 
 } // namespace c12
