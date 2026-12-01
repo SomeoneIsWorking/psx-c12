@@ -1,6 +1,7 @@
 #pragma once
 
 #include "config_var.h"
+#include "draw_distance.h"
 #include "title_settings.h"
 
 #include <span>
@@ -8,8 +9,12 @@
 namespace c12 {
 
 // pc_enh knobs; read them through psx::config::enh / enh_int so comparison runs suppress them.
-psx::config::Var<bool> &widescreenCvar();  // PSXPORT_C12_WIDESCREEN
-psx::config::Var<long> &drawDistanceCvar(); // PSXPORT_C12_DRAW_DISTANCE: percent increase, 0 is retail
+psx::config::Var<bool> &widescreenCvar(); // PSXPORT_C12_WIDESCREEN
+
+inline constexpr long kDrawDistanceDefaultPercent = 50;
+
+// PSXPORT_C12_DRAW_DISTANCE, the percent increase; zero in a comparison run.
+psx::game::DrawDistance currentDrawDistance();
 
 // The integer settings the title offers in the settings menu.
 std::span<const psx::game::TitleIntSetting> titleIntSettings();

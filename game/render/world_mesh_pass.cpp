@@ -8,9 +8,9 @@
 #include "guest_widescreen_projection.h"
 #include "native_dispatch.h"
 #include "render/cell_output.h"
-#include "render/draw_distance.h"
 #include "render/fog_table.h"
 #include "runtime/session.h"
+#include "title/enhancements.h"
 
 #include <lucent/log.h>
 
@@ -124,7 +124,7 @@ enum class Step : std::uint8_t { Accept, Reject, Stop };
 
 class WorldMeshPass {
 public:
-  WorldMeshPass(Core &core, std::int32_t margin, const DrawDistance &distance)
+  WorldMeshPass(Core &core, std::int32_t margin, const psx::game::DrawDistance &distance)
       : core_(core), margin_(margin), distance_(distance) {
   }
 
@@ -161,7 +161,7 @@ private:
 
   Core &core_;
   std::int32_t margin_;
-  DrawDistance distance_;
+  psx::game::DrawDistance distance_;
 
   std::uint32_t header_ = kWorldHeaderAddress;
   std::uint32_t verts_ = 0;

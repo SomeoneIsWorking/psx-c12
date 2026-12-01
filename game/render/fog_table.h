@@ -6,7 +6,7 @@
 
 #pragma once
 
-#include "render/draw_distance.h"
+#include "draw_distance.h"
 
 #include <cstdint>
 #include <span>
@@ -22,10 +22,10 @@ public:
   // `shade` and `depthByte` are the guest's tables; each entry lands `distance` farther out.
   FogTables(std::span<const std::uint16_t> shade,
             std::span<const std::uint8_t> depthByte,
-            const DrawDistance &distance);
+            const psx::game::DrawDistance &distance);
 
   // Reads the guest's current tables; the depth bytes only when the level pages its palettes.
-  static FogTables load(Core &core, bool paged, const DrawDistance &distance);
+  static FogTables load(Core &core, bool paged, const psx::game::DrawDistance &distance);
 
   // Zero past the table.
   std::uint16_t shade(std::uint32_t index) const;
