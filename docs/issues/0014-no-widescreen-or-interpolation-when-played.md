@@ -1,10 +1,11 @@
 ---
 id: 0014
 title: No widescreen or interpolation when the user played it
-status: open
+status: investigating
 symptom: the user saw neither widening nor 60 fps interpolation in the player build
 state_items: [S008, S010]
 tags: [widescreen, interpolation, user-report]
+updated: 2026-12-05
 created: 2026-12-05
 ---
 
@@ -18,3 +19,11 @@ settings) shows neither, reproduce it as the player starts the game, and fix it;
 
 ## Transcripts (checked 2026-12-05)
 The report is from today; no fix and no later user word yet. Stays open.
+
+## Cause found (2026-12-05)
+
+`tools/run.py` launched `build/player/c12_port` while the player build writes `build/player/bin/c12_port`, so `./run.sh`
+built a fresh binary and then ran a stale one from the old layout (dated 2026-11-13, before this title's widescreen
+and interpolation work). psxport's `port.launcher.build_product` now returns the program it built and every title's
+launcher passes that to `exec_product`; the launcher resolves `build/player/bin/c12_port`. Open until the
+player's next run shows widening and in-betweens.

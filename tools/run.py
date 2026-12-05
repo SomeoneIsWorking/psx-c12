@@ -37,13 +37,13 @@ def launch(disc: str | None, prepare_only: bool) -> None:
         raise ToolError(str(error)) from error
     launcher.preflight()
     executable = provision(launcher.build_discdump(ROOT, os.environ), config.disc)
-    build = launcher.build_product(ROOT, "c12_port", os.environ)
+    program = launcher.build_product(ROOT, "c12_port", os.environ)
     if prepare_only:
         launcher.say("C-12 is built and ready.")
         return
     env = player_environment(os.environ, product="c12")
     env.setdefault(DISC_VARIABLE, str(config.disc))
-    launcher.exec_product(build / "c12_port", [str(executable)], env, ROOT)
+    launcher.exec_product(program, [str(executable)], env, ROOT)
 
 
 def main(argv: Sequence[str] | None = None) -> int:
