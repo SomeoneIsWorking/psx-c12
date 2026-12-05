@@ -18,3 +18,6 @@ present shows with `PSXPORT_FPS60=0`, so interpolation is not the cause.
 ## Next
 Read which draw the bright frame comes from: the fade's owner (the briefing's fade level against the record sealed at
 that fence) and whether the record the presenter shows at 1390 is one the guest drew at full brightness.
+
+## Transcripts (checked 2026-12-05)
+The 2026-11-17 C-12 pass listed this as still open and not looked at; no user report and no fix since. Stays open.

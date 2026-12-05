@@ -31,3 +31,8 @@ was letterboxed and every in-between full screen).
   as the later tick; a scripted switch that keeps the source matrix, or an in-level teleport, blends across the jump.
 - An animation clock that wraps or changes track draws the later tick's pose for that in-between.
 - The front-end divergence at frame 36 is not traced.
+
+## Transcripts (checked 2026-12-05)
+The 2026-11-17 C-12 pass tried a camera-cut check; it reported 0 of 1,790 camera draws unpaired (briefing included),
+so it never fired, and was reverted unlanded. No user report on cuts; the user's 2026-12-05 report of no visible
+interpolation is issue 0014. Stays open.
