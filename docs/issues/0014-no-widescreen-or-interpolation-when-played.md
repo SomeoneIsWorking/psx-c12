@@ -15,3 +15,6 @@ User, 2026-12-05, Fedora session (device of the play not stated): "[quote remove
 `docs/project-state.md` rows S008 and S010 claim partial widescreen and interpolation. The user's play outranks those
 measurements: find why the player's build (the launcher's `build/player`, the installed shortcut, the player's own
 settings) shows neither, reproduce it as the player starts the game, and fix it; then correct the state rows.
+
+## Transcripts (checked 2026-12-05)
+The report is from today; no fix and no later user word yet. Stays open.

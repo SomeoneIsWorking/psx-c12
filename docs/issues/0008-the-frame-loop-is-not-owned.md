@@ -49,3 +49,7 @@ raises, 1165 handler deliveries.
 - The loop's skip branch (no wait when two VBlanks already passed) can only be taken when an iteration spans a turn
   that ran out without a wait: the VBlank counter moves at commits, never inside a turn.
 - No console-oracle comparison of the 30 Hz cadence or of the skip branch.
+
+## Transcripts (checked 2026-12-05)
+No user report and no later agent work on C-12's frame loop after 2026-10-28; the 2026-11-17 C-12 pass confirmed the
+loop's `VSync(2)` 30 fps logic and left the loop body unowned. Stays open.
