@@ -1,3 +1,10 @@
+---
+id: 0007-briefing-skip-issues-setloc-into-the-lead-in
+title: Skipping the briefing issues a Setloc into the lead-in
+status: resolved
+created: 2026-10-28
+---
+
 # 0007 — Skipping the briefing issues a Setloc into the lead-in
 
 Status: fixed (2026-10-28). Owner: psxport `runtime/psx/cd/cdc_native.cpp` (`CdController::getlocL`), psxport issue 0190.

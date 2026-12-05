@@ -1,3 +1,10 @@
+---
+id: 0008-the-frame-loop-is-not-owned
+title: The frame loop is not owned
+status: open
+created: 2026-10-28
+---
+
 # 0008 — The frame loop is not owned
 
 Status: open, cadence owned (2026-10-28). Owner: `game/frame/frame_driver.cpp:FrameDriver::stepFrame`.

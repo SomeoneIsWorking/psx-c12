@@ -1,3 +1,10 @@
+---
+id: 0003-startup-cd-reads-never-complete-retry-cycle
+title: C-12 startup stock-libcd reads never complete; the title pumps a 60-field retry cycle
+status: resolved
+created: 2026-09-14
+---
+
 # C-12 startup stock-libcd reads never complete; the title pumps a 60-field retry cycle
 
 - status: resolved 2026-10-01

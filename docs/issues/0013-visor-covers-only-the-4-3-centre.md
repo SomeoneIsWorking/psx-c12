@@ -1,3 +1,10 @@
+---
+id: 0013-visor-covers-only-the-4-3-centre
+title: The visor covers only the 4:3 centre at 16:9
+status: resolved
+created: 2026-11-17
+---
+
 # 0013 — The visor covers only the 4:3 centre at 16:9
 
 Status: fixed (2026-11-17). Owners: psxport `RecordPlanner`/`record.frag` (a displayed-buffer read) and

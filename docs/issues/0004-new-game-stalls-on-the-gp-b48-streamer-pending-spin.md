@@ -4,6 +4,7 @@ title: NEW GAME stalls on FUN_800582CC's spin while the streamer pending counter
 status: resolved
 labels: [blocker, loading, gameplay]
 resolved: 2026-10-04
+created: 2026-10-08
 ---
 
 **RESOLVED 2026-10-04 at the CD completion seam.** `0x800F0758` is this title's CD command-queue

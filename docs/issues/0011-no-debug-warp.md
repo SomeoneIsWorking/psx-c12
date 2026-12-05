@@ -1,3 +1,10 @@
+---
+id: 0011-no-debug-warp
+title: C-12 has no debug warp
+status: resolved
+created: 2026-11-03
+---
+
 # 0011 — C-12 has no debug warp
 
 Status: fixed (2026-11-17). Owner: `game/debug/mission_warp.*` (`MissionWarp`), `game/debug/debug_menu.*`.

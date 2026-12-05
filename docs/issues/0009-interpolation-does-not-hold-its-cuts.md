@@ -1,3 +1,10 @@
+---
+id: 0009-interpolation-does-not-hold-its-cuts
+title: 60 fps interpolation does not hold its cuts
+status: open
+created: 2026-10-29
+---
+
 # 0009 — 60 fps interpolation does not hold its cuts
 
 Status: open (2026-10-29, narrowed 2026-11-15). Owner: `game/replay/draw_replay.h:c12::DrawReplay`.
