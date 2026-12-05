@@ -1,3 +1,10 @@
+---
+id: 0010-save-point-stays-on-accessing-memory-card
+title: A save point stays on "Accessing MEMORY CARD - please wait"
+status: resolved
+created: 2026-11-03
+---
+
 # 0010 — A save point stays on "Accessing MEMORY CARD - please wait"
 
 Status: fixed (2026-11-03). Owner: psxport `runtime/psx/host/title_session.cpp:bindPerCoreDevices` (the BIOS

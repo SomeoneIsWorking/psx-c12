@@ -1,3 +1,10 @@
+---
+id: 0005-machine-never-installed-the-declared-render-path
+title: c12::Machine never installed the title's render path
+status: resolved
+created: 2026-10-09
+---
+
 # `c12::Machine` never installed the title's render path
 
 - status: resolved 2026-10-09

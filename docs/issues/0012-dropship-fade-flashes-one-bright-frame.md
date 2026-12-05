@@ -1,3 +1,10 @@
+---
+id: 0012-dropship-fade-flashes-one-bright-frame
+title: The dropship sequence's fade to black shows one bright frame
+status: open
+created: 2026-11-15
+---
+
 # 0012 — The dropship sequence's fade to black shows one bright frame
 
 Status: open (2026-11-15). Owner: not traced.

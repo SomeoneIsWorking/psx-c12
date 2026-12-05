@@ -1,3 +1,10 @@
+---
+id: 0006-boot-presents-miss-one-vsync-in-eight
+title: Boot presents miss one vsync in eight on a quiet host
+status: resolved
+created: 2026-10-27
+---
+
 # 0006 — Boot presents miss one vsync in eight on a quiet host
 
 Status: fixed (2026-10-28). Owner: `game/runtime/runtime.cpp` (the stock libcd binding); facts in

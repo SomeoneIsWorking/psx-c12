@@ -1,3 +1,10 @@
+---
+id: 0001-addresses-from-the-decomp-symbol-map
+title: Guest addresses from the decomp symbol map
+status: planned
+created: 2026-11-15
+---
+
 # 0001 — Guest addresses from the decomp symbol map
 
 C-12's decomp is `external/c12-decomp` (MIT, ours); its symbol map is `config/symbols/scus_946.66.txt`, splat

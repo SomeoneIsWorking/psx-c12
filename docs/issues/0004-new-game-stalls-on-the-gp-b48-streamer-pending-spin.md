@@ -4,6 +4,7 @@ title: NEW GAME stalls on FUN_800582CC's spin while the streamer pending counter
 status: resolved
 labels: [blocker, loading, gameplay]
 resolved: 2026-10-04
+created: 2026-10-08
 ---
 
 **RESOLVED 2026-10-04 at the CD completion seam.** `0x800F0758` is this title's CD command-queue
@@ -19,7 +20,7 @@ would have delivered. Measured before → after: depth 4 read 0 write 4 state 0 
 read 3 write 4 state 2 (the full-console reference's own values), master 6→2 black → master 6→3 with
 the guest's story page and a rendered mission briefing. Two attributions below are withdrawn: the
 `0x800B47E8` write site was `Core::pc`, i.e. the translated block's start and not the storing
-instruction; and the "[quote removed]" scan used the game's `gp` alone while
+instruction; and the "no store to `0x800F1B40..0x800F1B50`" scan used the game's `gp` alone while
 libcd uses `0x800F0000`. The text below is kept as the record of how it was narrowed.
 
 `X` on NEW GAME reaches master `0x800F1B40` 6→2 with request `0x800F1B44=5` and stays there for
