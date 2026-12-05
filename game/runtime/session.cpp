@@ -17,4 +17,8 @@ VisorFrame &visorFrame(Core &core) {
   return static_cast<Session &>(*core.game->sessionState).visorFrame;
 }
 
+CinemaSkip &cinemaSkip(Core &core) {
+  return static_cast<Session &>(*core.game->sessionState).cinemaSkip;
+}
+
 } // namespace c12

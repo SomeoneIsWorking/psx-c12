@@ -2,6 +2,7 @@
 
 #pragma once
 
+#include "cinema/cinema_skip.h"
 #include "game_runtime.h"
 #include "render/cell_output.h"
 #include "render/visor_frame.h"
@@ -16,11 +17,13 @@ public:
   WorldVisibility visibility;
   DrawReplay drawReplay;
   VisorFrame visorFrame;
+  CinemaSkip cinemaSkip;
 };
 
 // The world visibility and the draw replay of the Game `core` belongs to.
 WorldVisibility &worldVisibility(Core &core);
 DrawReplay &drawReplay(Core &core);
 VisorFrame &visorFrame(Core &core);
+CinemaSkip &cinemaSkip(Core &core);
 
 } // namespace c12
