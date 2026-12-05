@@ -66,6 +66,17 @@ inline constexpr std::uint32_t kFrontEndCardButtonsFrom = 0x96u;
 inline constexpr std::uint32_t kPressedButtonsAddress = 0x800F0664u;
 inline constexpr std::uint32_t kConfirmButtons = 0x1020u;
 
+// Pad_Scan, the active cinema (gp+0xA70, 0 when none) and the control table (gp+0x154): a pointer per action to its
+// button record, Pause at +0x20 and the cinema skip at +0x28. A record's flags (u16) have bit 1 while the button is
+// down.
+inline constexpr std::uint32_t kPadScanAddress = 0x80043DECu;
+inline constexpr std::uint32_t kActiveCinemaAddress = 0x800F0680u;
+inline constexpr std::uint32_t kControlTableAddress = 0x800EFD64u;
+inline constexpr std::uint32_t kControlPauseAction = 0x20u;
+inline constexpr std::uint32_t kControlSkipAction = 0x28u;
+inline constexpr std::uint32_t kButtonFlags = 0x6u;
+inline constexpr std::uint16_t kButtonDown = 0x2u;
+
 // The level table: one record per mission, its module file name (a string pointer) first and the mission
 // Mission_Advance loads next (u16); Mission_Advance wraps past the last. NEW GAME loads kFirstMission; 0 and 1 are
 // TI.LVB records that name themselves next.

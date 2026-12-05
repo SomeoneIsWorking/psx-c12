@@ -1,6 +1,7 @@
 #include "runtime/runtime.h"
 
 #include "cd/cd_command_completion.h"
+#include "cinema/cinema_skip.h"
 #include "facts/title_facts.h"
 #include "frame/frame_driver.h"
 #include "render/cell_collector.h"
@@ -35,6 +36,7 @@ void Runtime::registerOverrides(Game &game) {
   installCellCollectorOverride(game);
   installWorldMeshPassOverride(game);
   VisorFrame::registerOverrides(game);
+  CinemaSkip::registerOverrides(game);
   DrawReplay::registerOverrides(game);
 }
 

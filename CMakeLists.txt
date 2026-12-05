@@ -32,6 +32,7 @@ if(C12_BUILD_RUNTIME)
     game/cd/cd_command_completion.cpp
     game/debug/debug_menu.cpp
     game/debug/mission_warp.cpp
+    game/cinema/cinema_skip.cpp
     game/frame/frame_driver.cpp
     game/frame/vsync_continuation.cpp
     game/frontend/publisher_card_skip.cpp
