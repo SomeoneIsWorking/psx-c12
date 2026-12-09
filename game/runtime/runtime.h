@@ -19,6 +19,10 @@ public:
   std::optional<psx::gpu::PacketPoolExtent> packetPool(Core &core) const override;
   const psx::present::GuestWidescreenProjection *guestWidescreenProjection() const override;
   void reportRun(Core &core) const override;
+  const psx::game::HostIdentity *hostIdentity() const override;
+  bool autosaves() const override {
+    return true;
+  }
   bool interpolates() const override {
     return true;
   }

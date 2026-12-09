@@ -103,3 +103,24 @@ Constraints and non-goals:
 - No detached debug free-fly camera; cutscenes and scripted shots stay as authored.
 
 Related state: S023.
+
+## G005 — Autosave and Continue
+
+C-12 asks to save before each chapter's first mission and otherwise saves only at terminals in the
+missions. The chapter prompt becomes an autosave, and the title menu leads with Continue.
+
+Why it matters: a player should not lose a chapter to a skipped prompt or a missing card, and
+should be one press from where they stopped.
+
+Success conditions:
+
+- At a chapter save point the game saves through its own save routine with no prompt, the autosave
+  icon shows, and the save is kept as a host copy; the newest copy plus three backups rotate through
+  psxport's one owner, and the menu can restore a backup.
+- A save the player makes on the card is never overwritten or touched by the autosave, and is kept as
+  a copy too, so Continue loads whichever is newest.
+- With a save held, the title menu leads with CONTINUE, selected, and it loads that save the way the
+  game's own LOAD GAME does.
+- It is a saved setting (default on), off under oracle comparison; off shows the retail prompt.
+
+Related state: S024.

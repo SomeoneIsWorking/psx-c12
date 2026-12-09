@@ -10,6 +10,7 @@
 #include "render/visor_frame.h"
 #include "render/world_mesh_pass.h"
 #include "runtime/session.h"
+#include "save/stage_autosave.h"
 #include "title/enhancements.h"
 
 #include "core.h"
@@ -18,6 +19,12 @@
 #include <lucent/log.h>
 
 namespace c12 {
+namespace {
+
+// The card, its autosave copies and the settings live in the OS user-data folder under this name.
+constexpr psx::game::HostIdentity kHostIdentity{.userDataName = "c12"};
+
+} // namespace
 
 // CdRead lands at once and CdReadSync finds nothing left, so no load waits in CdReady; CdReadySync is the
 // title's own completion owner (cd_command_completion).
@@ -40,6 +47,7 @@ void Runtime::registerOverrides(Game &game) {
   CinemaSkip::registerOverrides(game);
   StickCamera::registerOverrides(game);
   DrawReplay::registerOverrides(game);
+  StageAutosave::registerOverrides(game);
 }
 
 psx::present::ReplayFrame *Runtime::replayFrame(Core &core) {
@@ -73,6 +81,10 @@ void Runtime::reportRun(Core &core) const {
   }
   lucent::info(
       "c12.fields", "presented {} field(s) across {} guest VSync boundar(ies)", driver->fields(), driver->boundaries());
+}
+
+const psx::game::HostIdentity *Runtime::hostIdentity() const {
+  return &kHostIdentity;
 }
 
 std::span<const psx::game::TitleIntSetting> Runtime::titleIntSettings() const {

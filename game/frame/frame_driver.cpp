@@ -2,6 +2,7 @@
 
 #include "frame/vsync_continuation.h"
 #include "frontend/publisher_card_skip.h"
+#include "runtime/session.h"
 
 #include "core.h"
 #include "game.h"
@@ -21,6 +22,7 @@ void FrameDriver::stepFrame(Core &core, std::uint32_t frame) {
   psx::frame::LogicFrame::begin(game_, frame);
   warp_.apply(core);
   PublisherCardSkip::apply(core);
+  stageAutosave(core).frameStart(core);
 
   auto &executor = core.executor();
   const auto result = executor.executeUntilExit(core.pc, psx::cpu::ExecutionBudget::untilFieldEdge(core));
