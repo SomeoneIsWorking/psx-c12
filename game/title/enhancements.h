@@ -13,6 +13,9 @@ psx::config::Var<bool> &widescreenCvar(); // PSXPORT_C12_WIDESCREEN
 
 inline constexpr long kDrawDistanceDefaultPercent = 50;
 
+// PSXPORT_C12_RIGHT_STICK_CAMERA, 1 when the right stick drives the follow camera's manual orbit; 0 in a comparison run.
+bool rightStickCameraOn();
+
 // PSXPORT_C12_DRAW_DISTANCE, the percent increase; zero in a comparison run.
 psx::game::DrawDistance currentDrawDistance();
 

@@ -9,6 +9,7 @@ in `external/psxport/docs/config.md`.
 | --- | --- | --- |
 | `PSXPORT_C12_WIDESCREEN` | on | A 16:9 canvas that shows more world, not a stretch (`c12::WidescreenPolicy`). Persistable. |
 | `PSXPORT_C12_DRAW_DISTANCE` | 50 | The INCREASE of the world draw distance and its fog, in percent. 0 is the retail distance, 100 doubles it, 1000 is eleven times. Range 0..1000 in steps of 25; an off-grid value snaps to the nearest step. Persistable. |
+| `PSXPORT_C12_RIGHT_STICK_CAMERA` | off | The host right stick drives the follow camera's own manual orbit (`c12::StickCamera`, retail's `Camera_ManualInput` tail). Persistable, in-game menu Display row. |
 
 ## Draw distance
 
