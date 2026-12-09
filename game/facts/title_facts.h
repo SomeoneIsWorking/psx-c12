@@ -213,4 +213,51 @@ inline constexpr std::uint32_t kFogStartAddress = 0x800F923Cu;
 inline constexpr std::uint32_t kFogEndAddress = 0x800F9240u;
 inline constexpr std::uint32_t kFogBiasAddress = 0x800F1588u;
 
+// Saving (c12-decomp docs/saving.md). Mission_Load runs Mission_SavePrompt(point) before a mission whose level record
+// names a save point (+0x3A), unless a load restores it. Save_BuildImage fills the save context's file buffer (+4,
+// 0x3980 bytes from Heap_Alloc) with the 0x208-byte card header and the 0x170C-byte game state; Card_SyncResult(func,
+// result) takes each finished card call, func 4 the write of the 0x1980-byte file from the write buffer (+8).
+inline constexpr std::uint32_t kSavePromptAddress = 0x8005D438u;
+inline constexpr std::uint32_t kSaveBuildImageAddress = 0x8005B134u;
+inline constexpr std::uint32_t kSaveFreeBuffersAddress = 0x8005ADD8u;
+inline constexpr std::uint32_t kCardSyncResultAddress = 0x8005AEA4u;
+inline constexpr std::uint32_t kHeapAllocAddress = 0x8009BC40u;
+inline constexpr std::uint32_t kHeapFreeAddress = 0x8009BC88u;
+inline constexpr std::uint32_t kSaveContextNameAddress = 0x800BE0CCu;
+inline constexpr std::uint32_t kSaveContextAddress = 0x800F05E8u;      // gp+0x9D8, 0 while no card screen is open
+inline constexpr std::uint32_t kSavePromptActiveAddress = 0x800EFEBCu; // gp+0x2AC: a mission-start save
+inline constexpr std::uint32_t kSavePromptPointAddress = 0x800EFEB8u;  // gp+0x2A8: the save point's name index
+inline constexpr std::uint32_t kSaveContextBytes = 0x534u;
+inline constexpr std::uint32_t kSaveContextFileBuffer = 0x4u;
+inline constexpr std::uint32_t kSaveContextWriteBuffer = 0x8u;
+inline constexpr std::uint32_t kSaveContextBuffers = 0x14u; // +4 to +0x10: the four buffer words Save_FreeBuffers frees
+inline constexpr std::uint32_t kCardFuncWriteFile = 4u;
+inline constexpr std::uint32_t kSaveFileBytes = 0x1980u;
+inline constexpr std::uint32_t kSaveHeaderBytes = 0x208u;
+inline constexpr std::uint32_t kSaveHeaderSumBytes = 0x204u; // the header's byte sum is its word at +0x204
+inline constexpr std::uint32_t kSaveStateAddress = 0x800F5EA0u; // its byte sum after the first word is that word
+inline constexpr std::uint32_t kSaveStateBytes = 0x170Cu;
+// The state's mission word; a save made at a mission's start has its top bit set and restores no position.
+inline constexpr std::uint32_t kSaveStateMission = 0x14u;
+inline constexpr std::uint32_t kSaveStateMissionStart = 0x80000000u;
+// A loaded save: the card screen's load (0x8005AAD8) leaves the front end with scene state 7, which restores the state
+// (0x800597E8) before Mission_Load, and leave request 6; the front end waits in its LOAD GAME state 5 meanwhile.
+inline constexpr std::uint32_t kSceneStateLoadedGame = 7u;
+inline constexpr std::uint32_t kLeaveLoadedGame = 6u;
+inline constexpr std::uint32_t kFrontEndStateLoadGame = 5u;
+inline constexpr std::uint32_t kFrontEndStateMenu = 3u;
+// The front end's main menu (module + 0x3104): the cursor, ten items {text, next state, enabled} of 12 bytes from +4,
+// the item count at +0x7C. Retail holds LOAD GAME, NEW GAME, OPTIONS with the cursor on NEW GAME. Item text is an
+// index into the text table.
+inline constexpr std::uint32_t kFrontEndMainMenu = 0x3104u;
+inline constexpr std::uint32_t kMenuItems = 0x4u;
+inline constexpr std::uint32_t kMenuItemStride = 0xCu;
+inline constexpr std::uint32_t kMenuItemNext = 0x4u;
+inline constexpr std::uint32_t kMenuItemEnabled = 0x8u;
+inline constexpr std::uint32_t kMenuCount = 0x7Cu;
+inline constexpr std::uint32_t kMenuItemsMax = 10u;
+inline constexpr std::uint32_t kRetailMainMenuCount = 3u;
+inline constexpr std::uint32_t kLoadGameText = 0x157u;
+inline constexpr std::uint32_t kTextTableAddress = 0x800F1BC4u;
+
 } // namespace c12

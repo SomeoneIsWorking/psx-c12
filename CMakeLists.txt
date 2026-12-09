@@ -50,6 +50,7 @@ if(C12_BUILD_RUNTIME)
     game/replay/object_motion.cpp
     game/runtime/runtime.cpp
     game/runtime/session.cpp
+    game/save/stage_autosave.cpp
     game/title/enhancements.cpp
     game/widescreen/widescreen_policy.cpp
   )

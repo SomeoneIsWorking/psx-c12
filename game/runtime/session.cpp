@@ -21,4 +21,8 @@ CinemaSkip &cinemaSkip(Core &core) {
   return static_cast<Session &>(*core.game->sessionState).cinemaSkip;
 }
 
+StageAutosave &stageAutosave(Core &core) {
+  return static_cast<Session &>(*core.game->sessionState).stageAutosave;
+}
+
 } // namespace c12

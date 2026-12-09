@@ -66,3 +66,13 @@ Title hops only. Each row is where C-12 joins a psxport feature hop (`psxport F-
 | 1 | `game/title/enhancements.cpp:rightStickCameraOn` — the knob |
 | 2 | `game/camera/stick_camera.cpp:StickCamera::manualInputOverride` — `Camera_ManualInput`: host stick to the manual pitch/yaw targets, else the guest body |
 | 3 | guest `Camera_FollowAngles` (`0x80018124`) takes the targets; `CameraMotion` blends the camera matrix for the in-betweens |
+
+## F-SAVE
+
+| hop | joins | owner |
+|---|---|---|
+| 1 | psxport F-SAVE.4 | `game/runtime/runtime.cpp:c12::Runtime::autosaves` — the menu's backup rows; `StageAutosave::registerOverrides` makes `Game::cardAutosave` host-only |
+| 2 | | `game/frame/frame_driver.cpp:c12::FrameDriver::stepFrame` — `StageAutosave::frameStart` at each frame start: the prompt override follows `PSXPORT_C12_AUTOSAVE`, the front end's CONTINUE |
+| 3 | psxport F-SAVE.4 | `game/save/stage_autosave.cpp:StageAutosave::savePrompt` — `Mission_SavePrompt` (`0x8005D438`): `Save_BuildImage` into its own context, the image `keptBytes` with the icon, no prompt |
+| 4 | psxport F-SAVE.4 | `game/save/stage_autosave.cpp:StageAutosave::cardSyncResult` — `Card_SyncResult` (`0x8005AEA4`): a finished card write of the player's save kept without the icon |
+| 5 | | `game/save/stage_autosave.cpp:StageAutosave::offerContinue` / `continueNewest` — CONTINUE first and selected in the title menu while a copy passes its checksums; it puts the copy's state at `0x800F5EA0` and leaves the front end as the card load does (scene state 7) |

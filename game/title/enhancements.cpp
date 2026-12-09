@@ -11,7 +11,8 @@ psx::config::Var<bool> cvWidescreen("PSXPORT_C12_WIDESCREEN", true, psx::config:
 
 psx::config::Var<long> cvDrawDistance("PSXPORT_C12_DRAW_DISTANCE", kDrawDistanceDefaultPercent, psx::config::kSaved);
 psx::config::Var<long> cvRightStickCamera("PSXPORT_C12_RIGHT_STICK_CAMERA", 0, psx::config::kSaved);
-const psx::config::Registration kRegistration{cvWidescreen, cvDrawDistance, cvRightStickCamera};
+psx::config::Var<bool> cvAutosave("PSXPORT_C12_AUTOSAVE", true, psx::config::kSaved);
+const psx::config::Registration kRegistration{cvWidescreen, cvDrawDistance, cvRightStickCamera, cvAutosave};
 
 const std::array<const char *, 2> kOffOn{"Off", "On"};
 
@@ -29,6 +30,10 @@ const std::array<psx::game::TitleIntSetting, 2> kTitleIntSettings{{
 
 psx::config::Var<bool> &widescreenCvar() {
   return cvWidescreen;
+}
+
+bool autosaveOn() {
+  return psx::config::enh(cvAutosave);
 }
 
 bool rightStickCameraOn() {

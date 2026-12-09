@@ -7,6 +7,7 @@
 #include "render/cell_output.h"
 #include "render/visor_frame.h"
 #include "replay/draw_replay.h"
+#include "save/stage_autosave.h"
 
 class Core;
 
@@ -18,6 +19,7 @@ public:
   DrawReplay drawReplay;
   VisorFrame visorFrame;
   CinemaSkip cinemaSkip;
+  StageAutosave stageAutosave;
 };
 
 // The world visibility and the draw replay of the Game `core` belongs to.
@@ -25,5 +27,6 @@ WorldVisibility &worldVisibility(Core &core);
 DrawReplay &drawReplay(Core &core);
 VisorFrame &visorFrame(Core &core);
 CinemaSkip &cinemaSkip(Core &core);
+StageAutosave &stageAutosave(Core &core);
 
 } // namespace c12
