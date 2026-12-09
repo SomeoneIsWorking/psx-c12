@@ -77,6 +77,23 @@ inline constexpr std::uint32_t kControlSkipAction = 0x28u;
 inline constexpr std::uint32_t kButtonFlags = 0x6u;
 inline constexpr std::uint16_t kButtonDown = 0x2u;
 
+// Camera_ManualInput (once a tick from Camera_Update, with the camera controller in a0) and the words it reads: the
+// camera's base distance (+0x6C), distance (+0x38), pitch (+0x20), yaw (+0x22), flags (+0x18) and the manual pitch
+// and yaw targets (+0x2C, +0x2E); the pad's curve that maps a stick's length to its magnitude. Evidence in c12-decomp
+// docs/re-frontier.md (camera.manual-input).
+inline constexpr std::uint32_t kCameraManualInputAddress = 0x80015BB0u;
+inline constexpr std::uint32_t kStickMagnitudeCurveAddress = 0x800CCF74u;
+inline constexpr std::uint32_t kCameraPitch = 0x20u;
+inline constexpr std::uint32_t kCameraYaw = 0x22u;
+inline constexpr std::uint32_t kCameraFollowFlags = 0x18u;
+inline constexpr std::uint32_t kCameraManualPitchTarget = 0x2Cu;
+inline constexpr std::uint32_t kCameraManualYawTarget = 0x2Eu;
+inline constexpr std::uint32_t kCameraDistance = 0x38u;
+inline constexpr std::uint32_t kCameraBaseDistance = 0x6Cu;
+inline constexpr std::uint32_t kCameraManualPitchFlag = 0x800u;
+inline constexpr std::uint32_t kCameraManualYawFlag = 0x1000u;
+inline constexpr std::uint32_t kCameraAutoYawFlag = 0x4u;
+
 // The level table: one record per mission, its module file name (a string pointer) first and the mission
 // Mission_Advance loads next (u16); Mission_Advance wraps past the last. NEW GAME loads kFirstMission; 0 and 1 are
 // TI.LVB records that name themselves next.

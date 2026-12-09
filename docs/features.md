@@ -58,3 +58,11 @@ Title hops only. Each row is where C-12 joins a psxport feature hop (`psxport F-
 | 1 | `game/frame/frame_driver.cpp:c12::FrameDriver::stepFrame` — `PublisherCardSkip::apply` at each frame start |
 | 2 | `game/frontend/publisher_card_skip.cpp:PublisherCardSkip::apply` — Start/Cross ends the publisher card |
 | 3 | `game/cinema/cinema_skip.cpp:CinemaSkip::afterScan` — after `Pad_Scan`, Start bound to `Cinema_Update`'s skip action while it is down in a cinema |
+
+## C12-STICK-CAMERA (title only)
+
+| hop | owner |
+|---|---|
+| 1 | `game/title/enhancements.cpp:rightStickCameraOn` — the knob |
+| 2 | `game/camera/stick_camera.cpp:StickCamera::manualInputOverride` — `Camera_ManualInput`: host stick to the manual pitch/yaw targets, else the guest body |
+| 3 | guest `Camera_FollowAngles` (`0x80018124`) takes the targets; `CameraMotion` blends the camera matrix for the in-betweens |

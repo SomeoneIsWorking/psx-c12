@@ -95,11 +95,11 @@ Success conditions:
   The original controls keep working.
 - It drives the game's own camera inputs, found by RE, so collision, aiming, cuts and 60 fps
   interpolation follow on their own, and it works the same at 16:9 and 21:9.
-- It is a saved setting, on by default, off under oracle comparison.
+- It is a saved setting (default off for now), off under oracle comparison.
 
 Constraints and non-goals:
 
 - The stick is read through the port's pad owner; nothing writes host input into guest pad words.
 - No detached debug free-fly camera; cutscenes and scripted shots stay as authored.
 
-Related state: none yet.
+Related state: S023.

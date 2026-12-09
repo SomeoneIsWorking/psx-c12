@@ -1,5 +1,6 @@
 #include "runtime/runtime.h"
 
+#include "camera/stick_camera.h"
 #include "cd/cd_command_completion.h"
 #include "cinema/cinema_skip.h"
 #include "facts/title_facts.h"
@@ -37,6 +38,7 @@ void Runtime::registerOverrides(Game &game) {
   installWorldMeshPassOverride(game);
   VisorFrame::registerOverrides(game);
   CinemaSkip::registerOverrides(game);
+  StickCamera::registerOverrides(game);
   DrawReplay::registerOverrides(game);
 }
 
