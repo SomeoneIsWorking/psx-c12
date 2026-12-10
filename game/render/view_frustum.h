@@ -16,16 +16,6 @@ namespace c12 {
 inline constexpr std::int32_t kRetailFrustumHalfWidth = 0xA0;
 inline constexpr std::int32_t kRetailFrustumHalfHeight = 0x78;
 
-// Native and presented picture widths in guest columns.
-struct CanvasWidths {
-  std::int32_t native;
-  std::int32_t presentation;
-};
-
-// The retail half width scaled by how much wider than native the presented picture is, rounded up so the
-// frustum never undershoots the canvas. Equal widths return the retail value.
-std::int32_t widenedFrustumHalfWidth(std::int32_t retailHalfWidth, const CanvasWidths &canvas);
-
 // Replaces the guest's corner builder; at a 4:3 plan it computes exactly what the guest body does.
 void installViewFrustumOverride(Game &game);
 

@@ -24,6 +24,7 @@ Frame loop: cadence owned. Each step runs the guest to its next VSync `0x800A175
 | `rebuildViewFrustumCorners` | `game/render/view_frustum.*` | `FUN_800660D8`, widened with the canvas |
 | `collectVisibleCells`, `CellCollector` | `game/render/cell_collector.*` | `FUN_800684C0`: the retail cell buffer and the extended host list, the cell box test widened with the frustum |
 | `CellOutput`, `WorldVisibility` | `game/render/cell_output.*` | Guest and host cell outputs; the published list, nearest first |
+| `boxScreenTest`, `sphereScreenTest` | `game/render/bounds_screen_test.*` | `0x800A9E78`/`0x800AA130`: the bounding-volume screen tests every object, actor and effect is culled by, widened by the canvas margin |
 | `drawWorldMeshPass` | `game/render/world_mesh_pass.*` | `FUN_8006769C`: terrain polygons, the widened screen reject, the extended far clip |
 | `FogTables` | `game/render/fog_table.*` | The fade tables, stretched by the draw distance scale |
 | `VisorFrame` | `game/render/visor_frame.*` | `Visor_Draw` (`0x80090214`): the visor's rounded frame lines moved to the drawn picture's edges, again for each in-between |
@@ -32,6 +33,7 @@ Frame loop: cadence owned. Each step runs the guest to its next VSync `0x800A175
 | `CameraMotion` | `game/replay/camera_motion.*` | The main camera's source MATRIX (camera + 0x80), blended |
 | `ObjectMotion` | `game/replay/object_motion.*` | Each object's MATRIX and its skeleton's animation clocks, paired by record, class and skeleton |
 | `MatrixSample` | `game/replay/matrix_sample.*` | One guest MATRIX sampled and written blended by psxport's `TransformRule` |
+| `widenedHalfWidth`, `widenedWindowMargin` | `game/widescreen/canvas_widening.*` | The one widening rule: a retail half width scaled by presentation/native width |
 | `WidescreenPolicy` | `game/widescreen/widescreen_policy.*` | The title's `GuestWidescreenProjection`: 16:9 when the knob is on |
 | `widescreenCvar`, `drawDistanceCvar`, `titleIntSettings` | `game/title/enhancements.*` | The title's `pc_enh` knobs and its settings-menu row (`docs/config.md`) |
 | measured addresses | `game/facts/title_facts.h` | Guest addresses the title's own code reads, hand copies of the decomp's symbol map until plan 0001 |

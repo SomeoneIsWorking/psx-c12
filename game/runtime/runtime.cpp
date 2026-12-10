@@ -5,6 +5,7 @@
 #include "cinema/cinema_skip.h"
 #include "facts/title_facts.h"
 #include "frame/frame_driver.h"
+#include "render/bounds_screen_test.h"
 #include "render/cell_collector.h"
 #include "render/view_frustum.h"
 #include "render/visor_frame.h"
@@ -43,6 +44,7 @@ void Runtime::registerOverrides(Game &game) {
   installViewFrustumOverride(game);
   installCellCollectorOverride(game);
   installWorldMeshPassOverride(game);
+  installBoundsScreenTestOverrides(game);
   VisorFrame::registerOverrides(game);
   CinemaSkip::registerOverrides(game);
   StickCamera::registerOverrides(game);

@@ -26,9 +26,6 @@ inline constexpr std::int32_t kRetailWindowHeight = 0x100;
 // right and bottom edges. `margin` extends the left and right edges by that many columns and is zero at 4:3.
 bool polygonOutsideWindow(std::span<const ScreenVertex> vertices, std::int32_t margin);
 
-// Guest columns the widened canvas adds on each side of the 512-column window, rounded up; zero when not wider.
-std::int32_t widenedWindowMargin(std::int32_t nativeWidth, std::int32_t presentationWidth);
-
 // Replaces the guest terrain polygon pass; at margin zero it produces the guest body's exact state.
 void installWorldMeshPassOverride(Game &game);
 
