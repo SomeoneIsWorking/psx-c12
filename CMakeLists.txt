@@ -37,6 +37,7 @@ if(C12_BUILD_RUNTIME)
     game/frame/frame_driver.cpp
     game/frame/vsync_continuation.cpp
     game/frontend/publisher_card_skip.cpp
+    game/render/bounds_screen_test.cpp
     game/render/cell_collector.cpp
     game/render/cell_output.cpp
     game/render/fog_table.cpp
@@ -52,6 +53,7 @@ if(C12_BUILD_RUNTIME)
     game/runtime/session.cpp
     game/save/stage_autosave.cpp
     game/title/enhancements.cpp
+    game/widescreen/canvas_widening.cpp
     game/widescreen/widescreen_policy.cpp
   )
   target_link_libraries(c12_runtime PUBLIC psxport)

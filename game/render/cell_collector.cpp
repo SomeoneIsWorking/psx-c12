@@ -3,6 +3,7 @@
 #include "render/view_frustum.h"
 #include "runtime/session.h"
 #include "title/enhancements.h"
+#include "widescreen/canvas_widening.h"
 
 #include "core.h"
 #include "facts/title_facts.h"
@@ -11,7 +12,6 @@
 #include "gte_control.h"
 #include "gte_registers.h"
 #include "guest_call.h"
-#include "guest_widescreen_projection.h"
 #include "native_dispatch.h"
 
 #include <lucent/log.h>
@@ -549,9 +549,7 @@ void collectVisibleCells(Core *host) {
   const std::uint32_t camera = core.r[kA0];
   const std::uint32_t capacity = core.r[kA1];
   const std::uint32_t slots = core.r[kA2];
-  const psx::present::GuestProjectionPlan &plan = core.game->guestDisplay.plan();
-  const std::int32_t halfWidth =
-      widenedFrustumHalfWidth(kRetailFrustumHalfWidth, {plan.nativeExtent.width, plan.presentationExtent.width});
+  const std::int32_t halfWidth = widenedHalfWidth(kRetailFrustumHalfWidth, canvasWidths(core));
   core.mem_w32(core.r[kStackPointer] + kArgumentHomeOffset, capacity);
   WorldVisibility &visibility = worldVisibility(core);
   visibility.clear();

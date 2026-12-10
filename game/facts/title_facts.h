@@ -151,6 +151,16 @@ inline constexpr std::uint32_t kJointStride = 0x70u;
 inline constexpr std::uint32_t kJointClock = 0x4u;
 inline constexpr std::uint32_t kJointTrack = 0x8u;
 
+// Bounds screen tests, one per bounding type (the vtables at g_BoundsTypes 0x801030F0, slot +4): the box projects its
+// eight corners, the sphere its centre and radius, against the drawing camera's screen size (camera + 0x14 width,
+// + 0x16 height) at the GTE's OFX/OFY; 0 culls, 1 straddles an edge, 2 is wholly inside.
+inline constexpr std::uint32_t kBoundsBoxScreenTestAddress = 0x800A9E78u;
+inline constexpr std::uint32_t kBoundsSphereScreenTestAddress = 0x800AA130u;
+// Square root by table (0x800EEB38); the sphere test passes its radius word through it.
+inline constexpr std::uint32_t kBoundsRadiusAddress = 0x800A1E8Cu;
+inline constexpr std::uint32_t kDrawCameraAddress = 0x1F800060u;
+inline constexpr std::uint32_t kCameraScreenWidth = 0x14u;
+
 // World view frustum corner builder, its table (four 8-byte s16 x, y, z entries) and the zone words it reads.
 inline constexpr std::uint32_t kViewFrustumBuilderAddress = 0x800660D8u;
 inline constexpr std::uint32_t kViewFrustumCornerTableAddress = 0x800F9378u;
@@ -234,7 +244,7 @@ inline constexpr std::uint32_t kSaveContextBuffers = 0x14u; // +4 to +0x10: the 
 inline constexpr std::uint32_t kCardFuncWriteFile = 4u;
 inline constexpr std::uint32_t kSaveFileBytes = 0x1980u;
 inline constexpr std::uint32_t kSaveHeaderBytes = 0x208u;
-inline constexpr std::uint32_t kSaveHeaderSumBytes = 0x204u; // the header's byte sum is its word at +0x204
+inline constexpr std::uint32_t kSaveHeaderSumBytes = 0x204u;    // the header's byte sum is its word at +0x204
 inline constexpr std::uint32_t kSaveStateAddress = 0x800F5EA0u; // its byte sum after the first word is that word
 inline constexpr std::uint32_t kSaveStateBytes = 0x170Cu;
 // The state's mission word; a save made at a mission's start has its top bit set and restores no position.

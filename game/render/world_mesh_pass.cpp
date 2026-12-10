@@ -5,12 +5,12 @@
 #include "game.h"
 #include "gte.h"
 #include "gte_registers.h"
-#include "guest_widescreen_projection.h"
 #include "native_dispatch.h"
 #include "render/cell_output.h"
 #include "render/fog_table.h"
 #include "runtime/session.h"
 #include "title/enhancements.h"
+#include "widescreen/canvas_widening.h"
 
 #include <lucent/log.h>
 
@@ -420,9 +420,8 @@ Step WorldMeshPass::rejectByDepth() {
 
 Step WorldMeshPass::rejectByScreen() {
   std::array<ScreenVertex, 4> vertices{};
-  const std::array<std::uint32_t, 3> projected = {core_.gte().projected(0).word(),
-                                                  core_.gte().projected(1).word(),
-                                                  core_.gte().projected(2).word()};
+  const std::array<std::uint32_t, 3> projected = {
+      core_.gte().projected(0).word(), core_.gte().projected(1).word(), core_.gte().projected(2).word()};
   std::size_t count = 0;
   for (const std::uint32_t xy : projected) {
     vertices[count++] = {static_cast<std::int16_t>(sx(xy)), static_cast<std::int16_t>(sy(xy))};
@@ -480,18 +479,13 @@ void WorldMeshPass::prepareAttributes() {
 
   const std::uint32_t first = scratch(kSlotFirstScreen);
   if (quad_) {
-    screen_ = {first,
-               core_.gte().projected(0).word(),
-               core_.gte().projected(1).word(),
-               core_.gte().projected(2).word()};
+    screen_ = {
+        first, core_.gte().projected(0).word(), core_.gte().projected(1).word(), core_.gte().projected(2).word()};
     for (std::uint32_t i = 0; i < 4; ++i) {
       setScratch(kSlotDepths + 4 * i, core_.gte().readData(psx::gte::kSz0 + i));
     }
   } else {
-    screen_ = {core_.gte().projected(0).word(),
-               core_.gte().projected(1).word(),
-               core_.gte().projected(2).word(),
-               0};
+    screen_ = {core_.gte().projected(0).word(), core_.gte().projected(1).word(), core_.gte().projected(2).word(), 0};
     for (std::uint32_t i = 0; i < 3; ++i) {
       setScratch(kSlotDepths + 4 * i, core_.gte().readData(psx::gte::kSz1 + i));
     }
@@ -741,16 +735,6 @@ void WorldMeshPass::finish() {
 
 } // namespace
 
-std::int32_t widenedWindowMargin(std::int32_t nativeWidth, std::int32_t presentationWidth) {
-  if (nativeWidth <= 0 || presentationWidth <= nativeWidth) {
-    return 0;
-  }
-  const std::int64_t extra =
-      static_cast<std::int64_t>(kRetailWindowWidth) * static_cast<std::int64_t>(presentationWidth - nativeWidth);
-  return static_cast<std::int32_t>((extra + 2 * static_cast<std::int64_t>(nativeWidth) - 1) /
-                                   (2 * static_cast<std::int64_t>(nativeWidth)));
-}
-
 bool polygonOutsideWindow(std::span<const ScreenVertex> vertices, std::int32_t margin) {
   bool allLeft = true;
   bool allAbove = true;
@@ -772,9 +756,7 @@ void installWorldMeshPassOverride(Game &game) {
 
 void drawWorldMeshPass(Core *host) {
   Core &core = *host;
-  const psx::present::GuestProjectionPlan &plan = core.game->guestDisplay.plan();
-  WorldMeshPass pass(
-      core, widenedWindowMargin(plan.nativeExtent.width, plan.presentationExtent.width), currentDrawDistance());
+  WorldMeshPass pass(core, widenedWindowMargin(kRetailWindowWidth, canvasWidths(core)), currentDrawDistance());
   pass.run(core.r[kA0]);
 }
 

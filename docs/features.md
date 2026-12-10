@@ -40,6 +40,8 @@ Title hops only. Each row is where C-12 joins a psxport feature hop (`psxport F-
 | 1 | psxport F-WIDE.1 | `game/widescreen/widescreen_policy.cpp:WidescreenPolicy` — 16:9 when `PSXPORT_C12_WIDESCREEN` is on |
 | 2 | psxport F-WIDE.2 | `game/render/view_frustum.cpp:rebuildViewFrustumCorners` — `FUN_800660D8` widened with the canvas |
 | 3 | psxport F-WIDE.2 | `game/render/world_mesh_pass.cpp:drawWorldMeshPass` — `FUN_8006769C` screen reject widened by the margin |
+| 4 | psxport F-WIDE.2 | `game/render/cell_collector.cpp:collectVisibleCells` — `FUN_800684C0` cell box test widened with the frustum |
+| 5 | psxport F-WIDE.2 | `game/render/bounds_screen_test.cpp:boxScreenTest`, `sphereScreenTest` — object, actor and effect culls widened by the margin |
 
 ## C12-DRAW (title only)
 

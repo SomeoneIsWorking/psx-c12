@@ -5,8 +5,8 @@
 #include "facts/title_facts.h"
 #include "game.h"
 #include "guest_call.h"
-#include "guest_widescreen_projection.h"
 #include "native_dispatch.h"
+#include "widescreen/canvas_widening.h"
 
 #include <lucent/log.h>
 
@@ -36,14 +36,6 @@ constexpr std::array<CornerSign, kFrustumCornerCount> kCornerSigns = {{{-1, 1}, 
 
 } // namespace
 
-std::int32_t widenedFrustumHalfWidth(std::int32_t retailHalfWidth, const CanvasWidths &canvas) {
-  if (canvas.native <= 0 || canvas.presentation <= canvas.native) {
-    return retailHalfWidth;
-  }
-  const std::int64_t scaled = static_cast<std::int64_t>(retailHalfWidth) * canvas.presentation;
-  return static_cast<std::int32_t>((scaled + canvas.native - 1) / canvas.native);
-}
-
 void installViewFrustumOverride(Game &game) {
   psx::cpu::installNativeOverride(
       game.core, kViewFrustumBuilderAddress, "c12::rebuildViewFrustumCorners", rebuildViewFrustumCorners);
@@ -52,9 +44,7 @@ void installViewFrustumOverride(Game &game) {
 
 void rebuildViewFrustumCorners(Core *host) {
   Core &core = *host;
-  const psx::present::GuestProjectionPlan &plan = core.game->guestDisplay.plan();
-  const std::int32_t halfWidth =
-      widenedFrustumHalfWidth(kRetailFrustumHalfWidth, {plan.nativeExtent.width, plan.presentationExtent.width});
+  const std::int32_t halfWidth = widenedHalfWidth(kRetailFrustumHalfWidth, canvasWidths(core));
   const std::int32_t distance = core.mem_r16s(kZoneProjectionDistanceAddress + 2);
   const std::int32_t farDepth = static_cast<std::int32_t>(core.mem_r32(kZoneFrustumReachAddress));
 
