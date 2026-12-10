@@ -12,7 +12,7 @@ screen tests (`game/render/bounds_screen_test.*`) for objects, actors and effect
 for the one widening rule they and the frustum and terrain pass share.
 
 ## Observed
-User report "Culling issues" (2026-12-10, build 215110e, present 1965), first mission street at 16:9 with the draw
+User report culling problems (2026-12-10, build 215110e, present 1965), first mission street at 16:9 with the draw
 distance at 50: a black wedge at x 0..11%, y 18..59% of the picture where the street and ground continue. The
 report's draw list has no terrain polygon there, only the road strip to its right. The HEALTH bar drawn over the burning
 crates is retail's own place: the guest draws its frame lines at native (24..133, 24..28) of the 512x240 window, the
