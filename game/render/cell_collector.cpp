@@ -1,5 +1,6 @@
 #include "render/cell_collector.h"
 
+#include "render/view_frustum.h"
 #include "runtime/session.h"
 #include "title/enhancements.h"
 
@@ -10,6 +11,7 @@
 #include "gte_control.h"
 #include "gte_registers.h"
 #include "guest_call.h"
+#include "guest_widescreen_projection.h"
 #include "native_dispatch.h"
 
 #include <lucent/log.h>
@@ -128,15 +130,21 @@ cross(std::int64_t ax, std::int64_t az, std::int64_t bx, std::int64_t bz, std::i
 
 } // namespace
 
+std::uint32_t cellTestScaleX(std::int32_t frustumHalfWidth) {
+  return static_cast<std::uint32_t>(static_cast<std::uint64_t>(kScaleX) * kRetailFrustumHalfWidth /
+                                    static_cast<std::uint64_t>(frustumHalfWidth));
+}
+
 bool fitsGteInput(std::int32_t relative) {
   return relative >= std::numeric_limits<std::int16_t>::min() && relative <= std::numeric_limits<std::int16_t>::max();
 }
 
 CellCollector::CellCollector(Core &core,
                              const psx::game::DrawDistance &distance,
+                             std::int32_t frustumHalfWidth,
                              CellOutput &output,
                              std::uint32_t capacity)
-    : core_(core), distance_(distance), output_(output), capacity_(capacity) {
+    : core_(core), distance_(distance), frustumHalfWidth_(frustumHalfWidth), output_(output), capacity_(capacity) {
 }
 
 void CellCollector::run(std::uint32_t camera) {
@@ -321,7 +329,7 @@ void CellCollector::prepareProjection() {
   core_.mem_w32(kProjectionMatrix + 8, kUnit);
   core_.mem_w32(kProjectionMatrix + 12, 0);
   core_.mem_w16(kProjectionMatrix + 16, kUnit);
-  core_.mem_w32(kCellTestScaleMatrixAddress, kScaleX);
+  core_.mem_w32(kCellTestScaleMatrixAddress, cellTestScaleX(frustumHalfWidth_));
   core_.mem_w32(kCellTestScaleMatrixAddress + kScaleVectorStride, kScaleY);
   core_.mem_w32(kCellTestScaleMatrixAddress + 2 * kScaleVectorStride, kScaleZ);
   psx::cpu::callGuestNow(core_, kOwnerName, kScaleMatrixAddress, kCellTestScaleMatrixAddress, kProjectionMatrix);
@@ -541,6 +549,9 @@ void collectVisibleCells(Core *host) {
   const std::uint32_t camera = core.r[kA0];
   const std::uint32_t capacity = core.r[kA1];
   const std::uint32_t slots = core.r[kA2];
+  const psx::present::GuestProjectionPlan &plan = core.game->guestDisplay.plan();
+  const std::int32_t halfWidth =
+      widenedFrustumHalfWidth(kRetailFrustumHalfWidth, {plan.nativeExtent.width, plan.presentationExtent.width});
   core.mem_w32(core.r[kStackPointer] + kArgumentHomeOffset, capacity);
   WorldVisibility &visibility = worldVisibility(core);
   visibility.clear();
@@ -551,12 +562,12 @@ void collectVisibleCells(Core *host) {
     HostCellOutput extended;
     {
       const psx::present::GteGuard gte(core.gte());
-      CellCollector(core, distance, extended, std::numeric_limits<std::uint32_t>::max()).run(camera);
+      CellCollector(core, distance, halfWidth, extended, std::numeric_limits<std::uint32_t>::max()).run(camera);
     }
     visibility.publish(extended.release());
   }
   GuestCellOutput retail(core, {slots, capacity});
-  CellCollector(core, psx::game::DrawDistance(0), retail, capacity).run(camera);
+  CellCollector(core, psx::game::DrawDistance(0), halfWidth, retail, capacity).run(camera);
 }
 
 } // namespace c12

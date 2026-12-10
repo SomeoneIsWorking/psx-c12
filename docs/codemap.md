@@ -22,7 +22,7 @@ Frame loop: cadence owned. Each step runs the guest to its next VSync `0x800A175
 | `CinemaSkip` | `game/cinema/cinema_skip.*` | After `Pad_Scan` (`0x80043DEC`): Start bound to the cinema skip action while a cinema runs, so `Cinema_Update` takes its own skip on Start |
 | `completeCdReadySyncCommand` | `game/cd/cd_command_completion.*` | `CdReadySync` (`0x800ABD98`) and the command-status completion it owes |
 | `rebuildViewFrustumCorners` | `game/render/view_frustum.*` | `FUN_800660D8`, widened with the canvas |
-| `collectVisibleCells`, `CellCollector` | `game/render/cell_collector.*` | `FUN_800684C0`: the retail cell buffer and the extended host list |
+| `collectVisibleCells`, `CellCollector` | `game/render/cell_collector.*` | `FUN_800684C0`: the retail cell buffer and the extended host list, the cell box test widened with the frustum |
 | `CellOutput`, `WorldVisibility` | `game/render/cell_output.*` | Guest and host cell outputs; the published list, nearest first |
 | `drawWorldMeshPass` | `game/render/world_mesh_pass.*` | `FUN_8006769C`: terrain polygons, the widened screen reject, the extended far clip |
 | `FogTables` | `game/render/fog_table.*` | The fade tables, stretched by the draw distance scale |

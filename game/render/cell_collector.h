@@ -18,12 +18,19 @@ class Game;
 
 namespace c12 {
 
+// The cell box test's x scale (4.12): retail maps the frustum half width onto the half of its 512-column window.
+std::uint32_t cellTestScaleX(std::int32_t frustumHalfWidth);
+
 // True when a cell coordinate relative to the camera survives the GTE's signed 16-bit vertex input unchanged.
 bool fitsGteInput(std::int32_t relative);
 
 class CellCollector {
 public:
-  CellCollector(Core &core, const psx::game::DrawDistance &distance, CellOutput &output, std::uint32_t capacity);
+  CellCollector(Core &core,
+                const psx::game::DrawDistance &distance,
+                std::int32_t frustumHalfWidth,
+                CellOutput &output,
+                std::uint32_t capacity);
 
   // Collects for the camera object at `camera`; the guest's own return pair is left in v0 and v1.
   void run(std::uint32_t camera);
@@ -70,6 +77,7 @@ private:
 
   Core &core_;
   psx::game::DrawDistance distance_;
+  std::int32_t frustumHalfWidth_;
   CellOutput &output_;
   std::uint32_t capacity_;
 
