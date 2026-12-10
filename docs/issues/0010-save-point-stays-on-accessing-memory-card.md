@@ -11,8 +11,8 @@ Status: fixed (2026-11-03). Owner: psxport `runtime/psx/host/title_session.cpp:b
 device table), `runtime/psx/platform/memcard.cpp:Memcard::install`.
 
 ## Observed
-Player report `20261031-180552-game-stuck-here`, pad frame 7791: at a save point the game shows "[quote removed]"
-and never leaves it.
+Player report `20261031-180552`, pad frame 7791: at a save point the game shows "Accessing MEMORY CARD -
+please wait" and never leaves it.
 
 ## Reproduction
 The report's `repro.pad` on a copy of its card, hidden, unpaced, reaches the same screen at 7791
