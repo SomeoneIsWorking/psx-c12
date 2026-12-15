@@ -89,6 +89,10 @@ const psx::game::HostIdentity *Runtime::hostIdentity() const {
   return &kHostIdentity;
 }
 
+bool Runtime::analogPad() const {
+  return rightStickCameraOn();
+}
+
 std::span<const psx::game::TitleIntSetting> Runtime::titleIntSettings() const {
   return c12::titleIntSettings();
 }

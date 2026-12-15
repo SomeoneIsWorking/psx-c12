@@ -1,19 +1,17 @@
-// stick_camera.h — the host right stick orbits the follow camera through the game's own manual-orbit path.
+// stick_camera.h — the right-stick camera: retail's own analog orbit, with a modern vertical sense and an R3 recentre.
 #pragma once
-
-#include <cstdint>
 
 class Core;
 class Game;
 
 namespace c12 {
 
-// Camera_ManualInput (0x80015BB0, once a tick per camera controller) turns the pad's analog right stick, or its
-// digital camera buttons, into the manual pitch and yaw targets the camera follows without a rate limit. The port's
-// pad is digital, so the guest never sees a stick. With the setting on and the stick past retail's own threshold,
-// this runs the guest's tail of that function on the host stick's values; otherwise the guest's body runs unchanged.
-// The follow logic, collision, aiming and the in-betweens' camera track are the guest's. Evidence in c12-decomp
-// docs/re-frontier.md (camera.manual-input).
+// With the setting on the pad answers as a DualShock in analog mode (Runtime::analogPad), so Pad_Scan fills
+// g_PadRightStick and Camera_ManualInput (0x80015BB0, once a tick per camera controller) orbits the follow camera from
+// it, and the left stick moves Vaughan through retail's own analog path. Around that function this adds what retail
+// lacks: its pitch follows the stick's y as a flight stick does, so the y word is negated for the call (stick up looks
+// up); and R3, which no retail action reads, asks the controller's own one-shot "behind the target" mode for the next
+// tick. Evidence in c12-decomp docs/re-frontier.md (camera.manual-input).
 class StickCamera {
 public:
   static void registerOverrides(Game &game);

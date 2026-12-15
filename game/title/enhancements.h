@@ -16,7 +16,8 @@ inline constexpr long kDrawDistanceDefaultPercent = 50;
 // PSXPORT_C12_AUTOSAVE: the chapter save prompt saves into the autosave copies without asking; off in a comparison run.
 bool autosaveOn();
 
-// PSXPORT_C12_RIGHT_STICK_CAMERA, 1 when the right stick drives the follow camera's manual orbit; 0 in a comparison run.
+// PSXPORT_C12_RIGHT_STICK_CAMERA, 1 when the pad is an analog DualShock whose right stick orbits the follow camera; 0 in a
+// comparison run.
 bool rightStickCameraOn();
 
 // PSXPORT_C12_DRAW_DISTANCE, the percent increase; zero in a comparison run.

@@ -26,6 +26,9 @@ public:
   bool interpolates() const override {
     return true;
   }
+  // The pad driver decodes a DualShock's analog packet (ID 0x73: FUN_800A1370), and its sticks drive the camera and
+  // movement; the right-stick camera setting is that controller's analog mode.
+  bool analogPad() const override;
   psx::present::ReplayFrame *replayFrame(Core &core) override;
   std::span<const psx::game::TitleIntSetting> titleIntSettings() const override;
   const psx::game::TitleDebugMenu &debugMenu() const override {

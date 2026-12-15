@@ -66,8 +66,9 @@ Title hops only. Each row is where C-12 joins a psxport feature hop (`psxport F-
 | hop | owner |
 |---|---|
 | 1 | `game/title/enhancements.cpp:rightStickCameraOn` — the knob |
-| 2 | `game/camera/stick_camera.cpp:StickCamera::manualInputOverride` — `Camera_ManualInput`: host stick to the manual pitch/yaw targets, else the guest body |
-| 3 | guest `Camera_FollowAngles` (`0x80018124`) takes the targets; `CameraMotion` blends the camera matrix for the in-betweens |
+| 2 | `game/runtime/runtime.cpp:Runtime::analogPad` — with the knob the pad answers as an analog DualShock (psxport `Sio0`), so `Pad_Scan` fills both guest sticks |
+| 3 | `game/camera/stick_camera.cpp:StickCamera::manualInputOverride` — around the guest `Camera_ManualInput`: the stick's y negated (stick up looks up), R3 as the controller's "behind the target" mode request |
+| 4 | guest `Camera_FollowAngles` (`0x80018124`) takes the targets; `CameraMotion` blends the camera matrix for the in-betweens |
 
 ## F-SAVE
 

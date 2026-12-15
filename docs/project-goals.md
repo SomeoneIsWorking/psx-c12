@@ -90,12 +90,13 @@ no such role.
 Success conditions:
 
 - Right stick left/right orbits the camera around the player at a rate proportional to the
-  deflection; up/down raises and lowers it within the bounds the game's own camera keeps.
+  deflection; up/down raises and lowers it within the bounds the game's own camera keeps, stick up
+  looking up as in modern games.
 - Release leaves the camera where the player put it until the game's own follow logic takes it back.
-  The original controls keep working.
+  R3 puts it back behind the player. The original controls keep working.
 - It drives the game's own camera inputs, found by RE, so collision, aiming, cuts and 60 fps
   interpolation follow on their own, and it works the same at 16:9 and 21:9.
-- It is a saved setting (default off for now), off under oracle comparison.
+- It is a saved setting, on by default, off under oracle comparison.
 
 Constraints and non-goals:
 

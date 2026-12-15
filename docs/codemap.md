@@ -18,7 +18,7 @@ Frame loop: cadence owned. Each step runs the guest to its next VSync `0x800A175
 | `MissionWarp` | `game/debug/mission_warp.*` | The mission warp: the guest's next-mission request with a chosen mission, applied at a frame start |
 | `PublisherCardSkip` | `game/frontend/publisher_card_skip.*` | Start/Cross ends the front end's publisher card from its first frame |
 | `StageAutosave` | `game/save/stage_autosave.*` | The chapter save prompt (`Mission_SavePrompt` `0x8005D438`) as an autosave into psxport `CardAutosave` host copies, the player's card writes kept too (`Card_SyncResult` `0x8005AEA4`), and the title menu's CONTINUE on the newest copy |
-| `StickCamera` | `game/camera/stick_camera.*` | `Camera_ManualInput` (`0x80015BB0`): the host right stick through retail's manual pitch/yaw targets |
+| `StickCamera` | `game/camera/stick_camera.*` | Around `Camera_ManualInput` (`0x80015BB0`), which orbits from the analog pad's right stick (`Runtime::analogPad`): the stick's vertical sense and the R3 recentre |
 | `CinemaSkip` | `game/cinema/cinema_skip.*` | After `Pad_Scan` (`0x80043DEC`): Start bound to the cinema skip action while a cinema runs, so `Cinema_Update` takes its own skip on Start |
 | `completeCdReadySyncCommand` | `game/cd/cd_command_completion.*` | `CdReadySync` (`0x800ABD98`) and the command-status completion it owes |
 | `rebuildViewFrustumCorners` | `game/render/view_frustum.*` | `FUN_800660D8`, widened with the canvas |
