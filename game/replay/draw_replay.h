@@ -23,6 +23,9 @@ public:
   [[nodiscard]] psx::present::ReplayFrame &frame() {
     return frame_;
   }
+  [[nodiscard]] CameraMotion &camera() {
+    return camera_;
+  }
 
 private:
   static void sectionOverride(Core *core);

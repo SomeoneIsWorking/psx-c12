@@ -30,7 +30,7 @@ Frame loop: owned. Each step begins the logic frame, resumes the guest's update 
 | `VisorFrame` | `game/render/visor_frame.*` | `Visor_Draw` (`0x80090214`): the visor's rounded frame lines moved to the drawn picture's edges, again for each in-between |
 | `DrawReplay` | `game/replay/draw_replay.*` | The 60 fps in-betweens: samples at `Game_Draw` (`0x80038440`) and replays it per in-between |
 | `DrawSection` | `game/replay/draw_section.*` | `Game_Draw` as psxport's `ReplaySection`: its run and the main camera's ordering table |
-| `CameraMotion` | `game/replay/camera_motion.*` | The main camera's source MATRIX (camera + 0x80), blended |
+| `CameraMotion` | `game/replay/camera_motion.*` | The main camera's source MATRIX (camera + 0x80), blended; its cuts from `Camera_Snap` and `Camera_PlaceAround` |
 | `ObjectMotion` | `game/replay/object_motion.*` | Each object's MATRIX and its skeleton's animation clocks, paired by record, class and skeleton |
 | `MatrixSample` | `game/replay/matrix_sample.*` | One guest MATRIX sampled and written blended by psxport's `TransformRule` |
 | `widenedHalfWidth`, `widenedWindowMargin` | `game/widescreen/canvas_widening.*` | The one widening rule: a retail half width scaled by presentation/native width |

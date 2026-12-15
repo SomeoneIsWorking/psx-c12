@@ -19,6 +19,7 @@ void DrawReplay::sectionOverride(Core *core) {
 
 void DrawReplay::registerOverrides(Game &game) {
   psx::cpu::installNativeOverride(game.core, kDrawSectionAddress, "C-12 draw replay sample", sectionOverride);
+  CameraMotion::registerOverrides(game);
 }
 
 } // namespace c12

@@ -116,6 +116,19 @@ inline constexpr std::uint32_t kBufferParityAddress = 0x800F08C8u;
 // Its source transform: a MATRIX of the camera's world rotation and position, which Camera_BuildMatrices makes the
 // view.
 inline constexpr std::uint32_t kCameraSourceTransform = 0x80u;
+// The camera cuts the game declares (c12-decomp docs/frame-loop.md, Camera cuts). Camera_Snap(controller, look-at,
+// position, ...) writes a controller's view straight into its rig (controller + 0x40), whose MATRIX at +0xC is the main
+// camera's source with the position at +0x20; Camera_SetAttributes snaps on a zone change it does not ease, and
+// Camera_PlaceAround (Camera_Update's placement request, a level start) re-places the camera around its target.
+// The cinema driver Cinema_ApplyCamera snaps every tick a script keys the camera, so its snap is a shot change only
+// when it moves the camera farther than its keyed motion does.
+inline constexpr std::uint32_t kCameraSnapAddress = 0x80016BB4u;
+inline constexpr std::uint32_t kCameraPlaceAroundAddress = 0x8001A87Cu;
+inline constexpr std::uint32_t kCinemaCameraSnapReturn = 0x80047400u;
+inline constexpr std::uint32_t kCameraControllerRig = 0x40u;
+inline constexpr std::uint32_t kCameraControllerLookAt = 0xB4u;
+inline constexpr std::uint32_t kRigSourceTransform = 0xCu;
+inline constexpr std::uint32_t kRigPosition = 0x20u;
 // Camera_DrawLists' scratchpad draw state: the table being linked into (its length a u16), and the packet pool's cursor
 // and end.
 inline constexpr std::uint32_t kDrawTableLengthAddress = 0x1F800066u;
