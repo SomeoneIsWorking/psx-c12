@@ -7,12 +7,12 @@ created: 2026-12-10
 
 # 0015 — Ground and objects culled in the 16:9 margins
 
-Status: fixed (2026-12-10). Owners: `c12::CellCollector` (`game/render/cell_collector.*`) for the ground, the bounds
+Status: fixed (2026-12-10, 7dc24f4 and 1b984e2). Owners: `c12::CellCollector` (`game/render/cell_collector.*`) for the ground, the bounds
 screen tests (`game/render/bounds_screen_test.*`) for objects, actors and effects, and `game/widescreen/canvas_widening.*`
 for the one widening rule they and the frustum and terrain pass share.
 
 ## Observed
-User report culling problems (2026-12-10, build 215110e, present 1965), first mission street at 16:9 with the draw
+Player report `20261210-084922` ("culling issues", build 215110e, pad frame 1963, present 1965), first mission street at 16:9 with the draw
 distance at 50: a black wedge at x 0..11%, y 18..59% of the picture where the street and ground continue. The
 report's draw list has no terrain polygon there, only the road strip to its right. The HEALTH bar drawn over the burning
 crates is retail's own place: the guest draws its frame lines at native (24..133, 24..28) of the 512x240 window, the
@@ -48,3 +48,8 @@ Objects: warp 6 (mission 8, the plaza), four shots 100 frames apart. With the re
 at the right edge is missing and only its yellow beam draws; with the fix its body is drawn
 (`object_margin_before_after.png`). Two runs of the fixed binary are byte-identical at all 12 shots, and warps 3 and 9
 are pixel-identical with and without the fix.
+
+Rechecked 2026-12-15 on HEAD: the report's state no longer loads (an older GPU layout), but its `repro.pad` on a copy of
+its card still replays from boot to the same place, shot at pad frame 1963 (same settings, unpaced). The street, the
+road markings and the car behind the crates reach the left edge where the report has the black wedge
+(`psx-c12/scratch/culling/report_vs_head.png`, report left, HEAD right).
