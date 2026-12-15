@@ -1,13 +1,14 @@
 ---
 id: 0008-the-frame-loop-is-not-owned
 title: The frame loop is not owned
-status: open
+status: resolved
 created: 2026-10-28
+updated: 2026-12-16
 ---
 
 # 0008 — The frame loop is not owned
 
-Status: open, cadence owned (2026-10-28). Owner: `game/frame/frame_driver.cpp:FrameDriver::stepFrame`.
+Status (at filing): open, cadence owned (2026-10-28). Owner: `game/frame/frame_driver.cpp:FrameDriver::stepFrame`.
 
 ## What the code does
 Each step runs the guest from its PC until libetc VSync `0x800A1758` exits as a frame boundary, resumes the VSync
@@ -53,3 +54,25 @@ raises, 1165 handler deliveries.
 ## Transcripts (checked 2026-12-05)
 No user report and no later agent work on C-12's frame loop after 2026-10-28; the 2026-11-17 C-12 pass confirmed the
 loop's `VSync(2)` 30 fps logic and left the loop body unowned. Stays open.
+
+## Resolution (2026-12-16)
+
+The loop meets the workspace rule ("Each title owns its frame loop") the way Vagrant Story's does (psx-vagrant-story
+issue 0054): `FrameDriver::stepFrame` begins the logic frame (`psx::frame::LogicFrame::begin`), runs the guest's
+update and draw by resuming `Game_FrameLoop` to its next wait, the wait is replaced rather than emulated (`StockVSync`
+notes `VSync(n)` with `Timing::noteVSyncWait` and ends the turn, so no guest wait runs), and the step commits
+`Timing::takeStepFields()`, which ends an overrunning frame on the field the guest clock reached.
+
+The update and draw stay guest code resumed to their waits on purpose: the iteration can wait inside its own body.
+`Stream_PlayTrack` (`0x8005830C`, called from the loop for a pending track word `0x800F1B90`) runs
+`StreamQueue_Drain` (`0x800582CC`), a `VSync(0)` loop until the stream queue gp+0xB48 is empty, which a host loop
+calling the iteration's pieces could not resume (c12-decomp `docs/frame-loop.md`). No resident code spins on the
+VBlank counter gp+0xCB4, so `Timing::noteFieldSpin` has nothing to replace. The skip branch is the hardware's: the
+counter moves with each field a turn crosses, so an iteration that ran two fields without waiting skips its wait.
+
+The driver now logs each turn that ran to the field edge without a wait (`PSXPORT_DEBUG=c12.fields`). Shown hidden and
+unpaced on `replays/first-mission/menu-to-mission-run-right-left.pad`, 3000 steps (`scratch/frameloop/`): 50 such
+turns, all in boot (steps 2-25) and the mission load (333, 763-808), at the loader's bit-stream decoder `0x800AFE34`,
+the checksum `0x8009D580` and the load steps `0x80039290`/`0x80039508`, real work longer than a field; every gameplay
+step after 808 ends at the loop's own `VSync(2)`. With `fps60=1`, `ires=0` and a 3840x2160 sink, `[playcheck] cadence:`
+reads 0.50 logic ticks per vblank on 5203 of 5926 vblanks (two fields a frame, 30 fps logic).

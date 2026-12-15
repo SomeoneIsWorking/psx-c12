@@ -3,7 +3,7 @@
 Where C-12's code lives and what each owner owns. Feature chains are in `docs/features.md`; the
 framework side is `external/psxport/docs/codemap.md`.
 
-Frame loop: cadence owned. Each step runs the guest to its next VSync `0x800A1758` and delivers the fields that wait spans (`Timing::takeStepFields`; the gameplay loop `FUN_80038094` asks for 2); the loop body is still guest code (issue 0008).
+Frame loop: owned. Each step begins the logic frame, resumes the guest's update and draw to its next VSync `0x800A1758` and delivers the fields that wait spans (`Timing::takeStepFields`; `Game_FrameLoop` asks for 2). The body stays guest code because it waits inside itself (`StreamQueue_Drain`, issue 0008).
 
 ## Owners
 

@@ -33,7 +33,9 @@ void FrameDriver::stepFrame(Core &core, std::uint32_t frame) {
     if (!resumeVsyncContinuation(core, result.guestPc)) {
       std::abort();
     }
-  } else if (result.reason != psx::cpu::ExecutionExitReason::BudgetExhausted) {
+  } else if (result.reason == psx::cpu::ExecutionExitReason::BudgetExhausted) {
+    lucent::debug("c12.fields", "turn {} ran to the field edge without a wait at PC 0x{:08x}", frame, result.guestPc);
+  } else {
     lucent::error("c12.fields",
                   "guest turn ended with {} at PC 0x{:08x} after {} cycles — ending the run at field {}",
                   psx::cpu::executionExitName(result.reason),
