@@ -22,9 +22,8 @@ constexpr std::uint32_t kV0 = 2;
 constexpr std::uint32_t kV1 = 3;
 constexpr std::uint32_t kA0 = 4;
 
-// Camera words the sphere test reads: the screen height, H, and the x and y radius scales.
+// Camera words the sphere test reads besides H: the screen height and the x and y radius scales.
 constexpr std::uint32_t kCameraScreenHeight = 0x16;
-constexpr std::uint32_t kCameraProjection = 0xC4;
 constexpr std::uint32_t kCameraRadiusScaleX = 0x84;
 constexpr std::uint32_t kCameraRadiusScaleY = 0x8C;
 

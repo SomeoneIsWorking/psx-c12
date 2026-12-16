@@ -27,6 +27,7 @@ Frame loop: owned. Each step begins the logic frame, resumes the guest's update 
 | `boxScreenTest`, `sphereScreenTest` | `game/render/bounds_screen_test.*` | `0x800A9E78`/`0x800AA130`: the bounding-volume screen tests every object, actor and effect is culled by, widened by the canvas margin |
 | `drawWorldMeshPass` | `game/render/world_mesh_pass.*` | `FUN_8006769C`: terrain polygons, the widened screen reject, the extended far clip |
 | `FogTables` | `game/render/fog_table.*` | The fade tables, stretched by the draw distance scale |
+| `CameraDepthRanges`, `cameraDrawLists`, `cameraApply`, `setFogNearFar` | `game/render/camera_depth.*` | The main camera's depth range (`Camera_SetDepthRange`) and GTE depth cue grown with the draw distance, so models and effects reach the stretched far |
 | `VisorFrame` | `game/render/visor_frame.*` | `Visor_Draw` (`0x80090214`): the visor's rounded frame lines moved to the drawn picture's edges, again for each in-between |
 | `DrawReplay` | `game/replay/draw_replay.*` | The 60 fps in-betweens: samples at `Game_Draw` (`0x80038440`) and replays it per in-between |
 | `DrawSection` | `game/replay/draw_section.*` | `Game_Draw` as psxport's `ReplaySection`: its run and the main camera's ordering table |

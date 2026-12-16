@@ -38,6 +38,7 @@ if(C12_BUILD_RUNTIME)
     game/frame/vsync_continuation.cpp
     game/frontend/publisher_card_skip.cpp
     game/render/bounds_screen_test.cpp
+    game/render/camera_depth.cpp
     game/render/cell_collector.cpp
     game/render/cell_output.cpp
     game/render/fog_table.cpp

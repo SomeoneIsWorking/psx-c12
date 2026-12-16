@@ -19,14 +19,19 @@ FrameDriver::FrameDriver(Game &game) : game_(game) {
 }
 
 void FrameDriver::stepFrame(Core &core, std::uint32_t frame) {
+  game_.perf.frameBegin();
   psx::frame::LogicFrame::begin(game_, frame);
   warp_.apply(core);
   PublisherCardSkip::apply(core);
   stageAutosave(core).frameStart(core);
 
+  game_.perf.markPre();
+
   auto &executor = core.executor();
+  game_.perf.phaseBegin(GpuPerf::Phase::GameLogic);
   const auto result = executor.executeUntilExit(core.pc, psx::cpu::ExecutionBudget::untilFieldEdge(core));
   // The replaced VSync(n) (gameplay loop FUN_80038094 asks for 2) or a turn that ran out without one.
+  game_.perf.phaseEnd(GpuPerf::Phase::GameLogic);
   const std::uint32_t fields = game_.timing.takeStepFields();
   if (result.reason == psx::cpu::ExecutionExitReason::FrameBoundary) {
     ++boundaries_;
@@ -45,11 +50,14 @@ void FrameDriver::stepFrame(Core &core, std::uint32_t frame) {
     game_.run.requestEnd();
   }
 
+  game_.perf.phaseBegin(GpuPerf::Phase::Present);
   game_.presentation.commit(&core, static_cast<int>(fields));
+  game_.perf.phaseEnd(GpuPerf::Phase::Present);
   for (std::uint32_t field = 0; field < fields; ++field) {
     game_.spu_audio.frame();
   }
   fields_ += fields;
+  game_.perf.frameEnd();
 }
 
 std::string FrameDriver::armWarp(std::uint32_t mission) {

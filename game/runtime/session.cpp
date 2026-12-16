@@ -25,4 +25,8 @@ StageAutosave &stageAutosave(Core &core) {
   return static_cast<Session &>(*core.game->sessionState).stageAutosave;
 }
 
+CameraDepthRanges &cameraDepthRanges(Core &core) {
+  return static_cast<Session &>(*core.game->sessionState).cameraDepthRanges;
+}
+
 } // namespace c12

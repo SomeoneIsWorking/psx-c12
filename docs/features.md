@@ -52,6 +52,8 @@ Title hops only. Each row is where C-12 joins a psxport feature hop (`psxport F-
 | 3 | `game/render/cell_collector.cpp:collectVisibleCells` — `FUN_800684C0`, retail buffer plus the host list |
 | 4 | `game/render/world_mesh_pass.cpp:drawWorldMeshPass` — draws the host list with the scaled far clip |
 | 5 | `game/render/fog_table.cpp:FogTables` — fade tables stretched by the same scale |
+| 6 | `game/render/camera_depth.cpp:cameraDrawLists`, `cameraApply` — the main camera's depth range set again through `Camera_SetDepthRange` so models, effects and sprites sort and cull out to the stretched far |
+| 7 | `game/render/camera_depth.cpp:setFogNearFar` — the GTE depth cue models and effects fade by, stretched by the same scale |
 
 ## C12-SKIP (title only)
 

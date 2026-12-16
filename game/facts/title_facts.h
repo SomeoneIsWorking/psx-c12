@@ -106,6 +106,19 @@ inline constexpr std::uint32_t kGameModeAddress = 0x800F1B4Cu;
 // by buffer parity and the one being built, which Gfx_SwapAndSubmit sets after the VSync.
 inline constexpr std::uint32_t kCameraTableLength = 0x6Cu;
 inline constexpr std::uint32_t kCameraBuildTable = 0x7Cu;
+// Its depth range (u16): Camera_SetDepthRange(camera, n) makes it 1 << (15 - n) and the table shift (+0x70) the one
+// that spans it with the table; draws sort at z >> shift and cull past the range. Its projection distance H (u16) and
+// fog near and far (words) are what the binders pass SetFogNearFar(near, far, H), which loads the GTE depth cue unless
+// far - near < 100. Camera_DrawLists and Camera_Apply bind a camera: GTE view, depth cue, and the scratchpad drawing
+// camera, shift, length and table that every later draw reads.
+inline constexpr std::uint32_t kCameraDepthRange = 0x72u;
+inline constexpr std::uint32_t kCameraSetDepthRangeAddress = 0x800A6960u;
+inline constexpr std::uint32_t kCameraProjection = 0xC4u;
+inline constexpr std::uint32_t kCameraFogNear = 0xD0u;
+inline constexpr std::uint32_t kCameraFogFar = 0xD4u;
+inline constexpr std::uint32_t kCameraDrawListsAddress = 0x8009C830u;
+inline constexpr std::uint32_t kCameraApplyAddress = 0x8009CA4Cu;
+inline constexpr std::uint32_t kSetFogNearFarAddress = 0x800AF364u;
 // Gfx_SwapAndSubmit links each camera's two DR_ENV packets (+0x30 and +0x3C, 0x1C apart by buffer parity) into the
 // last slot of its build table before DrawOTag, unless flag bit 0 at +8 is set; the parity word is gp+0xCB8.
 inline constexpr std::uint32_t kCameraFlags = 0x8u;
