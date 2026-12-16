@@ -5,7 +5,7 @@
 #include "game.h"
 #include "guest_widescreen_projection.h"
 #include "native_dispatch.h"
-#include "replay/draw_section.h"
+#include "render/camera_depth.h"
 #include "runtime/session.h"
 
 #include <lucent/log.h>
@@ -29,7 +29,8 @@ void VisorFrame::drawOverride(Core *host) {
   Core &core = *host;
   const std::uint32_t cursor = core.mem_r32(kPacketCursorAddress);
   const bool fits = cursor + kVisorFrameRows * 2u * kVisorFrameLineBytes < core.mem_r32(kPacketEndAddress);
-  const std::uint32_t root = orderingTableHead(core.mem_r32(kDrawTableAddress), core.mem_r16(kDrawTableLengthAddress));
+  const std::uint32_t root =
+      orderingTableRoot(core, core.mem_r32(kDrawTableAddress), core.mem_r16(kDrawTableLengthAddress));
   psx::cpu::callOriginalToReturn(
       core, kVisorDrawAddress, psx::cpu::ExecutionBudget::currentTurn(core), "C-12 visor frame");
   VisorFrame &frame = visorFrame(core);

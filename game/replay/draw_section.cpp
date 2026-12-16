@@ -3,6 +3,7 @@
 #include "core.h"
 #include "facts/title_facts.h"
 #include "guest_redraw.h"
+#include "render/camera_depth.h"
 #include "render/visor_frame.h"
 #include "runtime/session.h"
 
@@ -27,10 +28,14 @@ std::optional<std::uint32_t> DrawSection::draw(Core &core, psx::present::GuestRe
   if (!redraw.run(kDrawSectionAddress, mode)) {
     return std::nullopt;
   }
-  // DrawOTag walks the table being built from its last entry.
+  // DrawOTag walks the table being built from its last entry; a long table is spliced into the camera's own first.
   const std::uint32_t camera = core.mem_r32(kCameraPointerAddress);
-  const std::uint32_t table = core.mem_r32(camera + kCameraBuildTable);
-  const std::uint32_t head = orderingTableHead(table, core.mem_r16(camera + kCameraTableLength));
+  std::uint32_t head = spliceLongTable(core, [&redraw](std::uint32_t address, std::uint32_t word) {
+    redraw.writeWord(address, word);
+  });
+  if (head == 0u) {
+    head = orderingTableHead(core.mem_r32(camera + kCameraBuildTable), core.mem_r16(camera + kCameraTableLength));
+  }
   // The submit's draw environment (a cutscene's letterbox) belongs to the chain DrawOTag walks.
   if ((core.mem_r32(camera + kCameraFlags) & 1u) == 0u) {
     const std::uint32_t environment =

@@ -106,13 +106,18 @@ inline constexpr std::uint32_t kGameModeAddress = 0x800F1B4Cu;
 // by buffer parity and the one being built, which Gfx_SwapAndSubmit sets after the VSync.
 inline constexpr std::uint32_t kCameraTableLength = 0x6Cu;
 inline constexpr std::uint32_t kCameraBuildTable = 0x7Cu;
+// Its table length's log2 and its table shift (u16s), its two tables (+0x74, +0x78 by buffer parity) and the record's
+// size before them: the camera allocator lays the two tables inline after the record.
+inline constexpr std::uint32_t kCameraTableLog2 = 0x6Eu;
+inline constexpr std::uint32_t kCameraTableShift = 0x70u;
+inline constexpr std::uint32_t kCameraTables = 0x74u;
+inline constexpr std::uint32_t kCameraRecordBytes = 0x1BCu;
 // Its depth range (u16): Camera_SetDepthRange(camera, n) makes it 1 << (15 - n) and the table shift (+0x70) the one
-// that spans it with the table; draws sort at z >> shift and cull past the range. Its projection distance H (u16) and
-// fog near and far (words) are what the binders pass SetFogNearFar(near, far, H), which loads the GTE depth cue unless
-// far - near < 100. Camera_DrawLists and Camera_Apply bind a camera: GTE view, depth cue, and the scratchpad drawing
-// camera, shift, length and table that every later draw reads.
+// that spans it with the table, so the range is the length << shift; models cull past the table, effects past the
+// range. Its projection distance H (u16) and fog near and far (words) are what the binders pass SetFogNearFar(near,
+// far, H), which loads the GTE depth cue unless far - near < 100. Camera_DrawLists and Camera_Apply bind a camera: GTE
+// view, depth cue, and the scratchpad drawing camera, shift, length and table that every later draw reads.
 inline constexpr std::uint32_t kCameraDepthRange = 0x72u;
-inline constexpr std::uint32_t kCameraSetDepthRangeAddress = 0x800A6960u;
 inline constexpr std::uint32_t kCameraProjection = 0xC4u;
 inline constexpr std::uint32_t kCameraFogNear = 0xD0u;
 inline constexpr std::uint32_t kCameraFogFar = 0xD4u;
@@ -126,6 +131,19 @@ inline constexpr std::uint32_t kCameraDrawEnvironment = 0x30u;
 inline constexpr std::uint32_t kCameraDrawEnvironmentPair = 0xCu;
 inline constexpr std::uint32_t kCameraDrawEnvironmentStride = 0x1Cu;
 inline constexpr std::uint32_t kBufferParityAddress = 0x800F08C8u;
+inline constexpr std::uint32_t kGfxSwapAndSubmitAddress = 0x800A0B80u;
+// Camera_ClearTables(camera) clears both of a camera's tables to its length (+0x6C), for every camera when the screen
+// is reset around a load.
+inline constexpr std::uint32_t kCameraClearTablesAddress = 0x8009C7E8u;
+// The live camera records (gp+0xC90): a ring from this sentinel through each record's first word, which
+// Gfx_SwapAndSubmit walks; the main camera pointer (gp+0x9E4) keeps a freed record until the next mission sets it.
+inline constexpr std::uint32_t kCameraListAddress = 0x800F08A0u;
+// Effect_Draw(effect, camera) culls past the camera's range (+0x72) and links into its build table; with
+// kEffectRangeSized in the effect's flags (+0xC) it also scales the effect by that range over its depth, read through
+// the drawing camera (kDrawCameraAddress).
+inline constexpr std::uint32_t kEffectDrawAddress = 0x80086EECu;
+inline constexpr std::uint32_t kEffectFlags = 0xCu;
+inline constexpr std::uint32_t kEffectRangeSized = 0x20u;
 // Its source transform: a MATRIX of the camera's world rotation and position, which Camera_BuildMatrices makes the
 // view.
 inline constexpr std::uint32_t kCameraSourceTransform = 0x80u;
