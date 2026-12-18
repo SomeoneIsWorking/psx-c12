@@ -1,0 +1,42 @@
+{
+  "$schema": "https://recomplauncher.com/schema/recomplauncher.json",
+  "format": 1,
+  "name": "C-12: Final Resistance Revamped",
+  "repo": "SomeoneIsWorking/psx-c12",
+  "inputs": [
+    {
+      "id": "game",
+      "label": "Your C-12: Final Resistance disc (.chd)",
+      "help": "A .chd image of the original PlayStation disc of C-12: Final Resistance.",
+      "formats": [
+        {
+          "type": "file",
+          "extensions": [
+            "chd"
+          ]
+        }
+      ]
+    }
+  ],
+  "start": {
+    "program": [
+      "C-12__Final_Resistance_Revamped.exe",
+      "C-12__Final_Resistance_Revamped.app",
+      "AppRun"
+    ],
+    "env": {
+      "APPDIR": "{install}",
+      "PSXPORT_DISC": "{input:game}",
+      "PSXPORT_USER_DATA": "{data}"
+    }
+  },
+  "saves": [
+    "{data}/c12/card.mcr",
+    "{data}/c12/*.sav",
+    "{data}/c12_port/settings.ini",
+    "{data}/C-12__Final_Resistance_Revamped/settings.ini"
+  ],
+  "exit_codes": {
+    "0": "ok"
+  }
+}
