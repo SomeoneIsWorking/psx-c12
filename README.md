@@ -1,73 +1,89 @@
-# C-12: Final Resistance
+# C-12: Final Resistance Revamped
 
-C-12 is being migrated to a native/interpreter hybrid over the authenticated USA PlayStation release.
-The offline translator, generated source corpus, static dispatcher, prior build tree, and generated
-gameplay executable have been deleted before replacement work. They are not retained as a bridge or
-oracle.
+Play *C-12: Final Resistance* on your PC, from your own PlayStation disc.
+
+![The same frame at the original 4:3 and at 16:9, which shows more of the street](docs/media/widescreen-comparison.png)
+*The original 4:3 and 16:9: the wider view shows more of the street.*
+
+## What the port adds
+
+- **Widescreen.** The view is wider and shows more of the level. Nothing is stretched.
+- **60 fps.** The original runs at 30; the frames in between are drawn from the game's own movement.
+- **See further.** The street and its buildings are drawn 50% further away, adjustable in the menu.
+- **Right-stick camera.**
+- **Sharper picture.** 3D is drawn at up to 8 times the original resolution.
+- **Autosave and Continue.** Where the original stops between chapters to ask about saving, the game saves by itself.
+  The title menu starts with Continue.
+
+## What you need
+
+A disc image of the game. No game files come with the download.
+
+| Game | Version | Disc |
+|---|---|---|
+| C-12: Final Resistance | USA | `SCUS_946.66` |
+
+Other regions and revisions are refused. The current release reads `.chd` images only. The next one also reads
+`.bin`/`.cue`.
+
+## Play
+
+1. Download the file for your system from the [latest release](https://github.com/SomeoneIsWorking/psx-c12/releases/latest):
+
+   | System | File |
+   |---|---|
+   | Windows 10 or 11, 64-bit | `-windows-x86_64.zip`: unpack it and open the `.exe` |
+   | Linux, 64-bit, Steam Deck included | `.AppImage`: make it executable and open it |
+   | macOS 13.3 or later | `-macos-x86_64.zip`: unpack it and open the app; macOS asks you to allow it the first time |
+
+2. The first screen asks for your disc image. Choose it once; the program remembers it.
+
+   It needs a graphics card with Vulkan support.
+
+Play with a controller or the keyboard. Esc opens the port's own menu, with the picture settings and the options
+above; F11 switches full screen.
+
+| PlayStation button | Key |
+|---|---|
+| D-pad | Arrow keys or W A S D |
+| Cross, Circle, Square, Triangle | K, L, J, I |
+| L1, R1, L2, R2 | Q, E, 1, 3 |
+| Start, Select | Enter, Right Shift or Tab |
 
 ## Screenshots
 
+![The same frame at the original draw distance and at +50%](docs/media/draw-distance-comparison.png)
+*The original draw distance and +50%: the far end of the street is no longer black.*
+
 ![Vaughan in the first mission's ruined street at 16:9](docs/media/street.png)
 ![Vaughan running past storefronts in the first mission](docs/media/run.png)
-![The mission briefing: the dropship over the city with Col. Grisham's subtitles](docs/media/briefing.png)
+![The mission briefing: the dropship over the city](docs/media/briefing.png)
 
-![The same frame at the original 4:3 and at 16:9, which shows more of the street](docs/media/widescreen-comparison.png)
+## Known problems
 
-Widescreen: the same frame at 4:3 and at 16:9; the wider view draws more of the street, not a stretch.
+In v0.2.1, the current release:
 
-![The same frame at the retail draw distance and at the default +50%](docs/media/draw-distance-comparison.png)
+- Nobody has confirmed a full playthrough of this version yet, so something later in the game may still break.
+- Mission messages can play one after another when nothing should have started them.
+- For some frames, ground and walls can be drawn over nearer things, and indoor wall pieces can come and go.
+- The player and his shadow can flicker against a walkway, and the road can wobble.
+- With a much larger draw distance, the junction box cannot be targeted. Lower the distance to shoot it.
+- The frame rate drops near the keycard console.
+- After a game over, Continue is missing from the title menu until you restart. Fixed for the next release.
+- The macOS version has not been tried on a real Mac by us.
 
-Draw distance: the default +50% draws the far end of the street (top left) that retail leaves black.
+Press B in the game to save a report of what went wrong, or [open an
+issue](https://github.com/SomeoneIsWorking/psx-c12/issues).
 
-![Running right through the first mission at 16:9](docs/media/gameplay.webp)
+## For developers
 
-Gameplay at 16:9 and the game's own 30 fps; 60 fps interpolation is not built yet ([issue 0009](docs/issues/0009-no-60-fps-interpolation.md)).
+The port is C++ on [psxport](https://github.com/SomeoneIsWorking/psxport). [docs/development.md](docs/development.md)
+says how to build it, how it works and where everything is.
 
-The product `c12_port` is psxport's framework `main` over C-12's one-title catalog
-(`game/entry/catalog.cpp`): `ProductHost` authenticates the executable, `TitleSession` boots it,
-and `c12::FrameDriver` owns one display field per step and presents the guest's own picture.
-`./run.sh` validates the configured user disc path and launches it with the extracted executable;
-with no argument the product provisions `scratch/bin/c12/SCUS_946.66` from the disc itself.
+## Legal
 
-Configuration is resolved once in `tools/config.py` from `--disc`, `PSXPORT_DISC`, `.env`, or one
-root-level `.chd`, in that order. `bootstrap.py` is a slim entry point and all non-trivial launcher
-logic is modular Python under `tools/`.
+The code's licence is in [LICENSE](LICENSE).
 
-The title identity check accepts a directory extracted by psxport's `discdump`:
-
-```sh
-uv run --frozen python -m tools.title_identity scratch/c12-identity
-```
-
-It requires `SYSTEM.CNF` to select `SCUS_946.66` exactly once and checks all 921,600 bytes of
-that executable against the supported USA revision's SHA-256. `title.json` is the single revision
-authority consumed by Python and by the catalog's `TitleIdentity`, which the framework checks (size,
-header words, SHA-256) before it maps the bytes.
-
-There are no unit tests or gates. Build with Clang and Ninja:
-
-```sh
-CC=clang CXX=clang++ uv run --frozen python external/psxport/tools/port/consumer_build.py --build build/agent --target c12_port
-```
-
-`run.sh` and Linux CI resolve `external/psxport` through psxport's own `tools/psxport_fetch.py`, run from
-psxport `main` (`uv run --no-project https://raw.githubusercontent.com/SomeoneIsWorking/psxport/main/tools/psxport_fetch.py --auto`) — there is no
-per-port framework pin; a bare clone or CI gets psxport `main` — before invoking that framework's shared
-setup action and the build. Dependency checkouts
-and compiler outputs remain under `build/`; hosted success is distinct from real-title qualification.
-
-A bounded headless boot runs the built product with a step cap:
-
-```sh
-PSXPORT_NATIVE_FRAMES=600 build/agent/bin/c12_port
-```
-
-The run-end report gives the executor counters, present intervals, audio queue and the title's
-field and VSync-boundary counts. On the real image the startup CD reads complete through the
-guest's own registered ready callback, the title loads and executes its disc-resident module
-(`RELOCS/GT.LVB`) out of its RAM arena, and the guest runs its per-field loop and submits drawing
-primitives. `c12_frame_driver` proves the field step over synthetic guests with no game files.
-First boot execution alone is not gameplay conformance. Intended enhancements and platform releases
-are listed separately in [project state](docs/project-state.md).
+This is a fan project, not affiliated with or endorsed by the owners of the game, who hold all rights to it.
 
 Built with AI assistance (Claude and other LLMs).
