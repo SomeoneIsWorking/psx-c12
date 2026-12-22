@@ -15,3 +15,4 @@ SETUP), drawn with its font and driven by its input. psx-tomba plan 0078 (`GameM
 
 Built 2026-12-22 (`PortOptions`): OPTIONS lists DRAW DISTANCE and RIGHT-STICK CAMERA under SCREEN SETUP, in the game's font;
 the menu starts higher so that every row clears the button help.
+Seen worked with the pad: Right and Left step the distance 25, 50, 75, 50, and Cross turns the camera row off.
