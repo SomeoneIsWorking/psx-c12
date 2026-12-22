@@ -1,0 +1,14 @@
+---
+id: 0004
+title: Port options in the game options menu
+status: planned
+state_items: [S014]
+tags: [front-end, user-report]
+updated: 2026-12-22
+created: 2026-12-22
+---
+
+# Port options in the game options menu
+
+Player report `20261220-205816` (build 4161b69 on psxport 97e0fce8; 16:9, 60 fps, steady vertices and smooth geometry on): the port's options belong in the game's own OPTIONS menu (CONTROLLER, SOUND, SCREEN
+SETUP), drawn with its font and driven by its input. psx-tomba plan 0078 (`GameMenus`) is the worked example.
