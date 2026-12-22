@@ -39,8 +39,9 @@ kept copies (`CardAutosave::keptSaves()`), once each; a copy of a save since wri
 
 Seen 2026-12-23, hidden: LOAD GAME with a card save and two kept copies lists three rows, newest first, and the third loads its mission.
 On the railway station's terminal, NEW SAVE writes a second file and play goes on; OVERWRITE THIS SAVE? opens on No, and Yes writes over
-the picked save only; Back leaves. The screen was opened by setting the terminal trigger's use bit from the control channel, because
-the button that gives it is not known yet.
+the picked save only; Back leaves. Cross opens the terminal while the player stands on it, seen
+with nothing written to memory, with the autosave on (this list) and off (retail's card screens). While he crouches (Circle) Cross
+does nothing there, with either: the game's own rule (c12-decomp `docs/saving.md`).
 
 With all 15 blocks taken NEW SAVE says there is no room and returns to the list; a damaged save is dimmed, named so, and does not load.
 

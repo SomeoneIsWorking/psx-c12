@@ -20,4 +20,6 @@ works only on triangles with a depth, and C-12's ground had none before the terr
 **Fixed by the setting, 2026-12-23.** With Perspective Textures on, from the report's state, the lane lines and the kerb stay
 straight through a slow turn (first, middle and last of 24 presents); off, they bend and shift in the same presents. Floor tiles, window frames and
 the mast of reports 204614, 205332 and 205207 come out straight too, and nothing else in those pictures changes. The setting is
-off by default, as in every title.
+on by default in C-12 (`applyPictureDefaults`); a saved or environment choice outranks it. Seen with the default and with a saved
+off on the street, inside the station building, on its walkway and in the scenes that open missions 3 and 7: only the textures'
+bends differ.

@@ -42,7 +42,7 @@ Frame loop: owned. Each step begins the logic frame, resumes the guest's update 
 | `MatrixSample` | `game/replay/matrix_sample.*` | One guest MATRIX sampled and written blended by psxport's `TransformRule` |
 | `widenedHalfWidth`, `widenedWindowMargin` | `game/widescreen/canvas_widening.*` | The one widening rule: a retail half width scaled by presentation/native width |
 | `WidescreenPolicy` | `game/widescreen/widescreen_policy.*` | The title's `GuestWidescreenProjection`: 16:9 when the knob is on |
-| `widescreenCvar`, `drawDistanceCvar`, `titleIntSettings` | `game/title/enhancements.*` | The title's `pc_enh` knobs and its settings-menu row (`docs/config.md`) |
+| `widescreenCvar`, `drawDistanceCvar`, `applyPictureDefaults`, `titleIntSettings` | `game/title/enhancements.*` | The title's `pc_enh` knobs and its settings-menu row (`docs/config.md`) |
 | measured addresses | `game/facts/title_facts.h` | Guest addresses the title's own code reads, hand copies of the decomp's symbol map until plan 0001 |
 | executable identity | `game/facts/executable_identity.h.in` | Generated from `title.json` |
 | launcher | `bootstrap.py`, `tools/run.py`, `tools/config.py`, `tools/title_identity.py` | The `external/psxport` fetch, disc resolution, extraction, authentication and build for the zero-argument launch, on psxport `tools/port/launcher.py` |

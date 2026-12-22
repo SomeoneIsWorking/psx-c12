@@ -2,6 +2,8 @@
 
 #include "enhancement_gate.h"
 
+#include <lucent/log.h>
+
 #include <array>
 
 namespace c12 {
@@ -42,6 +44,14 @@ bool rightStickCameraOn() {
 
 psx::game::DrawDistance currentDrawDistance() {
   return psx::game::DrawDistance(psx::config::enh_int(cvDrawDistance));
+}
+
+void applyPictureDefaults() {
+  // Affine texturing bends the long ground quads (issue 0016).
+  lucent::cvar::VarBase *const perspective = lucent::cvar::find("perspective");
+  if (perspective == nullptr || !perspective->apply("true", psx::config::Layer::Default)) {
+    lucent::error("c12", "the perspective setting did not take its default");
+  }
 }
 
 std::span<const psx::game::TitleIntSetting> titleIntSettings() {

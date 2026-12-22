@@ -41,6 +41,7 @@ Runtime::Runtime()
              {.lastPositionAddress = kCdLastPositionAddress, .lastModeAddress = kCdLastModeAddress},
              kCdReadyCallbackSlotAddress,
              {.status = kCdReadyStatus}) {
+  applyPictureDefaults();
 }
 
 void Runtime::registerOverrides(Game &game) {

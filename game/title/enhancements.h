@@ -23,6 +23,10 @@ bool rightStickCameraOn();
 // PSXPORT_C12_DRAW_DISTANCE, the percent increase; zero in a comparison run.
 psx::game::DrawDistance currentDrawDistance();
 
+// C-12's own defaults for psxport's picture settings; the player's saved choice and the environment outrank them.
+// Before the Game reads its settings.
+void applyPictureDefaults();
+
 // The integer settings the title offers in the settings menu.
 std::span<const psx::game::TitleIntSetting> titleIntSettings();
 
