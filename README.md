@@ -13,7 +13,7 @@ Play *C-12: Final Resistance* on your PC, from your own PlayStation disc.
 - **Right-stick camera.**
 - **Sharper picture.** 3D is drawn at up to 8 times the original resolution.
 - **Autosave and Continue.** Where the original stops between chapters to ask about saving, the game saves by itself.
-  The title menu starts with Continue.
+  It also saves when you walk up to a save point. The title menu starts with Continue.
 
 ## What you need
 
@@ -23,8 +23,8 @@ A disc image of the game. No game files come with the download.
 |---|---|---|
 | C-12: Final Resistance | USA | `SCUS_946.66` |
 
-Other regions and revisions are refused. The current release reads `.chd` images only. The next one also reads
-`.bin`/`.cue`.
+Other regions and revisions are refused. Both `.chd` and
+`.bin`/`.cue` images work.
 
 ## Play
 
@@ -34,7 +34,7 @@ Other regions and revisions are refused. The current release reads `.chd` images
    |---|---|
    | Windows 10 or 11, 64-bit | `-windows-x86_64.zip`: unpack it and open the `.exe` |
    | Linux, 64-bit, Steam Deck included | `.AppImage`: make it executable and open it |
-   | macOS 13.3 or later | `-macos-x86_64.zip`: unpack it and open the app; macOS asks you to allow it the first time |
+   | macOS 13.3 or later | `-macos-arm64.zip` for Apple silicon, `-macos-x86_64.zip` for Intel: unpack it and open the app; macOS asks you to allow it the first time |
 
 2. The first screen asks for your disc image. Choose it once; the program remembers it.
 
@@ -61,15 +61,12 @@ above; F11 switches full screen.
 
 ## Known problems
 
-In v0.2.1, the current release:
+In v0.3.0, the current release:
 
 - Nobody has confirmed a full playthrough of this version yet, so something later in the game may still break.
-- Mission messages can play one after another when nothing should have started them.
-- For some frames, ground and walls can be drawn over nearer things, and indoor wall pieces can come and go.
-- The player and his shadow can flicker against a walkway, and the road can wobble.
-- With a much larger draw distance, the junction box cannot be targeted. Lower the distance to shoot it.
-- The frame rate drops near the keycard console.
-- After a game over, Continue is missing from the title menu until you restart. Fixed for the next release.
+- On the walkway the picture shakes by about a pixel, and the player and his shadow can flicker.
+- The road can wobble, indoor wall pieces can come and go, and a panel behind the truck may flicker.
+- The frame rate can drop near the keycard console.
 - The macOS version has not been tried on a real Mac.
 
 Press B in the game to save a report of what went wrong, or [open an
