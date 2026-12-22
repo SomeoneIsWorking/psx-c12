@@ -2,9 +2,13 @@
 
 #pragma once
 
+#include "camera/visor_aim.h"
 #include "cinema/cinema_skip.h"
+#include "frontend/port_options.h"
 #include "game_runtime.h"
+#include "render/camera_depth.h"
 #include "render/cell_output.h"
+#include "render/hanging_cable.h"
 #include "render/visor_frame.h"
 #include "replay/draw_replay.h"
 #include "save/stage_autosave.h"
@@ -18,15 +22,23 @@ public:
   WorldVisibility visibility;
   DrawReplay drawReplay;
   VisorFrame visorFrame;
+  VisorAim visorAim;
   CinemaSkip cinemaSkip;
   StageAutosave stageAutosave;
+  PortOptions portOptions;
+  HangingCable hangingCable;
+  LongTableContinuity longTable;
 };
 
 // The per-Core title state of the Game `core` belongs to.
 WorldVisibility &worldVisibility(Core &core);
 DrawReplay &drawReplay(Core &core);
 VisorFrame &visorFrame(Core &core);
+VisorAim &visorAim(Core &core);
 CinemaSkip &cinemaSkip(Core &core);
 StageAutosave &stageAutosave(Core &core);
+PortOptions &portOptions(Core &core);
+HangingCable &hangingCable(Core &core);
+LongTableContinuity &longTableContinuity(Core &core);
 
 } // namespace c12

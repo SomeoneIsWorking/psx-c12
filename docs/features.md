@@ -32,6 +32,7 @@ Title hops only. Each row is where C-12 joins a psxport feature hop (`psxport F-
 | hop | joins | owner |
 |---|---|---|
 | 1 | psxport F-RENDER.2 | `game/runtime/runtime.cpp:c12::Runtime::packetPool` — one window `0x800E3DE4..0x801B0F9C` |
+| 2 | psxport F-RENDER.3 | `game/render/world_depth.cpp:installWorldDepth` — terrain and model polygons marked for the depth test |
 
 ## F-WIDE
 
@@ -42,6 +43,8 @@ Title hops only. Each row is where C-12 joins a psxport feature hop (`psxport F-
 | 3 | psxport F-WIDE.2 | `game/render/world_mesh_pass.cpp:drawWorldMeshPass` — `FUN_8006769C` screen reject widened by the margin |
 | 4 | psxport F-WIDE.2 | `game/render/cell_collector.cpp:collectVisibleCells` — `FUN_800684C0` cell box test widened with the frustum |
 | 5 | psxport F-WIDE.2 | `game/render/bounds_screen_test.cpp:boxScreenTest`, `sphereScreenTest` — object, actor and effect culls widened by the margin |
+| 6 | psxport F-WIDE.2 | `game/render/hanging_cable.cpp:drawCable` — the mission module's cable pieces culled at the widened edges |
+| 7 | psxport F-WIDE.2 | `game/render/static_screen.cpp:staticDraw` — the GAME OVER static repeated beside the 4:3 centre |
 
 ## C12-DRAW (title only)
 

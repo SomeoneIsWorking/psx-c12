@@ -1,6 +1,7 @@
 #include "runtime/runtime.h"
 
 #include "camera/stick_camera.h"
+#include "camera/visor_aim.h"
 #include "cd/cd_command_completion.h"
 #include "cinema/cinema_skip.h"
 #include "facts/title_facts.h"
@@ -8,8 +9,10 @@
 #include "render/bounds_screen_test.h"
 #include "render/camera_depth.h"
 #include "render/cell_collector.h"
+#include "render/static_screen.h"
 #include "render/view_frustum.h"
 #include "render/visor_frame.h"
+#include "render/world_depth.h"
 #include "render/world_mesh_pass.h"
 #include "runtime/session.h"
 #include "save/stage_autosave.h"
@@ -32,6 +35,7 @@ constexpr psx::game::HostIdentity kHostIdentity{.userDataName = "c12"};
 // title's own completion owner (cd_command_completion).
 Runtime::Runtime()
     : vsync_({.entry = kVSyncAddress, .queryCounter = kVSyncQueryCounterAddress}),
+      dmaCallbacks_(kDmaCallbackTableAddress),
       libcd_({.read = kCdReadAddress, .readSync = kCdReadSyncAddress, .command = kCdCommandAddress},
              {.lastPositionAddress = kCdLastPositionAddress, .lastModeAddress = kCdLastModeAddress},
              kCdReadyCallbackSlotAddress,
@@ -40,6 +44,7 @@ Runtime::Runtime()
 
 void Runtime::registerOverrides(Game &game) {
   vsync_.bind(game);
+  dmaCallbacks_.bind(game);
   libcd_.bind(game);
   installTitleOverrides(game);
   installViewFrustumOverride(game);
@@ -47,9 +52,12 @@ void Runtime::registerOverrides(Game &game) {
   installWorldMeshPassOverride(game);
   installBoundsScreenTestOverrides(game);
   installCameraDepthOverrides(game);
+  installWorldDepth(game);
+  installStaticScreen(game);
   VisorFrame::registerOverrides(game);
   CinemaSkip::registerOverrides(game);
   StickCamera::registerOverrides(game);
+  VisorAim::registerOverrides(game);
   DrawReplay::registerOverrides(game);
   StageAutosave::registerOverrides(game);
 }

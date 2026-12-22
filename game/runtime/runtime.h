@@ -2,6 +2,7 @@
 
 #include "debug/debug_menu.h"
 #include "game_runtime.h"
+#include "stock_dma_callbacks.h"
 #include "stock_libcd.h"
 #include "stock_vsync.h"
 #include "widescreen/widescreen_policy.h"
@@ -37,6 +38,7 @@ public:
 
 private:
   psx::hle::StockVSync vsync_;
+  psx::hle::StockDmaCallbacks dmaCallbacks_;
   psx::cd::GuestInterruptLibcd libcd_;
   WidescreenPolicy widescreenPolicy_;
   DebugMenu debugMenu_;

@@ -17,8 +17,11 @@ Frame loop: owned. Each step begins the logic frame, resumes the guest's update 
 | `DebugMenu` | `game/debug/debug_menu.*` | The Debug tab and `warp <mission>`, over the missions a new game plays |
 | `MissionWarp` | `game/debug/mission_warp.*` | The mission warp: the guest's next-mission request with a chosen mission, applied at a frame start |
 | `PublisherCardSkip` | `game/frontend/publisher_card_skip.*` | Start/Cross ends the front end's publisher card from its first frame |
-| `StageAutosave` | `game/save/stage_autosave.*` | The chapter save prompt (`Mission_SavePrompt` `0x8005D438`) as an autosave into psxport `CardAutosave` host copies, the player's card writes kept too (`Card_SyncResult` `0x8005AEA4`), and the title menu's CONTINUE on the newest copy |
+| `PortOptions`, `TextSlot` | `game/frontend/port_options.*`, `text_slot.*` | The port's settings as rows of the front end's OPTIONS menu; a text table slot lent to a label |
+| `StageAutosave` | `game/save/stage_autosave.*` | The chapter save prompt (`Mission_SavePrompt` `0x8005D438`) as an autosave into psxport `CardAutosave` host copies, the player's card writes kept too (`Card_SyncResult` `0x8005AEA4`), and the title menu's CONTINUE on the newest copy; a save terminal the player walks up to (`SaveTerminal_Update` `0x8009A684`) saves by itself |
+| `save_file` | `game/save/save_file.*` | The save file's checks, place name, build and restore |
 | `StickCamera` | `game/camera/stick_camera.*` | Around `Camera_ManualInput` (`0x80015BB0`), which orbits from the analog pad's right stick (`Runtime::analogPad`): the stick's vertical sense and the R3 recentre |
+| `VisorAim` | `game/camera/visor_aim.*` | `VisorAim_Update` (`0x800364A8`) while the visor is worn: the view turns by the stick's deflection, or by a held d-pad direction that gathers speed; otherwise the guest's own under `RetailDepthRange` |
 | `CinemaSkip` | `game/cinema/cinema_skip.*` | After `Pad_Scan` (`0x80043DEC`): Start bound to the cinema skip action while a cinema runs, so `Cinema_Update` takes its own skip on Start |
 | `completeCdReadySyncCommand` | `game/cd/cd_command_completion.*` | `CdReadySync` (`0x800ABD98`) and the command-status completion it owes |
 | `rebuildViewFrustumCorners` | `game/render/view_frustum.*` | `FUN_800660D8`, widened with the canvas |
@@ -26,8 +29,11 @@ Frame loop: owned. Each step begins the logic frame, resumes the guest's update 
 | `CellOutput`, `WorldVisibility` | `game/render/cell_output.*` | Guest and host cell outputs; the published list, nearest first |
 | `boxScreenTest`, `sphereScreenTest` | `game/render/bounds_screen_test.*` | `0x800A9E78`/`0x800AA130`: the bounding-volume screen tests every object, actor and effect is culled by, widened by the canvas margin |
 | `drawWorldMeshPass` | `game/render/world_mesh_pass.*` | `FUN_8006769C`: terrain polygons, the widened screen reject, the extended far clip |
+| `installWorldDepth` | `game/render/world_depth.*` | The depth test between the terrain pass's polygons and the models' (`Model_DrawFaces` `0x800B9AD4`) |
+| `HangingCable` | `game/render/hanging_cable.*` | `Cable_Draw`, found in the resident mission module by its opening words: the cable's pieces culled at the widened picture's edges |
+| `installStaticScreen` | `game/render/static_screen.*` | `Static_Draw` (`0x8008186C`): the GAME OVER static over the widened picture |
 | `FogTables` | `game/render/fog_table.*` | The fade tables, stretched by the draw distance scale |
-| `installCameraDepthOverrides`, `spliceLongTable`, `orderingTableRoot` | `game/render/camera_depth.*` | The main camera's longer ordering table at its own shift in the title data window (binders, `Gfx_SwapAndSubmit`, `Camera_ClearTables`, `Effect_Draw`) and its GTE depth cue, grown with the draw distance, so models and effects reach the stretched far and sort as retail does |
+| `installCameraDepthOverrides`, `spliceLongTable`, `orderingTableRoot` | `game/render/camera_depth.*` | The main camera's longer ordering table at its own shift in the title data window (binders, `Gfx_SwapAndSubmit`, `Camera_ClearTables`, `Effect_Draw`) and its GTE depth cue, grown with the draw distance, so models and effects reach the stretched far and sort as retail does; `RetailDepthRange` for game logic that reads the range; `LongTableContinuity` rebuilds the table after a state load |
 | `VisorFrame` | `game/render/visor_frame.*` | `Visor_Draw` (`0x80090214`): the visor's rounded frame lines moved to the drawn picture's edges, again for each in-between |
 | `DrawReplay` | `game/replay/draw_replay.*` | The 60 fps in-betweens: samples at `Game_Draw` (`0x80038440`) and replays it per in-between |
 | `DrawSection` | `game/replay/draw_section.*` | `Game_Draw` as psxport's `ReplaySection`: its run and the main camera's ordering table |

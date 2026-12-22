@@ -33,17 +33,23 @@ if(C12_BUILD_RUNTIME)
     game/debug/debug_menu.cpp
     game/debug/mission_warp.cpp
     game/camera/stick_camera.cpp
+    game/camera/visor_aim.cpp
     game/cinema/cinema_skip.cpp
     game/frame/frame_driver.cpp
     game/frame/vsync_continuation.cpp
+    game/frontend/port_options.cpp
     game/frontend/publisher_card_skip.cpp
+    game/frontend/text_slot.cpp
     game/render/bounds_screen_test.cpp
     game/render/camera_depth.cpp
     game/render/cell_collector.cpp
     game/render/cell_output.cpp
     game/render/fog_table.cpp
+    game/render/hanging_cable.cpp
+    game/render/static_screen.cpp
     game/render/view_frustum.cpp
     game/render/visor_frame.cpp
+    game/render/world_depth.cpp
     game/render/world_mesh_pass.cpp
     game/replay/camera_motion.cpp
     game/replay/draw_replay.cpp
@@ -52,6 +58,7 @@ if(C12_BUILD_RUNTIME)
     game/replay/object_motion.cpp
     game/runtime/runtime.cpp
     game/runtime/session.cpp
+    game/save/save_file.cpp
     game/save/stage_autosave.cpp
     game/title/enhancements.cpp
     game/widescreen/canvas_widening.cpp

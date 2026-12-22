@@ -15,6 +15,7 @@
 
 #include <cstdint>
 #include <functional>
+#include <optional>
 
 class Core;
 class Game;
@@ -30,8 +31,9 @@ struct DepthCue {
 DepthCue stretchedDepthCue(DepthCue retail, const psx::game::DrawDistance &distance);
 
 // Maps the title data window and wraps both camera binders (lengthen the main camera's table), Gfx_SwapAndSubmit
-// (splice it back), Camera_ClearTables (retail fields before the clear), Effect_Draw (a range-sized effect keeps the retail range) and SetFogNearFar (stretch the main
-// camera's depth cue); at 0 percent the retail table and depth cue stand.
+// (splice it back), Camera_ClearTables (retail fields before the clear), Effect_Draw (a range-sized effect keeps the
+// retail range) and SetFogNearFar (stretch the main camera's depth cue); at 0 percent the retail table and depth cue
+// stand.
 void installCameraDepthOverrides(Game &game);
 
 // Where DrawOTag will walk the table at `table` of `length` entries from: its last entry, or for the long table the
@@ -41,5 +43,39 @@ std::uint32_t orderingTableRoot(Core &core, std::uint32_t table, std::uint32_t l
 // When the main camera's build table is the long table, splices it into the camera's own build table through `write`
 // and returns that table's walk root; 0 otherwise.
 std::uint32_t spliceLongTable(Core &core, const std::function<void(std::uint32_t, std::uint32_t)> &write);
+
+// The long table lives outside guest RAM, so a loaded machine state leaves the main camera on one it does not carry.
+// When the guest is not where this left it at the last frame's end, the table is built again, empty: that frame's own
+// packets are lost and the next draws whole.
+class LongTableContinuity {
+public:
+  void frameStart(Core &core);
+  void frameEnd(Core &core);
+
+private:
+  struct Mark {
+    std::uint32_t frame = 0;
+    std::uint32_t packetCursor = 0;
+
+    friend bool operator==(const Mark &, const Mark &) = default;
+  };
+  static Mark read(Core &core);
+
+  std::optional<Mark> last_;
+};
+
+// While it lives the main camera's range field is the retail one, for game logic that reads it as a signed half word.
+class RetailDepthRange {
+public:
+  explicit RetailDepthRange(Core &core);
+  ~RetailDepthRange();
+  RetailDepthRange(const RetailDepthRange &) = delete;
+  RetailDepthRange &operator=(const RetailDepthRange &) = delete;
+
+private:
+  Core &core_;
+  std::uint32_t camera_ = 0; // 0 when the range was the retail one already
+  std::uint16_t stretched_ = 0;
+};
 
 } // namespace c12

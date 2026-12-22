@@ -215,6 +215,44 @@ DepthCue stretchedDepthCue(DepthCue retail, const psx::game::DrawDistance &dista
               dqb, std::numeric_limits<std::int32_t>::min(), std::numeric_limits<std::int32_t>::max()))};
 }
 
+LongTableContinuity::Mark LongTableContinuity::read(Core &core) {
+  return {core.mem_r32(kFrameCountAddress), core.mem_r32(kPacketCursorAddress)};
+}
+
+void LongTableContinuity::frameStart(Core &core) {
+  const std::uint32_t camera = mainCamera(core);
+  if (last_ == read(core) || !drawsLong(core, camera)) {
+    return;
+  }
+  const psx::game::DrawDistance distance = currentDrawDistance();
+  if (distance.increased()) {
+    lengthen(core, camera, distance);
+  } else {
+    shorten(core, camera);
+  }
+  lucent::info("c12-draw", "a loaded state's long ordering table built again");
+}
+
+void LongTableContinuity::frameEnd(Core &core) {
+  last_ = read(core);
+}
+
+RetailDepthRange::RetailDepthRange(Core &core) : core_(core) {
+  const std::uint32_t camera = mainCamera(core);
+  if (!drawsLong(core, camera)) {
+    return;
+  }
+  camera_ = camera;
+  stretched_ = core.mem_r16(camera + kCameraDepthRange);
+  core.mem_w16(camera + kCameraDepthRange, static_cast<std::uint16_t>(retailRange(core, camera)));
+}
+
+RetailDepthRange::~RetailDepthRange() {
+  if (camera_ != 0) {
+    core_.mem_w16(camera_ + kCameraDepthRange, stretched_);
+  }
+}
+
 std::uint32_t orderingTableRoot(Core &core, std::uint32_t table, std::uint32_t length) {
   const std::uint32_t camera = mainCamera(core);
   if (table == kLongTableAddress && drawsLong(core, camera)) {

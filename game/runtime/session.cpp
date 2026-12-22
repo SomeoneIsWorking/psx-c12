@@ -25,4 +25,20 @@ StageAutosave &stageAutosave(Core &core) {
   return static_cast<Session &>(*core.game->sessionState).stageAutosave;
 }
 
+VisorAim &visorAim(Core &core) {
+  return static_cast<Session &>(*core.game->sessionState).visorAim;
+}
+
+PortOptions &portOptions(Core &core) {
+  return static_cast<Session &>(*core.game->sessionState).portOptions;
+}
+
+HangingCable &hangingCable(Core &core) {
+  return static_cast<Session &>(*core.game->sessionState).hangingCable;
+}
+
+LongTableContinuity &longTableContinuity(Core &core) {
+  return static_cast<Session &>(*core.game->sessionState).longTable;
+}
+
 } // namespace c12

@@ -2,7 +2,10 @@
 // card save the player makes kept with it, as psxport CardAutosave host copies.
 #pragma once
 
+#include "frontend/text_slot.h"
+
 #include <cstdint>
+#include <set>
 
 class Core;
 class Game;
@@ -14,9 +17,10 @@ namespace c12 {
 // open the same screen. LOAD GAME reads a block back, restores the state and enters scene state 7.
 //
 // Here the prompt is replaced: the same Save_BuildImage runs into its own file buffer and the image becomes the newest
-// host copy, the card untouched. A card save the player writes is kept the same way, without the icon. With a copy
-// held, the title menu gains a selected CONTINUE that puts the copy's state where a card load puts it and leaves the
-// front end the way that load does.
+// host copy, the card untouched. A save terminal does the same when the player walks up to it, once until he has left
+// it; its action button still opens the screen. A card save the player writes is kept the same way, without the icon.
+// With a copy held, the title menu gains a selected CONTINUE that puts the copy's state where a card load puts it and
+// leaves the front end the way that load does.
 class StageAutosave {
 public:
   static void registerOverrides(Game &game);
@@ -26,13 +30,18 @@ public:
 private:
   static void savePrompt(Core *core);
   static void cardSyncResult(Core *core);
+  static void terminalUpdate(Core *core);
+  static bool keepSave(Core &core, std::uint32_t point);
+  void touchTerminal(Core &core, std::uint32_t terminal);
   void syncPromptOverride(Core &core);
   void offerContinue(Core &core);
   void continueNewest(Core &core);
 
   bool promptReplaced_ = false;
-  // The CONTINUE label's string and its text table slot while the front end shows it.
-  std::uint32_t continueLabel_ = 0;
+  // The terminals the player has been away from since they last saved, by object address.
+  std::set<std::uint32_t> armedTerminals_;
+  // CONTINUE's label, in a text table slot no front-end text fills.
+  TextSlot continueLabel_{0x12Du};
 };
 
 } // namespace c12

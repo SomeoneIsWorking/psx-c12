@@ -25,6 +25,9 @@ inline constexpr std::uint32_t kCdLastModeAddress = 0x800EEED4u;
 
 // libcd CdReadyCallback slot and data-ready status.
 inline constexpr std::uint32_t kCdReadyCallbackSlotAddress = 0x800EEEBCu;
+// DMACallback's table, a word a channel. The speech stream's end marks are handled in channel 3's (0x80057EC0), the
+// sound uploads' ends in channel 4's.
+inline constexpr std::uint32_t kDmaCallbackTableAddress = 0x800EEE74u;
 inline constexpr std::uint8_t kCdReadyStatus = 1u;
 
 // Command-status callback slot; the guest installs FUN_80057f7c, which sets 0x800F0778 and decrements 0x800F0758.
@@ -57,6 +60,9 @@ inline constexpr std::uint32_t kFrameLoopVSyncReturn = 0x80038104u;
 // which lets buttons end the card only below kFrontEndCardButtonsFrom.
 inline constexpr std::uint32_t kSceneStateFrontEnd = 6u;
 inline constexpr std::uint32_t kModuleSlotAddress = 0x800EFEACu;
+// A module buffer starts with its section count and one {offset, code bytes, relocations} per section.
+inline constexpr std::uint32_t kModuleCodeBytes = 0x8u;
+inline constexpr std::uint32_t kModuleHeaderBytes = 0x20u;
 inline constexpr std::uint32_t kFrontEndFrameVSyncReturn = 0x1848u;
 inline constexpr std::uint32_t kFrontEndState = 0x35E4u;
 inline constexpr std::uint32_t kFrontEndStateCard = 1u;
@@ -64,6 +70,13 @@ inline constexpr std::uint32_t kFrontEndCardHold = 0x3628u;
 inline constexpr std::uint32_t kFrontEndCardButtonsFrom = 0x96u;
 // The buttons pressed this frame (gp+0xA54, the pad scan's edges) and Start/Cross, the title's confirm.
 inline constexpr std::uint32_t kPressedButtonsAddress = 0x800F0664u;
+inline constexpr std::uint32_t kHeldButtonsAddress = 0x800F0660u; // gp+0xA50
+inline constexpr std::uint32_t kPressedUp = 0x4u;
+inline constexpr std::uint32_t kPressedDown = 0x8u;
+inline constexpr std::uint32_t kPressedBack = 0x10u;
+inline constexpr std::uint32_t kPressedAccept = 0x20u;
+inline constexpr std::uint32_t kPressedLeft = 0x1u;
+inline constexpr std::uint32_t kPressedRight = 0x2u;
 inline constexpr std::uint32_t kConfirmButtons = 0x1020u;
 
 // Pad_Scan, the active cinema (gp+0xA70, 0 when none) and the control table (gp+0x154): a pointer per action to its
@@ -75,6 +88,8 @@ inline constexpr std::uint32_t kControlTableAddress = 0x800EFD64u;
 inline constexpr std::uint32_t kControlPauseAction = 0x20u;
 inline constexpr std::uint32_t kControlSkipAction = 0x28u;
 inline constexpr std::uint32_t kButtonFlags = 0x6u;
+// Its owner (u32) is the reader that took the press, 0 when none has.
+inline constexpr std::uint32_t kButtonTaken = 0x8u;
 inline constexpr std::uint16_t kButtonDown = 0x2u;
 
 // Camera_ManualInput (once a tick from Camera_Update, with the camera controller in a0) reads g_PadRightStick's y
@@ -165,6 +180,7 @@ inline constexpr std::uint32_t kRigPosition = 0x20u;
 inline constexpr std::uint32_t kDrawTableLengthAddress = 0x1F800066u;
 inline constexpr std::uint32_t kDrawTableAddress = 0x1F800068u;
 inline constexpr std::uint32_t kPacketCursorAddress = 0x1F80006Cu;
+inline constexpr std::uint32_t kFrameCountAddress = 0x800F08C4u; // gp+0xCB4, one a frame of the scene loop
 inline constexpr std::uint32_t kPacketEndAddress = 0x1F800070u;
 // ScreenEffect_Draw runs the active screen effect once a gameplay frame, before Game_Draw. Visor_Draw (effect 2) builds
 // the visor's rounded frame first when it fits: a LINE_G2 from x 0 and one from x 512 on each of 176 rows, end to end
@@ -209,6 +225,18 @@ inline constexpr std::uint32_t kZoneProjectionDistanceAddress = 0x800F921Cu;
 inline constexpr std::uint32_t kZoneFrustumReachAddress = 0x800F9220u;
 // Normalizes the (x, y, z) word triple at a0, writing the result to a1.
 inline constexpr std::uint32_t kVectorNormalizeAddress = 0x800A1F10u;
+
+// Model_Draw(instance, camera) and the face loop under it, which projects and stores every model face.
+inline constexpr std::uint32_t kModelDrawAddress = 0x800A39C8u;
+inline constexpr std::uint32_t kModelFacesAddress = 0x800B9AD4u;
+
+// Static_Draw: the GAME OVER static, in the main camera's nearest slot. Its last packet is the subtractive TILE over
+// the buffer; below it lie the noise sprites, each 0x18 bytes with a shuffled palette's upload (A0 at +0x1C) behind it.
+inline constexpr std::uint32_t kStaticDrawAddress = 0x8008186Cu;
+inline constexpr std::uint32_t kStaticTileBytes = 0x14u;
+inline constexpr std::uint32_t kStaticSpriteBytes = 0x5Cu;
+inline constexpr std::uint32_t kStaticUploadCommand = 0x1Cu;
+inline constexpr std::uint32_t kUploadCommand = 0xA0000000u;
 
 // World terrain polygon pass and the guest words it reads; the header is the zone/visibility state block.
 inline constexpr std::uint32_t kWorldMeshPassAddress = 0x8006769Cu;
@@ -276,9 +304,42 @@ inline constexpr std::uint32_t kSaveContextAddress = 0x800F05E8u;      // gp+0x9
 inline constexpr std::uint32_t kSavePromptActiveAddress = 0x800EFEBCu; // gp+0x2AC: a mission-start save
 inline constexpr std::uint32_t kSavePromptPointAddress = 0x800EFEB8u;  // gp+0x2A8: the save point's name index
 inline constexpr std::uint32_t kSaveContextBytes = 0x534u;
+// SaveTerminal_Update, the running object (gp+0x9CC) a terminal: its record names the save point, its state holds the
+// trigger's flags and whether the card screen opens this frame. The player is gp+0x9BC. A trigger is offered while it
+// is the one the action button would use.
+inline constexpr std::uint32_t kSaveTerminalUpdateAddress = 0x8009A684u;
+inline constexpr std::uint32_t kCurrentObjectAddress = 0x800F05DCu;
+inline constexpr std::uint32_t kPlayerPointerAddress = 0x800F05CCu;
+inline constexpr std::uint32_t kObjectRecord = 0x10u;
+inline constexpr std::uint32_t kObjectState = 0xBCu;
+inline constexpr std::uint32_t kTerminalRecordPoint = 0x34u;
+inline constexpr std::uint32_t kTerminalTriggerFlags = 0x18u;
+inline constexpr std::uint32_t kTriggerOffered = 0x200u;
+inline constexpr std::uint32_t kTerminalOpens = 0x44u;
+inline constexpr std::uint32_t kSaveContextLoads = 0x8u;    // in its first word: opened to load
+inline constexpr std::uint32_t kSaveContextLoaded = 0x200u; // there too: SaveScreen_Close goes into the loaded game
 inline constexpr std::uint32_t kSaveContextFileBuffer = 0x4u;
 inline constexpr std::uint32_t kSaveContextWriteBuffer = 0x8u;
 inline constexpr std::uint32_t kSaveContextBuffers = 0x14u; // +4 to +0x10: the four buffer words Save_FreeBuffers frees
+// The card screen: SaveScreen_Update runs once a frame while its context is there, SaveScreen_Close frees it. The first
+// update sets the screen flags' bit 0 and holds the play; the close clears both. gp+0xBA8 takes how it was left.
+inline constexpr std::uint32_t kSaveScreenUpdateAddress = 0x80059BD0u;
+inline constexpr std::uint32_t kSaveScreenCloseAddress = 0x8005AAD8u;
+inline constexpr std::uint32_t kScreenFlagsAddress = 0x800F151Cu;
+inline constexpr std::uint32_t kScreenHoldsPlay = 0x1u;
+inline constexpr std::uint32_t kPlayHeldAddress = 0x800F1B4Cu;
+inline constexpr std::uint32_t kScreenResultAddress = 0x800F07B8u;
+inline constexpr std::uint32_t kScreenLeft = 0x10u;
+// Text: Text_Width(string, glyph widths, 0) and Text_Draw(style, string), the style {font, colour, x, y, shadow,
+// camera}. The menu font's second word is its glyph table. A prompt is Prompt_Draw(place, text, 0, camera, 0, 0, 0).
+inline constexpr std::uint32_t kTextWidthAddress = 0x800619C8u;
+inline constexpr std::uint32_t kTextDrawAddress = 0x80061BB4u;
+inline constexpr std::uint32_t kMenuFontAddress = 0x800CC4BCu;
+inline constexpr std::uint32_t kPromptDrawAddress = 0x80093780u;
+inline constexpr std::uint32_t kPromptBackAddress = 0x800D0A6Cu;
+inline constexpr std::uint32_t kPromptAcceptAddress = 0x800D0A8Cu;
+inline constexpr std::uint32_t kBackText = 0x15Bu;
+inline constexpr std::uint32_t kSelectText = 0x16Au;
 inline constexpr std::uint32_t kCardFuncWriteFile = 4u;
 inline constexpr std::uint32_t kSaveFileBytes = 0x1980u;
 inline constexpr std::uint32_t kSaveHeaderBytes = 0x208u;
@@ -304,8 +365,72 @@ inline constexpr std::uint32_t kMenuItemNext = 0x4u;
 inline constexpr std::uint32_t kMenuItemEnabled = 0x8u;
 inline constexpr std::uint32_t kMenuCount = 0x7Cu;
 inline constexpr std::uint32_t kMenuItemsMax = 10u;
+// The front end's OPTIONS menu, of the same kind: CONTROLLER, SOUND, SCREEN SETUP. Accept takes the item's next state
+// (state 6 is this menu itself) with a click; Up and Down play kMenuMoveSoundAddress.
+inline constexpr std::uint32_t kFrontEndStateOptions = 6u;
+inline constexpr std::uint32_t kFrontEndOptionsMenu = 0x3188u;
+inline constexpr std::uint32_t kRetailOptionsMenuCount = 3u;
+// The front end's menu draw (menu, column): its backing tile is the first packet it takes, from y 0x97, and its rows go
+// down from the text cursor's y, 11 a row, which it leaves at the menu's top.
+inline constexpr std::uint32_t kFrontEndMenuDraw = 0x1FA0u;
+inline constexpr std::uint32_t kFrontEndMenuTop = 0x360Au;
+inline constexpr std::uint32_t kFrontEndTextY = 0x361Au;
+inline constexpr std::uint32_t kMenuBackingY = 0xEu;
+inline constexpr std::int32_t kMenuRowHeight = 11;
+// Sound_Play(sound, 0, 0, 0, 0), the fifth argument on the stack.
+inline constexpr std::uint32_t kSoundPlayAddress = 0x8005F700u;
+inline constexpr std::uint32_t kMenuMoveSoundAddress = 0x800D2DA4u;
+inline constexpr std::uint32_t kMenuAcceptSoundAddress = 0x800D2DC0u;
 inline constexpr std::uint32_t kRetailMainMenuCount = 3u;
 inline constexpr std::uint32_t kLoadGameText = 0x157u;
 inline constexpr std::uint32_t kTextTableAddress = 0x800F1BC4u;
+
+// VisorAim_Update, once a tick from the player's own update while the visor (mode 1, held on kControlVisorAction) or a
+// mounted view (mode 2) is up: turns the view by half the crosshair's angle off the centre. Its state: mode, pitch and
+// yaw (u16 each, 4096 a turn), the player object, the hum's sound handle, the crosshair's column and row, its unit
+// vector (4.12), the pitch and yaw rates (words) and the crosshair's d-pad speeds. The angles come from the crosshair
+// scaled to the camera's depth range, read as a signed half word. The pitch is held to kVisorPitchLimit either way.
+inline constexpr std::uint32_t kVisorAimUpdateAddress = 0x800364A8u;
+inline constexpr std::uint32_t kVisorModeAddress = 0x800F14B8u;
+inline constexpr std::uint16_t kVisorModeWorn = 1u;
+inline constexpr std::uint32_t kVisorPitchAddress = 0x800F14BAu;
+inline constexpr std::uint32_t kVisorYawAddress = 0x800F14BCu;
+inline constexpr std::uint32_t kVisorPlayerAddress = 0x800F14C8u;
+inline constexpr std::uint32_t kVisorSoundAddress = 0x800F14F0u;
+inline constexpr std::uint32_t kNoSound = 0xFFFFFFFFu;
+inline constexpr std::uint32_t kVisorCrosshairAddress = 0x800F14FCu;
+inline constexpr std::int32_t kVisorCentreX = 0x100;
+inline constexpr std::int32_t kVisorCentreY = 0x78;
+inline constexpr std::uint32_t kVisorDirectionAddress = 0x800F1500u;
+inline constexpr std::uint32_t kVisorPitchRateAddress = 0x800F1508u;
+inline constexpr std::uint32_t kVisorYawRateAddress = 0x800F150Cu;
+inline constexpr std::uint32_t kVisorCrosshairSpeedAddress = 0x800F1518u;
+inline constexpr double kVisorPitchLimit = 0x31C;
+inline constexpr std::uint32_t kVisorSoundUpdateAddress = 0x8006151Cu; // (handle, 0, 1)
+inline constexpr std::uint32_t kVisorTickEndAddress = 0x8006C674u;
+inline constexpr std::uint32_t kControlVisorAction = 0x1Cu;
+inline constexpr std::uint32_t kButtonTakenByVisor = 4u;
+// The active pad's port (u16), its mode (u16, bit 6 while its sticks report) and each port's stick bytes (left x, y,
+// right x, y).
+inline constexpr std::uint32_t kPadPortAddress = 0x800F1B54u;
+inline constexpr std::uint32_t kPadModeAddress = 0x800F1B56u;
+inline constexpr std::uint16_t kPadModeAnalog = 0x40u;
+inline constexpr std::uint32_t kPadSticksAddress = 0x80102F0Cu;
+inline constexpr std::uint32_t kPadStateStride = 0x30u;
+// The four direction actions, each with the kButtonFlags and kButtonTaken words of the control table's records.
+inline constexpr std::uint32_t kAimUpActionAddress = 0x800CCD3Cu;
+inline constexpr std::uint32_t kAimDownActionAddress = 0x800CCD5Cu;
+inline constexpr std::uint32_t kAimLeftActionAddress = 0x800CCD7Cu;
+inline constexpr std::uint32_t kAimRightActionAddress = 0x800CCD9Cu;
+// The player object's body record, its yaw and the flag that it was turned; its actor's flags; its class's eye height.
+inline constexpr std::uint32_t kObjectBody = 0x9Cu;
+inline constexpr std::uint32_t kBodyYaw = 0x1Au;
+inline constexpr std::uint32_t kBodyTurned = 0x4u;
+inline constexpr std::uint32_t kObjectActor = 0xB0u;
+inline constexpr std::uint32_t kActorFlags = 0x10u;
+inline constexpr std::uint32_t kActorCrouched = 0x40000000u;
+inline constexpr std::uint32_t kClassEyeHeight = 0x44u;
+// A MATRIX's translation words.
+inline constexpr std::uint32_t kMatrixTranslation = 0x14u;
 
 } // namespace c12

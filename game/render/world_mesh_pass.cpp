@@ -1,6 +1,7 @@
 #include "render/world_mesh_pass.h"
 
 #include "core.h"
+#include "emit_memory.h"
 #include "facts/title_facts.h"
 #include "game.h"
 #include "gte.h"
@@ -112,10 +113,21 @@ std::int32_t wrapAbs(std::int32_t value) {
 
 struct WorkVertex {
   std::uint32_t color = 0;
-  std::uint32_t screen = 0;
+  psx::gte::ProjectedVertex screen;
   std::uint32_t model = 0;
   std::uint32_t depthUv = 0;
 };
+
+// Where INTPL puts a split point `weight` / 0x1000 of the way from its edge's screen midpoint to its projection.
+GtePlace edgeBlend(const GtePlace &a, const GtePlace &b, const GtePlace &projected, std::int32_t weight) {
+  const float share = static_cast<float>(weight) / static_cast<float>(kRefineAreaLimit);
+  const float x = (a.x + b.x) * 0.5f;
+  const float y = (a.y + b.y) * 0.5f;
+  GtePlace place = projected;
+  place.x = x + (projected.x - x) * share;
+  place.y = y + (projected.y - y) * share;
+  return place;
+}
 
 enum class Flow : std::uint8_t { Next, Stop };
 
@@ -193,7 +205,8 @@ private:
   std::array<std::uint16_t, 4> shadeIndex_{};
   std::array<std::uint32_t, 4> uv_{};
   std::array<std::uint32_t, 4> colors_{};
-  std::array<std::uint32_t, 4> screen_{};
+  psx::gte::ProjectedVertex firstScreen_;
+  std::array<psx::gte::ProjectedVertex, 4> screen_{};
   std::array<WorkVertex, kWorkVertices> work_{};
 
   // Subdivision plan.
@@ -344,7 +357,8 @@ Step WorldMeshPass::projectPolygon() {
     core_.gte().writeData(psx::gte::kVxy0, work_[3].model);
     core_.gte().writeData(psx::gte::kVz0, work_[3].depthUv);
     const std::int32_t firstArea = static_cast<std::int32_t>(core_.gte().readData(psx::gte::kMac0));
-    setScratch(kSlotFirstScreen, core_.gte().projected(0).word());
+    firstScreen_ = core_.gte().projected(0);
+    setScratch(kSlotFirstScreen, firstScreen_.word());
     core_.gte().execute(psx::gte::kRtps);
     core_.gte().execute(psx::gte::kNclip);
     const std::int32_t secondArea = static_cast<std::int32_t>(core_.gte().readData(psx::gte::kMac0));
@@ -477,15 +491,13 @@ void WorldMeshPass::prepareAttributes() {
   texturePage_ = core_.mem_r16(attribute_ + 0xA);
   writeFlatTexture();
 
-  const std::uint32_t first = scratch(kSlotFirstScreen);
   if (quad_) {
-    screen_ = {
-        first, core_.gte().projected(0).word(), core_.gte().projected(1).word(), core_.gte().projected(2).word()};
+    screen_ = {firstScreen_, core_.gte().projected(0), core_.gte().projected(1), core_.gte().projected(2)};
     for (std::uint32_t i = 0; i < 4; ++i) {
       setScratch(kSlotDepths + 4 * i, core_.gte().readData(psx::gte::kSz0 + i));
     }
   } else {
-    screen_ = {core_.gte().projected(0).word(), core_.gte().projected(1).word(), core_.gte().projected(2).word(), 0};
+    screen_ = {core_.gte().projected(0), core_.gte().projected(1), core_.gte().projected(2), {}};
     for (std::uint32_t i = 0; i < 3; ++i) {
       setScratch(kSlotDepths + 4 * i, core_.gte().readData(psx::gte::kSz1 + i));
     }
@@ -514,11 +526,12 @@ void WorldMeshPass::writeFlatPositions() {
   if (subdivision_ != 0) {
     return;
   }
-  core_.mem_w32(packet_ + 8, screen_[0]);
-  core_.mem_w32(packet_ + 0x14, screen_[1]);
-  core_.mem_w32(packet_ + 0x20, screen_[2]);
+  const psx::present::EmitMemory memory(core_);
+  memory.storeVertex(packet_ + 8, screen_[0]);
+  memory.storeVertex(packet_ + 0x14, screen_[1]);
+  memory.storeVertex(packet_ + 0x20, screen_[2]);
   if (quad_) {
-    core_.mem_w32(packet_ + 0x2C, screen_[3]);
+    memory.storeVertex(packet_ + 0x2C, screen_[3]);
   }
 }
 
@@ -598,7 +611,7 @@ void WorldMeshPass::emitSubdivided() {
     std::uint16_t uv = 0;
     if (index < (storedVertices_ >> 1)) {
       vertex = work_[index];
-      core_.gte().writeData(psx::gte::kSxy2, vertex.screen);
+      core_.gte().writeData(psx::gte::kSxy2, vertex.screen.word());
       uv = static_cast<std::uint16_t>(vertex.depthUv >> 16);
     } else {
       uv = buildSubdivisionVertex(index, pairPtr, vertex);
@@ -641,27 +654,29 @@ std::uint16_t WorldMeshPass::buildSubdivisionVertex(std::uint32_t index, std::ui
   const std::uint32_t vSum = ((a.depthUv >> 24) & 0xFFu) + ((b.depthUv >> 24) & 0xFFu);
   const std::uint16_t uv = static_cast<std::uint16_t>((uSum >> 1) | ((vSum >> 1) << 8));
 
+  const psx::gte::ProjectedVertex projected = core_.gte().projected(2);
+  vertex.screen = projected;
   const bool refine = area_ < static_cast<std::int32_t>(kRefineAreaLimit) && (fine_ == 0 || index >= storedVertices_);
   if (refine) {
-    const std::int32_t sx0 = (static_cast<std::int16_t>(a.screen) + static_cast<std::int16_t>(b.screen)) >> 1;
-    const std::int32_t sy0 =
-        (static_cast<std::int16_t>(a.screen >> 16) + static_cast<std::int16_t>(b.screen >> 16)) >> 1;
-    const std::uint32_t projected = core_.gte().projected(2).word();
+    const std::int32_t sx0 = (sx(a.screen.word()) + sx(b.screen.word())) >> 1;
+    const std::int32_t sy0 = (sy(a.screen.word()) + sy(b.screen.word())) >> 1;
     core_.gte().writeData(psx::gte::kIr0, static_cast<std::uint32_t>(area_));
     core_.gte().writeData(psx::gte::kIr1, static_cast<std::uint32_t>(sx0));
     core_.gte().writeData(psx::gte::kIr2, static_cast<std::uint32_t>(sy0));
-    core_.gte().writeControl(psx::gte::kFarRed, static_cast<std::uint32_t>(sx(projected)));
-    core_.gte().writeControl(psx::gte::kFarRed + 1, static_cast<std::uint32_t>(sy(projected)));
+    core_.gte().writeControl(psx::gte::kFarRed, static_cast<std::uint32_t>(sx(projected.word())));
+    core_.gte().writeControl(psx::gte::kFarRed + 1, static_cast<std::uint32_t>(sy(projected.word())));
     core_.gte().execute(psx::gte::kIntpl);
     const std::uint32_t blendedY = core_.gte().readData(psx::gte::kIr2);
     const std::uint32_t blendedX = core_.gte().readData(psx::gte::kIr1);
-    core_.gte().writeData(psx::gte::kSxy2, (blendedX & 0xFFFFu) | (blendedY << 16));
+    const std::uint32_t blended = (blendedX & 0xFFFFu) | (blendedY << 16);
+    core_.gte().writeData(psx::gte::kSxy2, blended);
+    vertex.screen = {blended, edgeBlend(a.screen.place(), b.screen.place(), projected.place(), area_)};
   }
   if (fine_ != 0 && index < storedVertices_) {
     WorkVertex &stored = work_[index];
     stored.model = core_.gte().readData(psx::gte::kVxy0);
     stored.depthUv = (core_.gte().readData(psx::gte::kVz0) & 0xFFFFu) | (static_cast<std::uint32_t>(uv) << 16);
-    stored.screen = core_.gte().projected(2).word();
+    stored.screen = vertex.screen;
     stored.color = color;
   }
   vertex.color = color;
@@ -669,11 +684,11 @@ std::uint16_t WorldMeshPass::buildSubdivisionVertex(std::uint32_t index, std::ui
 }
 
 void WorldMeshPass::writeSubdivisionSlots(std::uint32_t slotPtr, const WorkVertex &vertex, std::uint16_t uv) {
-  const std::uint32_t color = vertex.color;
-  const auto write = [this, color, uv](std::uint32_t offset) {
+  const psx::present::EmitMemory memory(core_);
+  const auto write = [this, &memory, &vertex, uv](std::uint32_t offset) {
     const std::uint32_t at = packet_ + offset;
-    core_.mem_w32(at, color);
-    core_.mem_w32(at + 4, core_.gte().projected(2).word());
+    core_.mem_w32(at, vertex.color);
+    memory.storeVertex(at + 4, vertex.screen);
     core_.mem_w16(at + 8, uv);
   };
   const std::uint32_t first = core_.mem_r32(slotPtr);

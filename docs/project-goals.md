@@ -118,6 +118,8 @@ Success conditions:
 - At a chapter save point the game saves through its own save routine with no prompt, the autosave
   icon shows, and the save is kept as a host copy; the newest copy plus three backups rotate through
   psxport's one owner, and the menu can restore a backup.
+- Walking up to a save terminal inside a mission autosaves the same way, once a visit, and play carries on; its action
+  button still opens the screen to save by hand. Continue puts the player back at the terminal.
 - A save the player makes on the card is never overwritten or touched by the autosave, and is kept as
   a copy too, so Continue loads whichever is newest.
 - With a save held, the title menu leads with CONTINUE, selected, and it loads that save the way the
@@ -125,3 +127,23 @@ Success conditions:
 - It is a saved setting (default on), off under oracle comparison; off shows the retail prompt.
 
 Related state: S024.
+
+## G006 — Minimap
+
+A small map in a corner while playing, centred on the player.
+
+Why it matters: the game's map is a page of the inventory, so finding the way means stopping play.
+
+Success conditions:
+
+- It shows the game's own plan of the player's floor, his place and facing, and the save points, in the game's HUD style
+  at the output's resolution, clear of the HUD at 4:3 and wider.
+- It is hidden in cutscenes and menus and where the game itself has no map signal, and it moves without judder at 60 fps.
+- It is a setting in the game's options, and takes no button the game uses.
+
+Constraints and non-goals:
+
+- Drawn from the player's disc data; no hand-drawn maps, no game art in the repository.
+- It shows nothing the game keeps from the player, so no enemies.
+
+Related state: S025.

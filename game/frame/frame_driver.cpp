@@ -21,9 +21,12 @@ FrameDriver::FrameDriver(Game &game) : game_(game) {
 void FrameDriver::stepFrame(Core &core, std::uint32_t frame) {
   game_.perf.frameBegin();
   psx::frame::LogicFrame::begin(game_, frame);
+  longTableContinuity(core).frameStart(core);
   warp_.apply(core);
   PublisherCardSkip::apply(core);
   stageAutosave(core).frameStart(core);
+  portOptions(core).frameStart(core);
+  hangingCable(core).frameStart(core);
 
   game_.perf.markPre();
 
@@ -57,6 +60,7 @@ void FrameDriver::stepFrame(Core &core, std::uint32_t frame) {
     game_.spu_audio.frame();
   }
   fields_ += fields;
+  longTableContinuity(core).frameEnd(core);
   game_.perf.frameEnd();
 }
 
