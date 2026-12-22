@@ -70,7 +70,7 @@ In v0.2.1, the current release:
 - With a much larger draw distance, the junction box cannot be targeted. Lower the distance to shoot it.
 - The frame rate drops near the keycard console.
 - After a game over, Continue is missing from the title menu until you restart. Fixed for the next release.
-- The macOS version has not been tried on a real Mac by us.
+- The macOS version has not been tried on a real Mac.
 
 Press B in the game to save a report of what went wrong, or [open an
 issue](https://github.com/SomeoneIsWorking/psx-c12/issues).
