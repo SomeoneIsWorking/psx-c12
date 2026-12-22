@@ -1,4 +1,5 @@
-// stick_camera.h — the right-stick camera: retail's own analog orbit, with a modern vertical sense and an R3 recentre.
+// stick_camera.h — the right-stick camera: retail's own analog orbit, with a modern vertical sense and an R3 recentre;
+// and the mouse on the same orbit.
 #pragma once
 
 class Core;
@@ -11,7 +12,8 @@ namespace c12 {
 // it, and the left stick moves Vaughan through retail's own analog path. Around that function this adds what retail
 // lacks: its pitch follows the stick's y as a flight stick does, so the y word is negated for the call (stick up looks
 // up); and R3, which no retail action reads, asks the controller's own one-shot "behind the target" mode for the next
-// tick. Evidence in c12-decomp docs/re-frontier.md (camera.manual-input).
+// tick. The mouse's distance is added to the same manual targets, with the right-stick setting on or off. Evidence in
+// c12-decomp docs/re-frontier.md (camera.manual-input).
 class StickCamera {
 public:
   static void registerOverrides(Game &game);

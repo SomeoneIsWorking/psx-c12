@@ -29,6 +29,10 @@ VisorAim &visorAim(Core &core) {
   return static_cast<Session &>(*core.game->sessionState).visorAim;
 }
 
+psx::input::MouseTurn &mouseTurn(Core &core) {
+  return static_cast<Session &>(*core.game->sessionState).mouseTurn;
+}
+
 PortOptions &portOptions(Core &core) {
   return static_cast<Session &>(*core.game->sessionState).portOptions;
 }

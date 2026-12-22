@@ -30,6 +30,8 @@ constexpr double kStickStep = 22.0;
 constexpr double kPadTicksToTop = 14.0;
 constexpr double kRadiansPerUnit = std::numbers::pi / 2048.0;
 constexpr double kOne = 4096.0;
+// The mouse turns the view by its distance, in the same angle steps as the follow camera.
+constexpr double kMouseUnitsPerCount = 1.0;
 
 struct Deflection {
   double x = 0.0;
@@ -161,6 +163,10 @@ void VisorAim::update(Core &core) {
     yaw_.turn(stick.x * kYawTopRate, kStickStep);
     pitch_.turn(stick.y * kPitchTopRate, kStickStep);
   }
+  const psx::input::MouseMotion mouse = core.game->pad.mouseLook();
+  yaw_.angle += mouse.x * kMouseUnitsPerCount;
+  // The visor pitches as a flight stick does; mouse up looks up.
+  pitch_.angle -= mouse.y * kMouseUnitsPerCount;
   pitch_.angle = std::clamp(pitch_.angle, -kVisorPitchLimit, kVisorPitchLimit);
   core.mem_w16(kVisorYawAddress, static_cast<std::uint16_t>(yaw_.whole()));
   core.mem_w16(kVisorPitchAddress, static_cast<std::uint16_t>(pitch_.whole()));

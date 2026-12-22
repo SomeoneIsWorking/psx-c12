@@ -1,7 +1,7 @@
 ---
 id: 0018
 title: Ground and walls draw over nearer things for some frames
-status: open
+status: resolved
 state_items: [S009]
 tags: [rendering, user-report]
 updated: 2026-12-22
@@ -23,4 +23,8 @@ platform's draws after it. `installWorldDepth` gives the terrain pass and the mo
 (`core.depthTest`), so the nearer surface wins at every pixel.
 
 Seen 2026-12-22 from the first report's state: the pavement triangle over the platform is gone and the whole platform
-shows. The truck report's state is steady over 12 presents with a still camera; a turning camera is still to be checked.
+shows.
+
+The truck report (its last second of presents, `motion.png`): a pale far panel shows over the brick building right of the sky
+and drops out for a few presents. Seen 2026-12-23 with the depth test, the camera turned by the mouse from that state over 24
+consecutive presents one way and 19 steps the other, at the report's 400% distance: the building covers it throughout.

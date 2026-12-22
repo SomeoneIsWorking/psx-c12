@@ -102,6 +102,22 @@ inline constexpr std::uint32_t kPadRightStickY = 0x800F1B82u;
 inline constexpr std::uint32_t kCameraModeRequest = 0x3Au;
 inline constexpr std::uint16_t kCameraModeBehindTarget = 1u;
 inline constexpr std::uint16_t kRecentreButton = 0x8000u;
+// The controller's orbit angles, 4096 a turn, and the manual targets Camera_FollowAngles puts them at the same tick, -1
+// for none. The pitch stays within the limits, counted from straight down (-0x400); a larger one lowers the camera. The
+// flags (+0x18) mark which target is the player's; bit 2 is cleared with either.
+inline constexpr std::uint32_t kCameraOrbitPitch = 0x20u;
+inline constexpr std::uint32_t kCameraOrbitYaw = 0x22u;
+inline constexpr std::uint32_t kCameraManualPitch = 0x2Cu;
+inline constexpr std::uint32_t kCameraManualYaw = 0x2Eu;
+inline constexpr std::uint16_t kCameraNoTarget = 0xFFFFu;
+inline constexpr std::uint32_t kCameraControllerFlags = 0x18u;
+inline constexpr std::uint32_t kCameraFlagSettled = 0x4u;
+inline constexpr std::uint32_t kCameraFlagManualPitch = 0x800u;
+inline constexpr std::uint32_t kCameraFlagManualYaw = 0x1000u;
+inline constexpr std::int32_t kCameraPitchFromDown = 0x400;
+inline constexpr std::int32_t kCameraPitchLowest = 0x20;
+inline constexpr std::int32_t kCameraPitchHighest = 0x7E0;
+inline constexpr std::uint32_t kAngleMask = 0xFFFu;
 
 // The level table: one record per mission, its module file name (a string pointer) first and the mission
 // Mission_Advance loads next (u16); Mission_Advance wraps past the last. NEW GAME loads kFirstMission; 0 and 1 are

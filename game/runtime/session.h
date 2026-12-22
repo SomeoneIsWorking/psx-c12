@@ -6,6 +6,7 @@
 #include "cinema/cinema_skip.h"
 #include "frontend/port_options.h"
 #include "game_runtime.h"
+#include "input/mouse_look.h"
 #include "render/camera_depth.h"
 #include "render/cell_output.h"
 #include "render/hanging_cable.h"
@@ -23,6 +24,7 @@ public:
   DrawReplay drawReplay;
   VisorFrame visorFrame;
   VisorAim visorAim;
+  psx::input::MouseTurn mouseTurn;
   CinemaSkip cinemaSkip;
   StageAutosave stageAutosave;
   PortOptions portOptions;
@@ -35,6 +37,7 @@ WorldVisibility &worldVisibility(Core &core);
 DrawReplay &drawReplay(Core &core);
 VisorFrame &visorFrame(Core &core);
 VisorAim &visorAim(Core &core);
+psx::input::MouseTurn &mouseTurn(Core &core);
 CinemaSkip &cinemaSkip(Core &core);
 StageAutosave &stageAutosave(Core &core);
 PortOptions &portOptions(Core &core);

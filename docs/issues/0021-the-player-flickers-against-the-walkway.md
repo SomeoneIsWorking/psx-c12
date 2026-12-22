@@ -13,10 +13,12 @@ created: 2026-12-22
 Player report `20261220-205332` (build 4161b69 on psxport 97e0fce8; 16:9, 60 fps, steady vertices and smooth geometry on). On the walkway the player's feet, his shadow and the railing change which is in
 front from frame to frame. The marks are his feet, on the picture and on the last second of presents.
 
-From the report's state, with no input, the whole picture (world and player) moves by about a pixel in a cycle of three
-frames, 24 presents long without a change (2026-12-22, with the depth test of issue 0018 in). So the camera itself shakes.
-Not known yet: whether a port feature (right-stick camera, draw distance, widescreen) causes it or retail does it too.
+## Cause
 
-No port feature causes it: the same three-frame cycle shows with the right-stick camera off, at draw distance 0, with
-widescreen off, with steady vertices and smooth geometry off, and with all of them off. Still open: whether retail shakes
-the same way or something in the framework feeds it.
+Two things. In the report's last second of presents (`motion.png`) a post of the railing kinks at its middle and back, and the
+shadow bites into the rail in front of it, from one present to the next. With the depth test of issue 0018 and the current
+psxport neither happens: over 12 consecutive presents the post is straight and the rail stays in front.
+
+What is left is the game's own: standing on the walkway the player's height goes 317, 315, 316 and round again (`0x800F12A4`; he
+sinks a unit a tick until the floor puts him back two units up), and the camera follows, so the whole picture moves by about a
+pixel of the original in a cycle of three ticks. No port setting changes it. Open until that settles.
