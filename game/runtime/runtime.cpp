@@ -15,6 +15,7 @@
 #include "render/world_depth.h"
 #include "render/world_mesh_pass.h"
 #include "runtime/session.h"
+#include "save/save_list.h"
 #include "save/stage_autosave.h"
 #include "title/enhancements.h"
 
@@ -60,6 +61,7 @@ void Runtime::registerOverrides(Game &game) {
   VisorAim::registerOverrides(game);
   DrawReplay::registerOverrides(game);
   StageAutosave::registerOverrides(game);
+  SaveList::registerOverrides(game);
 }
 
 psx::present::ReplayFrame *Runtime::replayFrame(Core &core) {

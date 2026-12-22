@@ -1,10 +1,10 @@
 ---
 id: 0006
 title: A plain list of saves instead of the card screens
-status: in-progress
+status: done
 state_items: [S024]
 tags: [save, front-end, user-request]
-updated: 2026-12-22
+updated: 2026-12-23
 created: 2026-12-22
 ---
 
@@ -34,5 +34,14 @@ prompt when the autosave is off:
 The list is newest first, each row the place, the date and time it was made and AUTOSAVE where it is one. Saving leads
 with NEW SAVE. It is drawn with the game's own font and sounds. The card file keeps its format.
 
-The list is built and loads a save, but is not on main: it waits for `CardAutosave::keptSaves()` on psxport main (issue 0246
-there). Until then LOAD GAME and a terminal show the card screens.
+`c12::SaveList` (`game/save/save_list.*`), while the autosave is on; with it off, retail's screens stay. LOAD GAME also lists the
+kept copies (`CardAutosave::keptSaves()`), once each; a copy of a save since written over is marked AUTOSAVE too.
+
+Seen 2026-12-23, hidden: LOAD GAME with a card save and two kept copies lists three rows, newest first, and the third loads its mission.
+On the railway station's terminal, NEW SAVE writes a second file and play goes on; OVERWRITE THIS SAVE? opens on No, and Yes writes over
+the picked save only; Back leaves. The screen was opened by setting the terminal trigger's use bit from the control channel, because
+the button that gives it is not known yet.
+
+With all 15 blocks taken NEW SAVE says there is no room and returns to the list; a damaged save is dimmed, named so, and does not load.
+
+Not seen yet: an empty list, a failed write.

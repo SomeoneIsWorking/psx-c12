@@ -12,6 +12,7 @@
 #include "render/hanging_cable.h"
 #include "render/visor_frame.h"
 #include "replay/draw_replay.h"
+#include "save/save_list.h"
 #include "save/stage_autosave.h"
 
 class Core;
@@ -27,6 +28,7 @@ public:
   psx::input::MouseTurn mouseTurn;
   CinemaSkip cinemaSkip;
   StageAutosave stageAutosave;
+  SaveList saveList;
   PortOptions portOptions;
   HangingCable hangingCable;
   LongTableContinuity longTable;
@@ -40,6 +42,7 @@ VisorAim &visorAim(Core &core);
 psx::input::MouseTurn &mouseTurn(Core &core);
 CinemaSkip &cinemaSkip(Core &core);
 StageAutosave &stageAutosave(Core &core);
+SaveList &saveList(Core &core);
 PortOptions &portOptions(Core &core);
 HangingCable &hangingCable(Core &core);
 LongTableContinuity &longTableContinuity(Core &core);

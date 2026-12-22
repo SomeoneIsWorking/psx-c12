@@ -45,4 +45,8 @@ LongTableContinuity &longTableContinuity(Core &core) {
   return static_cast<Session &>(*core.game->sessionState).longTable;
 }
 
+SaveList &saveList(Core &core) {
+  return static_cast<Session &>(*core.game->sessionState).saveList;
+}
+
 } // namespace c12

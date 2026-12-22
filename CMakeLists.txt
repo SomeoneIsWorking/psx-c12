@@ -59,6 +59,7 @@ if(C12_BUILD_RUNTIME)
     game/runtime/runtime.cpp
     game/runtime/session.cpp
     game/save/save_file.cpp
+    game/save/save_list.cpp
     game/save/stage_autosave.cpp
     game/title/enhancements.cpp
     game/widescreen/canvas_widening.cpp
