@@ -19,12 +19,12 @@ Play *C-12: Final Resistance* on your PC, from your own PlayStation disc.
 
 A disc image of the game. No game files come with the download.
 
-| Game | Version | Disc |
-|---|---|---|
-| C-12: Final Resistance | USA | `SCUS_946.66` |
+| Game | Version | Disc | CRC32 |
+|---|---|---|---|
+| C-12: Final Resistance | USA | `SCUS_946.66` | `C6EF3D1F` |
 
-Other regions and revisions are refused. Both `.chd` and
-`.bin`/`.cue` images work.
+Other regions and revisions are refused. The image can be a `.chd` or a `.bin`/`.cue`. The CRC32 is that of the disc's
+raw data track, the `.bin` file; a `.chd` file has a different one.
 
 ## Play
 

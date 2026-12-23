@@ -20,6 +20,7 @@ constexpr psx::host::TitleIdentity kTitleIdentity{
     .stackAddress = identity::kStackAddress,
     .stackOffset = identity::kStackOffset,
     .discExecutablePath = identity::kDiscExecutablePath,
+    .discCrc32 = "C6EF3D1F",
 };
 
 } // namespace
