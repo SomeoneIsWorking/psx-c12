@@ -61,7 +61,7 @@ above; F11 switches full screen.
 
 ## Known problems
 
-In v0.3.1, the current release:
+In v0.3.2, the current release:
 
 - Nobody has confirmed a full playthrough of this version yet, so something later in the game may still break.
 - On the walkway the picture shakes by about a pixel; the original does it too.
