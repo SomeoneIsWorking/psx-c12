@@ -10,7 +10,7 @@ Play *C-12: Final Resistance* on your PC, from your own PlayStation disc.
 - **Widescreen.** The view is wider and shows more of the level. Nothing is stretched.
 - **60 fps.** The original runs at 30; the frames in between are drawn from the game's own movement.
 - **See further.** The street and its buildings are drawn 50% further away, adjustable in the menu.
-- **Right-stick camera.**
+- **Right-stick and mouse camera.** The mouse also aims the visor.
 - **Sharper picture.** 3D is drawn at up to 8 times the original resolution.
 - **Autosave and Continue.** Where the original stops between chapters to ask about saving, the game saves by itself.
   It also saves when you walk up to a save point. The title menu starts with Continue.
@@ -61,11 +61,10 @@ above; F11 switches full screen.
 
 ## Known problems
 
-In v0.3.0, the current release:
+In v0.3.1, the current release:
 
 - Nobody has confirmed a full playthrough of this version yet, so something later in the game may still break.
-- On the walkway the picture shakes by about a pixel, and the player and his shadow can flicker.
-- The road can wobble, indoor wall pieces can come and go, and a panel behind the truck may flicker.
+- On the walkway the picture shakes by about a pixel; the original does it too.
 - The frame rate can drop near the keycard console.
 - The macOS version starts on an Apple silicon Mac, but has not been played there.
 
