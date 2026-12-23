@@ -99,12 +99,13 @@ inline constexpr std::uint32_t kButtonFlags = exe::Button_flags;
 inline constexpr std::uint32_t kButtonTaken = exe::Button_takenBy;
 inline constexpr std::uint16_t kButtonDown = 0x2u;
 
-// Camera_ManualInput (once a tick from Camera_Update, with the camera controller in a0) reads g_PadRightStick's y
-// (0x800F1B78 + 0xA, -128..127, +y down), which Pad_Scan fills while the pad is analog. The controller's one-shot mode
+// Camera_ManualInput (once a tick from Camera_Update, with the camera controller in a0) reads g_PadRightStick's x
+// and y (0x800F1B78 + 8 and + 0xA, -128..127, +y down), which Pad_Scan fills while the pad is analog. The controller's one-shot mode
 // request (+0x3A, u16) runs mode 1 of Camera_Mode's table (0x800C80BC) the next tick its manual targets are unset: the
 // manual yaw target from its target's yaw (*(+0x48) + 2). R3's bit in the scan's pressed word, which no action reads.
 // Evidence in c12-decomp docs/re-frontier.md (camera.manual-input).
 inline constexpr std::uint32_t kCameraManualInputAddress = exe::Camera_ManualInput;
+inline constexpr std::uint32_t kPadRightStickX = exe::g_PadRightStick + 8u;
 inline constexpr std::uint32_t kPadRightStickY = exe::g_PadRightStick + 0xAu;
 inline constexpr std::uint32_t kCameraModeRequest = exe::CameraController_modeRequest;
 inline constexpr std::uint16_t kCameraModeBehindTarget = 1u;

@@ -10,7 +10,7 @@ Play *C-12: Final Resistance* on your PC, from your own PlayStation disc.
 - **Widescreen.** The view is wider and shows more of the level. Nothing is stretched.
 - **60 fps.** The original runs at 30; the frames in between are drawn from the game's own movement.
 - **See further.** The street and its buildings are drawn 50% further away, adjustable in the menu.
-- **Right-stick and mouse camera.** The mouse also aims the visor.
+- **Right-stick and mouse camera**, each with its own invert settings. The mouse also aims the visor.
 - **Sharper picture.** 3D is drawn at up to 8 times the original resolution.
 - **Autosave and Continue.** Where the original stops between chapters to ask about saving, the game saves by itself.
   It also saves when you walk up to a save point. The title menu starts with Continue.

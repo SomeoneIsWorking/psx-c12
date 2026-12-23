@@ -31,6 +31,9 @@ public:
   // movement; the right-stick camera setting is that controller's analog mode.
   bool analogPad() const override;
   // StickCamera and VisorAim read the mouse.
+  psx::input::CameraStickAxes cameraStickAxes() const override {
+    return psx::input::CameraStickAxes::TurnAndTilt;
+  }
   bool mouseLook() const override {
     return true;
   }

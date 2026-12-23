@@ -14,8 +14,7 @@ psxport plan 0241 asked for it in every title with a right-stick camera. psxport
 sensitivity and inversion, and three rows on the Mods tab (Mouse Look, Mouse Sensitivity, Invert Mouse Y).
 
 - `StickCamera` adds the distance to the follow camera's manual targets, one 4096th of a turn a count, within the game's own
-  pitch limits. Mouse right looks right and mouse up looks up. The right stick keeps the game's sense: its right carries the
-  camera right round the player, so the view turns left. Scripted shots, which take no stick, take no mouse.
+  pitch limits. Mouse right looks right and mouse up looks up. The right stick looks the same way (psxport plan 0271). Scripted shots, which take no stick, take no mouse.
 - `VisorAim` adds it to the visor's angles while the visor is worn; the crosshair stays in the middle.
 - A pad replay carries no mouse.
 

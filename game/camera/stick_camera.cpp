@@ -1,5 +1,6 @@
 #include "camera/stick_camera.h"
 
+#include "camera_stick.h"
 #include "core.h"
 #include "execution_control.h"
 #include "facts/title_facts.h"
@@ -24,7 +25,7 @@ std::int32_t targetOr(Core &core, std::uint32_t target, std::uint32_t angle) {
 }
 
 // Adds the mouse to the tick's manual targets, within the guest's own pitch limits; mouse up looks up and
-// mouse right looks right, where the stick's right carries the camera right.
+// mouse right looks right.
 void turnByMouse(Core &core, std::uint32_t controller, psx::input::MouseSteps mouse) {
   std::uint32_t manual = 0;
   if (mouse.x != 0) {
@@ -73,9 +74,17 @@ void StickCamera::manualInputOverride(Core *host) {
   if ((core.mem_r16(kPressedButtonsAddress) & kRecentreButton) != 0u) {
     core.mem_w16(controller + kCameraModeRequest, kCameraModeBehindTarget);
   }
+  // Retail orbits the eye the way the stick is pushed: right carries it right, which looks left, and down lowers it,
+  // which looks up.
+  const std::uint16_t x = core.mem_r16(kPadRightStickX);
   const std::uint16_t y = core.mem_r16(kPadRightStickY);
-  core.mem_w16(kPadRightStickY, static_cast<std::uint16_t>(-static_cast<std::int16_t>(y)));
+  const psx::input::CameraLook look =
+      psx::input::cameraLookFrom({.x = static_cast<double>(static_cast<std::int16_t>(x)),
+                                  .y = -static_cast<double>(static_cast<std::int16_t>(y))});
+  core.mem_w16(kPadRightStickX, static_cast<std::uint16_t>(static_cast<std::int16_t>(-look.x)));
+  core.mem_w16(kPadRightStickY, static_cast<std::uint16_t>(static_cast<std::int16_t>(look.y)));
   runOriginal();
+  core.mem_w16(kPadRightStickX, x);
   core.mem_w16(kPadRightStickY, y);
   turnByMouse(core, controller, mouse);
 }
