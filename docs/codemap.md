@@ -43,7 +43,7 @@ Frame loop: owned. Each step begins the logic frame, resumes the guest's update 
 | `widenedHalfWidth`, `widenedWindowMargin` | `game/widescreen/canvas_widening.*` | The one widening rule: a retail half width scaled by presentation/native width |
 | `WidescreenPolicy` | `game/widescreen/widescreen_policy.*` | The title's `GuestWidescreenProjection`: 16:9 when the knob is on |
 | `widescreenCvar`, `drawDistanceCvar`, `applyPictureDefaults`, `titleIntSettings` | `game/title/enhancements.*` | The title's `pc_enh` knobs and its settings-menu row (`docs/config.md`) |
-| measured addresses | `game/facts/title_facts.h` | Guest addresses the title's own code reads, hand copies of the decomp's symbol map until plan 0001 |
+| measured addresses | `game/facts/title_facts.h` | The port's names for the guest addresses and structure offsets its code reads, taken from the headers `symbol-constants` generates from the decomp's maps (`exe::`, `scratchpad::`), and the values that are the port's own |
 | executable identity | `game/facts/executable_identity.h.in` | Generated from `title.json` |
 | launcher | `bootstrap.py`, `tools/run.py`, `tools/config.py`, `tools/title_identity.py` | The `external/psxport` fetch, disc resolution, extraction, authentication and build for the zero-argument launch, on psxport `tools/port/launcher.py` |
 | replays | `replays/first-mission/` | Boot to the first mission and a run right then left (`PSXPORT_PAD_REPLAY`) |
@@ -53,6 +53,7 @@ Frame loop: owned. Each step begins the logic frame, resumes the guest's update 
 - A guest function C-12 replaces → `game/<subsystem>/`, installed from `c12::Runtime::registerOverrides`.
 - Per-Core title state → `c12::Session`.
 - A measured guest address → its name in `external/c12-decomp/config/symbols/scus_946.66.txt` and its evidence in
-  `external/c12-decomp/docs/re-frontier.md` (a decomp commit first), then `game/facts/title_facts.h` (plan 0001).
+  `external/c12-decomp/docs/re-frontier.md` (a decomp commit first), a structure's field in
+  `external/c12-decomp/config/layouts/`, then a use of the generated name in `game/facts/title_facts.h`.
 - A title knob → `game/title/enhancements.*` and `docs/config.md`.
 - Anything every title shares → psxport, not here.

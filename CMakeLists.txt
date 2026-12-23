@@ -28,6 +28,11 @@ if(C12_BUILD_RUNTIME)
   string(JSON C12_EXECUTABLE_STACK_OFFSET GET "${C12_IDENTITY_JSON}" header stack_offset)
   configure_file(game/facts/executable_identity.h.in metadata/executable_identity.h @ONLY)
 
+  include("${CMAKE_CURRENT_SOURCE_DIR}/external/symbol-constants/cmake/symbol_constants.cmake")
+  symbol_constants(c12_symbols
+    IMAGES "${CMAKE_CURRENT_SOURCE_DIR}/external/c12-decomp/config/images.toml"
+    NAMESPACE c12::symbols)
+
   add_library(c12_runtime STATIC
     game/cd/cd_command_completion.cpp
     game/debug/debug_menu.cpp
@@ -65,7 +70,7 @@ if(C12_BUILD_RUNTIME)
     game/widescreen/canvas_widening.cpp
     game/widescreen/widescreen_policy.cpp
   )
-  target_link_libraries(c12_runtime PUBLIC psxport)
+  target_link_libraries(c12_runtime PUBLIC psxport c12_symbols)
   target_include_directories(c12_runtime PUBLIC
     "${CMAKE_CURRENT_SOURCE_DIR}/game"
     "${CMAKE_CURRENT_BINARY_DIR}/metadata")
