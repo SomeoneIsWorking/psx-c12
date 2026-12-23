@@ -67,7 +67,7 @@ In v0.3.0, the current release:
 - On the walkway the picture shakes by about a pixel, and the player and his shadow can flicker.
 - The road can wobble, indoor wall pieces can come and go, and a panel behind the truck may flicker.
 - The frame rate can drop near the keycard console.
-- The macOS version has not been tried on a real Mac.
+- The macOS version starts on an Apple silicon Mac, but has not been played there.
 
 Press B in the game to save a report of what went wrong, or [open an
 issue](https://github.com/SomeoneIsWorking/psx-c12/issues).
