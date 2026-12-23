@@ -2,12 +2,12 @@
 
 Play *C-12: Final Resistance* on your PC, from your own PlayStation disc.
 
-![The same frame at the original 4:3 and at 16:9, which shows more of the street](docs/media/widescreen-comparison.png)
+![The same view at the original 4:3 and at 16:9, which shows more of the street](docs/media/widescreen-comparison.png)
 *The original 4:3 and 16:9: the wider view shows more of the street.*
 
 ## What the port adds
 
-- **Widescreen.** The view is wider and shows more of the level. Nothing is stretched.
+- **Widescreen.** The view is wider and shows more of the level. Nothing is stretched, and the gauges stand at the sides.
 - **60 fps.** The original runs at 30; the frames in between are drawn from the game's own movement.
 - **See further.** The street and its buildings are drawn 50% further away, adjustable in the menu.
 - **Right-stick and mouse camera**, each with its own invert settings. The mouse also aims the visor.

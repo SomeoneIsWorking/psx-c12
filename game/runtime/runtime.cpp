@@ -9,6 +9,7 @@
 #include "render/bounds_screen_test.h"
 #include "render/camera_depth.h"
 #include "render/cell_collector.h"
+#include "render/hud_anchor.h"
 #include "render/static_screen.h"
 #include "render/view_frustum.h"
 #include "render/visor_frame.h"
@@ -57,6 +58,7 @@ void Runtime::registerOverrides(Game &game) {
   installWorldDepth(game);
   installStaticScreen(game);
   VisorFrame::registerOverrides(game);
+  installHudAnchor(game);
   CinemaSkip::registerOverrides(game);
   StickCamera::registerOverrides(game);
   VisorAim::registerOverrides(game);

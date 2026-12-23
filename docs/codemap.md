@@ -35,6 +35,7 @@ Frame loop: owned. Each step begins the logic frame, resumes the guest's update 
 | `FogTables` | `game/render/fog_table.*` | The fade tables, stretched by the draw distance scale |
 | `installCameraDepthOverrides`, `spliceLongTable`, `orderingTableRoot` | `game/render/camera_depth.*` | The main camera's longer ordering table at its own shift in the title data window (binders, `Gfx_SwapAndSubmit`, `Camera_ClearTables`, `Effect_Draw`) and its GTE depth cue, grown with the draw distance, so models and effects reach the stretched far and sort as retail does; `RetailDepthRange` for game logic that reads the range; `LongTableContinuity` rebuilds the table after a state load |
 | `VisorFrame` | `game/render/visor_frame.*` | `Visor_Draw` (`0x80090214`): the visor's rounded frame lines moved to the drawn picture's edges, again for each in-between |
+| `installHudAnchor` | `game/render/hud_anchor.*` | The HUD elements at the sides of the 512-column picture (`Hud_Draw*`, `Visor_DrawTargetPanel`) moved to the drawn picture's edges |
 | `DrawReplay` | `game/replay/draw_replay.*` | The 60 fps in-betweens: samples at `Game_Draw` (`0x80038440`) and replays it per in-between |
 | `DrawSection` | `game/replay/draw_section.*` | `Game_Draw` as psxport's `ReplaySection`: its run and the main camera's ordering table |
 | `CameraMotion` | `game/replay/camera_motion.*` | The main camera's source MATRIX (camera + 0x80), blended; its cuts from `Camera_Snap` and `Camera_PlaceAround` |

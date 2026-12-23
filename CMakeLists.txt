@@ -51,6 +51,7 @@ if(C12_BUILD_RUNTIME)
     game/render/cell_output.cpp
     game/render/fog_table.cpp
     game/render/hanging_cable.cpp
+    game/render/hud_anchor.cpp
     game/render/static_screen.cpp
     game/render/view_frustum.cpp
     game/render/visor_frame.cpp

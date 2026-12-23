@@ -100,10 +100,10 @@ inline constexpr std::uint32_t kButtonTaken = exe::Button_takenBy;
 inline constexpr std::uint16_t kButtonDown = 0x2u;
 
 // Camera_ManualInput (once a tick from Camera_Update, with the camera controller in a0) reads g_PadRightStick's x
-// and y (0x800F1B78 + 8 and + 0xA, -128..127, +y down), which Pad_Scan fills while the pad is analog. The controller's one-shot mode
-// request (+0x3A, u16) runs mode 1 of Camera_Mode's table (0x800C80BC) the next tick its manual targets are unset: the
-// manual yaw target from its target's yaw (*(+0x48) + 2). R3's bit in the scan's pressed word, which no action reads.
-// Evidence in c12-decomp docs/re-frontier.md (camera.manual-input).
+// and y (0x800F1B78 + 8 and + 0xA, -128..127, +y down), which Pad_Scan fills while the pad is analog. The controller's
+// one-shot mode request (+0x3A, u16) runs mode 1 of Camera_Mode's table (0x800C80BC) the next tick its manual targets
+// are unset: the manual yaw target from its target's yaw (*(+0x48) + 2). R3's bit in the scan's pressed word, which no
+// action reads. Evidence in c12-decomp docs/re-frontier.md (camera.manual-input).
 inline constexpr std::uint32_t kCameraManualInputAddress = exe::Camera_ManualInput;
 inline constexpr std::uint32_t kPadRightStickX = exe::g_PadRightStick + 8u;
 inline constexpr std::uint32_t kPadRightStickY = exe::g_PadRightStick + 0xAu;
@@ -213,6 +213,19 @@ inline constexpr std::uint32_t kScreenEffectDrawAddress = exe::ScreenEffect_Draw
 inline constexpr std::uint32_t kVisorDrawAddress = exe::Visor_Draw;
 inline constexpr std::uint32_t kVisorFrameRows = 0xB0u;
 inline constexpr std::uint32_t kVisorFrameLineBytes = 0x14u;
+// The HUD's side elements (c12-decomp docs/re-frontier.md present.hud): each draws one element into the first slots of
+// the HUD camera's table (gp+0xA08) or the main camera's. The visor's target panel puts its text in a camera of its own
+// (gp+0xA04), whose drawing area is the panel's inside.
+inline constexpr std::uint32_t kHudDrawHealthAddress = exe::Hud_DrawHealth;
+inline constexpr std::uint32_t kHudDrawBatteryAddress = exe::Hud_DrawBattery;
+inline constexpr std::uint32_t kHudDrawWideGaugeAddress = exe::Hud_DrawWideGauge;
+inline constexpr std::uint32_t kHudDrawGaugeAddress = exe::Hud_DrawGauge;
+inline constexpr std::uint32_t kHudDrawWeaponAddress = exe::Hud_DrawWeapon;
+inline constexpr std::uint32_t kHudDrawTimerAddress = exe::Hud_DrawTimer;
+inline constexpr std::uint32_t kHudDrawLogoAddress = exe::Hud_DrawLogo;
+inline constexpr std::uint32_t kVisorDrawTargetPanelAddress = exe::Visor_DrawTargetPanel;
+inline constexpr std::uint32_t kHudCameraPointerAddress = exe::g_HudCamera;
+inline constexpr std::uint32_t kHudTextCameraPointerAddress = exe::g_HudTextCamera;
 // The object list: a head word, records linked by +4 up to the sentinel, each with its class (draw method at
 // class + 0x84) and its world MATRIX.
 inline constexpr std::uint32_t kObjectListHead = exe::g_ObjectList;

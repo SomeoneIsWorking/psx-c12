@@ -45,6 +45,7 @@ Title hops only. Each row is where C-12 joins a psxport feature hop (`psxport F-
 | 5 | psxport F-WIDE.2 | `game/render/bounds_screen_test.cpp:boxScreenTest`, `sphereScreenTest` — object, actor and effect culls widened by the margin |
 | 6 | psxport F-WIDE.2 | `game/render/hanging_cable.cpp:drawCable` — the mission module's cable pieces culled at the widened edges |
 | 7 | psxport F-WIDE.2 | `game/render/static_screen.cpp:staticDraw` — the GAME OVER static repeated beside the 4:3 centre |
+| 8 | psxport F-WIDE.2 | `game/render/hud_anchor.cpp:installHudAnchor` — the gauges, the weapon, the timer and the visor's panel at the wide picture's sides |
 
 ## C12-DRAW (title only)
 
