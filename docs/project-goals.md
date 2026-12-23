@@ -147,3 +147,23 @@ Constraints and non-goals:
 - It shows nothing the game keeps from the player, so no enemies.
 
 Related state: S025.
+
+## G007 — Third-person shooter mode
+
+An optional mode that gives C-12 the camera and controls of a modern third-person shooter.
+
+Why it matters: the original turns and aims as games did before two sticks were usual.
+
+Success conditions:
+
+- The camera sits over Vaughan's shoulder and goes where the right stick or the mouse points it; he runs relative to the view
+  and faces it.
+- Every weapon fires at what is under the crosshair; a button held aims closer, the triggers aim and fire.
+- The visor, turrets, climbing, cutscenes and scripted shots still work, and a mission can be played through in it.
+- It is a saved setting, off by default; off is the present game.
+
+Constraints and non-goals:
+
+- No cover system, no new levels, and no change to damage or enemies.
+
+Related state: S026.

@@ -1,0 +1,61 @@
+---
+id: 0009
+title: A third-person shooter mode, in camera and controls
+status: planned
+state_items: [S026]
+tags: [camera, input, user-request]
+updated: 2026-12-23
+created: 2026-12-23
+---
+
+# A third-person shooter mode, in camera and controls
+
+Asked for 2026-12-23: a mod that makes C-12 play as a third-person shooter in its camera and controls, after any known one.
+Recorded only; not started.
+
+The model is Gears of War, without its cover system: the camera close behind the right shoulder, Vaughan always facing where it
+looks, a crosshair in the middle, the left trigger to aim closer and the right trigger to fire.
+
+## What changes for the player
+
+| | Now | In this mode |
+|---|---|---|
+| Camera | follows and swings round behind Vaughan | stays where the player points it, over his right shoulder |
+| Right stick, mouse | orbits; stick right turns the view left | looks; right turns the view right, up looks up |
+| Left stick, WASD | turns Vaughan and runs that way | runs relative to the view; sideways and back are strafes |
+| Aiming | the game's own target choice, or the first-person visor | whatever is under the crosshair |
+| Left trigger, right mouse button | - | held: closer camera, slower turning, walking pace |
+| Right trigger, left mouse button | - | fires |
+
+Every other action keeps its function and gets a button within reach of the sticks. The visor stays: it reads out what it looks
+at, and puzzles use it.
+
+## What is known
+
+- `StickCamera` and `VisorAim` already own the follow camera's manual targets and the visor's whole view, stick and mouse
+  included. The left stick already moves Vaughan relative to the camera, by how far it is pushed.
+- `VisorAim_Update` turns Vaughan's body with the view (body +0x1A, flag 4) and publishes the aim direction, so the game has
+  a path from a free view to a shot.
+- `Target_Pick` (`0x80041980`) finds what lies along a direction, walls included. The visor uses it.
+- `CameraMotion` blends the camera for 60 fps from its matrix, whoever wrote it.
+
+## To read first
+
+- Where the player's update turns him into the direction he runs, and whether a strafe or backward run animation exists. If none
+  does, the legs run the way he moves and the upper body turns to the aim, provided the skeleton allows it.
+- How a shot fired outside the visor takes its target and direction, for each weapon, and for grenades.
+- The follow camera's collision, which a close camera needs indoors.
+- Climbing, crates, turrets, ladders and scripted shots: each keeps the game's own camera and controls.
+
+## Order
+
+1. The camera over the shoulder with the crosshair, in the first street.
+2. Movement relative to the view, with Vaughan facing it.
+3. Shots along the crosshair, checked on each weapon. The crosshair marks an enemy under it.
+4. The aim button, the trigger layout, mouse and keyboard.
+5. The handovers to the visor, turrets, climbing and cinemas; then a played mission.
+
+It is one row on the Mods tab, off by default; off is the present game. Damage, enemies and level data are unchanged. Aiming by
+hand changes the difficulty, so a light aim assist on the pad is judged at step 3.
+
+Open: whether the lock-on should stay as an option within the mode.
