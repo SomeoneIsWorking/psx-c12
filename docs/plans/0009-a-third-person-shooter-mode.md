@@ -4,7 +4,7 @@ title: A third-person shooter mode, in camera and controls
 status: planned
 state_items: [S026]
 tags: [camera, input, user-request]
-updated: 2026-12-23
+updated: 2026-12-24
 created: 2026-12-23
 ---
 
@@ -29,6 +29,17 @@ looks, a crosshair in the middle, the left trigger to aim closer and the right t
 
 Every other action keeps its function and gets a button within reach of the sticks. The visor stays: it reads out what it looks
 at, and puzzles use it.
+
+## Keyboard and mouse, with the mode off and on
+
+Decided by the user, 2026-12-24: C-12 gets one set of keyboard and mouse controls, planned as if it had been made for a PC, and the
+mode changes only what the right mouse button does. W A S D move and the mouse looks; the other actions sit around them and on
+the mouse (psxport plan 0282 has the table, `game/runtime/keyboard_layout.cpp` the keys).
+
+- Mode off: holding the right button is the first-person aim the game already has. The visor is up while R2 is held, so `aim` is R2.
+- Mode on: holding it goes into the third-person aim of step 4, and the visor needs a key of its own.
+
+The left button fires in both. Every key can be changed.
 
 ## What is known
 
