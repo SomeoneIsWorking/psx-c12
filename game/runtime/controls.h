@@ -5,6 +5,9 @@
 #include "touch_layout.h"
 
 #include <array>
+#include <cstdint>
+
+class Core;
 
 namespace c12 {
 
@@ -13,7 +16,11 @@ inline constexpr std::array<const char *, 6> kWeaponActions{
     "weapon_1", "weapon_2", "weapon_3", "weapon_4", "weapon_5", "weapon_6"};
 inline constexpr const char *kPreviousWeaponAction = "previous_weapon";
 
+inline constexpr const char *kNextWeaponAction = "next_weapon";
+
 psx::input::KeyLayout keyLayout();
 psx::input::TouchLayout touchLayout();
+// Next Weapon stands only while there is another weapon to take.
+std::uint32_t touchButtonsShown(Core &core);
 
 } // namespace c12

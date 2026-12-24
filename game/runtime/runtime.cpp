@@ -124,6 +124,10 @@ psx::input::TouchLayout Runtime::touchLayout() const {
   return c12::touchLayout();
 }
 
+std::uint32_t Runtime::touchButtonsShown(Core &core) const {
+  return c12::touchButtonsShown(core);
+}
+
 std::span<const psx::present::OutlineFont> Runtime::outlineFonts(Core &core) const {
   return promptIcons(core).fonts(core);
 }

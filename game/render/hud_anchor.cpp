@@ -54,7 +54,9 @@ void move(Core &core, std::uint32_t root, const std::vector<std::uint32_t> &pack
 // The element the guest function at `Address` draws, into the HUD camera's table or the main camera's.
 template <std::uint32_t Address> void drawElement(Core *host) {
   Core &core = *host;
-  const psx::present::HorizontalMargins edges = psx::present::frameWindows(core).drawn;
+  constexpr bool kTopLeft = Address == kHudDrawHealthAddress || Address == kHudDrawBatteryAddress;
+  const psx::present::HorizontalMargins edges =
+      psx::present::hudMargins(core, kTopLeft ? psx::present::HudRow::Top : psx::present::HudRow::Other);
   const std::array<FrontSlots, 2> tables{FrontSlots(core, core.mem_r32(kHudCameraPointerAddress)),
                                          FrontSlots(core, core.mem_r32(kCameraPointerAddress))};
   psx::cpu::callOriginalToReturn(core, Address, psx::cpu::ExecutionBudget::currentTurn(core), "C-12 HUD element");
@@ -85,7 +87,7 @@ void drawWeapon(Core *host) {
 // need.
 void drawTargetPanel(Core *host) {
   Core &core = *host;
-  const psx::present::HorizontalMargins edges = psx::present::frameWindows(core).drawn;
+  const psx::present::HorizontalMargins edges = psx::present::hudMargins(core);
   const std::uint32_t textCamera = core.mem_r32(kHudTextCameraPointerAddress);
   const FrontSlots frame(core, core.mem_r32(kHudCameraPointerAddress));
   const FrontSlots text(core, textCamera);

@@ -1,10 +1,15 @@
 #include "runtime/controls.h"
 
+#include "core.h"
+#include "facts/title_facts.h"
 #include "host_input.h"
 
 #include <SDL3/SDL_scancode.h>
 
+#include <algorithm>
 #include <array>
+#include <bit>
+#include <string_view>
 
 namespace c12 {
 namespace {
@@ -28,7 +33,7 @@ constexpr std::array kLayout{
     KeyBinding{"lock_on", "Lock On, Strafe", kButtonR1, {SDL_SCANCODE_LSHIFT}, {kPadRightShoulder}},
     KeyBinding{"crouch", "Crouch", kButtonCircle, {SDL_SCANCODE_C, SDL_SCANCODE_LCTRL, SDL_SCANCODE_L}, {kPadEast}},
     KeyBinding{"shield", "Shield", kButtonTriangle, {SDL_SCANCODE_F, SDL_SCANCODE_I}, {kPadNorth}},
-    KeyBinding{"next_weapon", "Next Weapon", kButtonL1, {kWheelDown, SDL_SCANCODE_R}, {kPadLeftShoulder}},
+    KeyBinding{kNextWeaponAction, "Next Weapon", kButtonL1, {kWheelDown, SDL_SCANCODE_R}, {kPadLeftShoulder}},
     KeyBinding{kPreviousWeaponAction, "Previous Weapon", 0, {kWheelUp}, {}},
     KeyBinding{kWeaponActions[0], "Weapon 1", 0, {SDL_SCANCODE_1}, {}},
     KeyBinding{kWeaponActions[1], "Weapon 2", 0, {SDL_SCANCODE_2}, {}},
@@ -40,17 +45,17 @@ constexpr std::array kLayout{
     KeyBinding{"pause", "Pause", kButtonStart, {SDL_SCANCODE_P}, {kPadStart}},
 };
 
-// Around the right thumb: Fire under it, Aim above, what is used often on the inner arc and the rest on the outer one.
-// Aim and Lock On stay on after a tap, so the thumb is free to turn the view and fire.
+// Around the right thumb: Fire under it, Aim above, the rest on an arc around them. Fire is the game's Cross, so it
+// also uses, pushes and pulls. Aim stays on after a tap, so the thumb is free to turn the view and fire; aiming finds
+// the target, so Lock On stands here only once the player adds it.
 constexpr std::array kTouch{
     TouchButton{"fire", "fire", kButtonCross, TouchCorner::BottomRight, 1.1F, 1.5F, 1.5F, true, false},
     TouchButton{"aim", "target", kButtonR2, TouchCorner::BottomRight, 0.75F, 3.05F, 1.15F, true, true},
-    TouchButton{"use", "use", kButtonCross, TouchCorner::BottomRight, 2.6F, 1.65F},
+    TouchButton{"second_attack", "sword", kButtonSquare, TouchCorner::BottomRight, 2.15F, 2.75F},
+    TouchButton{"shield", "shield", kButtonTriangle, TouchCorner::BottomRight, 2.7F, 1.65F},
     TouchButton{"crouch", "crouch", kButtonCircle, TouchCorner::BottomRight, 2.5F, 0.55F},
-    TouchButton{"second_attack", "sword", kButtonSquare, TouchCorner::BottomRight, 2.05F, 2.75F},
-    TouchButton{"shield", "shield", kButtonTriangle, TouchCorner::BottomRight, 3.6F, 0.55F},
-    TouchButton{"next_weapon", "swap", kButtonL1, TouchCorner::BottomRight, 3.7F, 1.65F},
-    TouchButton{"lock_on", "lock_on", kButtonR1, TouchCorner::BottomRight, 3.2F, 2.75F, 1.0F, false, true},
+    TouchButton{kNextWeaponAction, "swap", kButtonL1, TouchCorner::BottomRight, 3.6F, 0.55F},
+    TouchButton{"lock_on", "lock_on", kButtonR1, TouchCorner::BottomRight, 3.8F, 1.65F, 1.0F, false, true, true},
     TouchButton{"pause", "pause", kButtonStart, TouchCorner::TopRight, 0.4F, 0.4F, 0.8F},
     TouchButton{"inventory", "bag", kButtonSelect, TouchCorner::TopRight, 1.6F, 0.4F, 0.8F},
 };
@@ -63,6 +68,15 @@ psx::input::KeyLayout keyLayout() {
 
 psx::input::TouchLayout touchLayout() {
   return {.buttons = kTouch, .look = true};
+}
+
+std::uint32_t touchButtonsShown(Core &core) {
+  std::uint32_t shown = ~0U;
+  if (std::popcount(core.mem_r32(kWeaponsHeldAddress)) < 2) {
+    const auto next = std::ranges::find(kTouch, std::string_view{kNextWeaponAction}, &TouchButton::id);
+    shown &= ~(1U << static_cast<unsigned>(next - kTouch.begin()));
+  }
+  return shown;
 }
 
 } // namespace c12

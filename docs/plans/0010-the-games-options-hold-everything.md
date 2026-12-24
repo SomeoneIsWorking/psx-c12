@@ -29,3 +29,6 @@ Draw distance was a percentage nobody could read (user, 2026-12-24): it is now V
 
 A Saves page holds quick save, quick load, its undo and the backups (psxport 0288, 2026-12-24). The game stands still behind the menu when
 Esc opens it in play.
+
+The touch screen had too many buttons, and crouch did not read as crouch (user, 2026-12-24). Now Fire does Use as well, Next Weapon comes up
+with a second weapon, Lock On is off until it is added, and the health gauge keeps its corner. Seen at 2400x1080 on the Ally.

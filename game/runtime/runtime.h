@@ -43,6 +43,7 @@ public:
   psx::input::KeyLayout keyLayout() const override;
   const psx::ui::MenuSkin *menuSkin() const override;
   psx::input::TouchLayout touchLayout() const override;
+  std::uint32_t touchButtonsShown(Core &core) const override;
   std::span<const psx::present::OutlineFont> outlineFonts(Core &core) const override;
   const psx::present::OutlineGlyphs *outlineGlyphs(Core &core) const override;
   psx::present::ReplayFrame *replayFrame(Core &core) override;

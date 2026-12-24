@@ -61,13 +61,15 @@ Aim and Fire moved from the original, where they were R2 and Cross. The original
 ## Touch screen
 
 A stick stands where the left thumb lands. Dragging anywhere else turns the camera. Around the right thumb: Fire, large, and Aim above
-it; Use, Crouch and Second Attack on the inner arc; Shield, Weapon and Lock On on the outer one. Pause, inventory and the port's menu are
-small, in the top right corner, away from the health bar.
+it; Second Attack, Shield and Crouch on an arc around them. **Fire also uses, pushes and pulls**: all three are the game's Cross, so
+they need one button. Next Weapon comes up beside Crouch once he carries a second weapon. Pause and inventory are small, in the top
+right corner, and the port's menu is reached from the pause menu.
 
+- **Lock On** is off until the player adds it (Options, Controls, Move Touch Buttons): on a touch screen the visor finds the target.
 - **Aim and Lock On** stay on after a tap and go off with the next, because the thumb that would hold them has to look and fire. A
   longer press lets go with the finger.
 - The finger on **Fire** or **Aim** also turns the camera.
-- Every button can be moved, taken off and resized (Esc or the gear, Controls).
+- Every button can be moved, taken off and resized (Options, Controls).
 
 ## The third-person shooter mode
 
