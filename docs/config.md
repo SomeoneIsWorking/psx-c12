@@ -10,7 +10,10 @@ in `external/psxport/docs/config.md`.
 | `PSXPORT_C12_WIDESCREEN` | on | A 16:9 canvas that shows more world, not a stretch (`c12::WidescreenPolicy`). Persistable. |
 | `PSXPORT_C12_DRAW_DISTANCE` | 50 | The INCREASE of the world draw distance and its fog, in percent. 0 is the retail distance, 100 doubles it, 1000 is eleven times. Range 0..1000 in steps of 25; an off-grid value snaps to the nearest step. Persistable. |
 | `PSXPORT_C12_AUTOSAVE` | on | The chapter save prompt saves without asking, into the autosave copies (`c12::StageAutosave`); off shows the retail prompt. The player's card saves are kept as copies and CONTINUE loads the newest either way. Persistable. |
-| `PSXPORT_C12_RIGHT_STICK_CAMERA` | on | The pad answers as an analog DualShock, so retail's own stick code runs: the right stick orbits the follow camera (stick up looks up) and the left stick moves by how far it is pushed; R3 puts the camera behind Vaughan (`c12::StickCamera`). Off is the digital pad, the left stick as the d-pad. Persistable, in-game menu Display row. |
+| `PSXPORT_C12_RIGHT_STICK_CAMERA` | on | The pad answers as an analog DualShock, so retail's own stick code runs: the right stick orbits the follow camera (stick up looks up) and the left stick moves by how far it is pushed; R3 puts the camera behind Vaughan (`c12::StickCamera`). Off is the digital pad, the left stick as the d-pad. Persistable, menu Gameplay page. |
+| `PSXPORT_C12_MUSIC`, `_SPEECH`, `_EFFECTS` | 70, 65, 55 | The game's volumes in percent, in steps of 5. The settings win over what a save holds. Persistable, menu Sound page. |
+| `PSXPORT_C12_SPEAKERS` | 0 | 0 stereo, 1 mono. Persistable, menu Sound page. |
+| `PSXPORT_C12_BRIGHTNESS` | 0 | The game's own brightness, -6..10: how soon the distance goes dark. Persistable, menu Picture page. |
 
 ## Draw distance
 

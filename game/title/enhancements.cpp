@@ -1,10 +1,12 @@
 #include "title/enhancements.h"
 
 #include "enhancement_gate.h"
+#include "title/game_options.h"
 
 #include <lucent/log.h>
 
 #include <array>
+#include <vector>
 
 namespace c12 {
 namespace {
@@ -18,8 +20,8 @@ const psx::config::Registration kRegistration{cvWidescreen, cvDrawDistance, cvRi
 
 const std::array<const char *, 2> kOffOn{"Off", "On"};
 
-const std::array<psx::game::TitleIntSetting, 2> kTitleIntSettings{{
-    {"draw_distance", "Draw Distance", "%", &cvDrawDistance, psx::game::kDrawDistanceRange},
+const std::array<psx::game::TitleIntSetting, 2> kPortSettings{{
+    {"draw_distance", "Draw distance", "%", &cvDrawDistance, psx::game::kDrawDistanceRange},
     {.id = "right_stick_camera",
      .label = "Right-stick camera",
      .unit = "",
@@ -55,7 +57,13 @@ void applyPictureDefaults() {
 }
 
 std::span<const psx::game::TitleIntSetting> titleIntSettings() {
-  return kTitleIntSettings;
+  static const std::vector<psx::game::TitleIntSetting> settings = [] {
+    std::vector<psx::game::TitleIntSetting> all(kPortSettings.begin(), kPortSettings.end());
+    const auto own = gameOptionSettings();
+    all.insert(all.end(), own.begin(), own.end());
+    return all;
+  }();
+  return settings;
 }
 
 } // namespace c12

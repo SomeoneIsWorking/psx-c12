@@ -82,8 +82,6 @@ inline constexpr std::uint32_t kPressedUp = 0x4u;
 inline constexpr std::uint32_t kPressedDown = 0x8u;
 inline constexpr std::uint32_t kPressedBack = 0x10u;
 inline constexpr std::uint32_t kPressedAccept = 0x20u;
-inline constexpr std::uint32_t kPressedLeft = 0x1u;
-inline constexpr std::uint32_t kPressedRight = 0x2u;
 inline constexpr std::uint32_t kConfirmButtons = 0x1020u;
 
 // Pad_Scan, the active cinema (gp+0xA70, 0 when none) and the control table (gp+0x154): a pointer per action to its
@@ -403,18 +401,44 @@ inline constexpr std::uint32_t kMenuItemNext = 0x4u;
 inline constexpr std::uint32_t kMenuItemEnabled = 0x8u;
 inline constexpr std::uint32_t kMenuCount = 0x7Cu;
 inline constexpr std::uint32_t kMenuItemsMax = 10u;
-// The front end's OPTIONS menu, of the same kind: CONTROLLER, SOUND, SCREEN SETUP. Accept takes the item's next state
-// (state 6 is this menu itself) with a click; Up and Down play kMenuMoveSoundAddress.
+// The state OPTIONS leads to.
 inline constexpr std::uint32_t kFrontEndStateOptions = 6u;
-inline constexpr std::uint32_t kFrontEndOptionsMenu = 0x3188u;
-inline constexpr std::uint32_t kRetailOptionsMenuCount = 3u;
-// The front end's menu draw (menu, column): its backing tile is the first packet it takes, from y 0x97, and its rows go
-// down from the text cursor's y, 11 a row, which it leaves at the menu's top.
-inline constexpr std::uint32_t kFrontEndMenuDraw = 0x1FA0u;
-inline constexpr std::uint32_t kFrontEndMenuTop = 0x360Au;
-inline constexpr std::uint32_t kFrontEndTextY = 0x361Au;
-inline constexpr std::uint32_t kMenuBackingY = 0xEu;
-inline constexpr std::int32_t kMenuRowHeight = 11;
+// The pause menu (c12-decomp docs/front-end.md, Pause menu): its page, 1 the menu; a page's list of 12-byte entries
+// {type, 4 half words}, a box's {x0, y0, x1, y1} and a text's first its id; and the two views that draw a list, at
+// +0xC.
+inline constexpr std::uint32_t kPauseCursorAddress = exe::Pause_Cursor;
+inline constexpr std::uint32_t kPausePageAddress = exe::g_PausePage;
+inline constexpr std::uint32_t kPausePageMenu = 1u;
+inline constexpr std::uint32_t kPausePanelAddress = exe::g_PausePanel;
+inline constexpr std::uint32_t kPauseRowsAddress = exe::g_PauseRows;
+inline constexpr std::uint32_t kPausePanelViewAddress = exe::g_PausePanelView;
+inline constexpr std::uint32_t kPauseRowsViewAddress = exe::g_PauseRowsView;
+inline constexpr std::uint32_t kPageViewList = 0xCu;
+inline constexpr std::uint32_t kPageEntryStride = 0xCu;
+inline constexpr std::uint32_t kPageEntryHidden = 0x100u;
+inline constexpr std::uint32_t kPageEntryFirst = 0x4u;
+inline constexpr std::uint32_t kPageEntryTop = 0x6u;
+inline constexpr std::uint32_t kPageEntryBottom = 0xAu;
+// The game's own options (c12-decomp docs/front-end.md, Options).
+inline constexpr std::uint32_t kOptionFlagsAddress = exe::g_OptionFlags;
+inline constexpr std::uint32_t kOptionMono = 0x4u;
+inline constexpr std::uint32_t kStreamOutputAddress = exe::g_StreamOutput;
+inline constexpr std::uint32_t kStreamStereo = 0x1u;
+inline constexpr std::uint32_t kSoundSetMonoAddress = exe::Sound_SetMono;
+inline constexpr std::uint32_t kSoundSetStereoAddress = exe::Sound_SetStereo;
+inline constexpr std::uint32_t kMusicVolumeAddress = exe::g_MusicVolume;
+inline constexpr std::uint32_t kMusicVolumeNowAddress = exe::g_MusicVolumeNow;
+inline constexpr std::uint32_t kSpeechVolumeAddress = exe::g_SpeechVolume;
+inline constexpr std::uint32_t kStreamVolumeFull = 0x7Fu;
+inline constexpr std::uint32_t kEffectsVolumeAddress = exe::g_EffectsVolume;
+inline constexpr std::uint32_t kEffectsVolumeNowAddress = exe::g_EffectsVolumeNow;
+inline constexpr std::uint32_t kEffectsVolumeFull = 0x3FFFu;
+inline constexpr std::uint32_t kStreamFlagsAddress = exe::g_StreamFlags;
+inline constexpr std::uint32_t kStreamPlaying = 0x40u;
+inline constexpr std::uint32_t kStreamSpeech = 0x20u;
+inline constexpr std::uint32_t kStreamTrackLevelAddress = exe::g_StreamTrackLevel;
+inline constexpr std::uint32_t kStreamSetVolumeAddress = exe::Stream_SetVolume;
+inline constexpr std::uint32_t kFogBuildTableAddress = exe::Fog_BuildTable;
 // Sound_Play(sound, 0, 0, 0, 0), the fifth argument on the stack.
 inline constexpr std::uint32_t kSoundPlayAddress = exe::Sound_Play;
 inline constexpr std::uint32_t kMenuMoveSoundAddress = exe::g_MenuMoveSound;

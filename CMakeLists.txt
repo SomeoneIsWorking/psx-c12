@@ -42,7 +42,7 @@ if(C12_BUILD_RUNTIME)
     game/cinema/cinema_skip.cpp
     game/frame/frame_driver.cpp
     game/frame/vsync_continuation.cpp
-    game/frontend/port_options.cpp
+    game/frontend/options_menu.cpp
     game/frontend/publisher_card_skip.cpp
     game/frontend/text_slot.cpp
     game/render/bounds_screen_test.cpp
@@ -71,6 +71,7 @@ if(C12_BUILD_RUNTIME)
     game/save/save_list.cpp
     game/save/stage_autosave.cpp
     game/title/enhancements.cpp
+    game/title/game_options.cpp
     game/widescreen/canvas_widening.cpp
     game/widescreen/widescreen_policy.cpp
   )
@@ -78,6 +79,7 @@ if(C12_BUILD_RUNTIME)
   target_include_directories(c12_runtime PUBLIC
     "${CMAKE_CURRENT_SOURCE_DIR}/game"
     "${CMAKE_CURRENT_BINARY_DIR}/metadata")
+  psxport_add_menu_skin(c12_runtime NAME c12 DIR assets/menu)
   psxport_add_product(
     c12_port
     CATALOG c12::createCatalog

@@ -1,0 +1,230 @@
+/* After the game's pause menu: dark green glass in a thin green frame, a darker blue strip for the title, techno
+   capitals, and a frame around the chosen row. Lengths follow the window's height. */
+
+* {
+	box-sizing: border-box;
+}
+
+body {
+	width: 100%;
+	height: 100%;
+	font-family: "Aldrich";
+	font-size: 2.5vh;
+	color: #1FD193;
+	background-color: rgba(0, 8, 6, 40%);
+	font-effect: outline(2px #001008);
+	text-transform: uppercase;
+}
+
+@spritesheet arrow-left {
+	src: arrow_left.png;
+	arrow-left: 0px 0px 64px 64px;
+}
+
+@spritesheet arrow-right {
+	src: arrow_right.png;
+	arrow-right: 0px 0px 64px 64px;
+}
+
+panel {
+	display: flex;
+	flex-flow: column;
+	position: absolute;
+	top: 7vh;
+	bottom: 20vh;
+	left: 50%;
+	width: 116vh;
+	margin-left: -58vh;
+	padding: 0 0 2vh 0;
+	background-color: rgba(0, 20, 12, 84%);
+	border: 0.3vh #0E8A5A;
+}
+
+footer {
+	display: block;
+	position: absolute;
+	bottom: 3vh;
+	left: 50%;
+	width: 116vh;
+	height: 11.6vh;
+	margin-left: -58vh;
+	padding: 1.7vh 2vh 0 2vh;
+	text-align: center;
+	background-color: rgba(0, 20, 12, 84%);
+	border: 0.3vh #0E8A5A;
+}
+
+#page_title {
+	flex: 0 0 auto;
+	font-size: 4.4vh;
+	line-height: 7.6vh;
+	text-align: center;
+	color: #2CE6A4;
+	background-color: rgba(0, 24, 34, 80%);
+	font-effect: outline(3px #001008);
+	margin-bottom: 2.4vh;
+	border-bottom: 0.3vh #0E8A5A;
+}
+
+#update_notice {
+	flex: 0 0 auto;
+	text-align: center;
+	font-size: 2.4vh;
+	color: #9BFFD8;
+	margin-bottom: 1vh;
+}
+
+content {
+	display: flex;
+	flex: 1 1 auto;
+	min-height: 0;
+	padding: 0 2vh;
+	overflow: hidden;
+}
+
+pane {
+	display: none;
+	flex: 1 1 0;
+	min-height: 0;
+	overflow-y: auto;
+}
+
+pane:shown {
+	display: block;
+}
+
+select-button {
+	display: flex;
+	align-items: center;
+	height: 6vh;
+	padding: 0 2vh;
+	border: 0.25vh rgba(0, 0, 0, 0%);
+	cursor: pointer;
+	tab-index: auto;
+	focus: auto;
+}
+
+select-button:hover {
+	color: #7DFFCB;
+}
+
+@keyframes glow {
+	from {
+		background-color: rgba(20, 200, 140, 16%);
+	}
+	to {
+		background-color: rgba(20, 200, 140, 36%);
+	}
+}
+
+select-button:focus {
+	color: #8CFFD6;
+	border-color: #35E6A6;
+	background-color: rgba(20, 200, 140, 26%);
+	animation: 0.6s cubic-in-out infinite alternate glow;
+}
+
+key {
+	flex: 1 1 0;
+	white-space: nowrap;
+}
+
+value {
+	flex: 0 0 38vh;
+	text-align: center;
+	white-space: nowrap;
+	color: #19B07C;
+}
+
+select-button:focus value {
+	decorator: image(arrow-left contain left center), image(arrow-right contain right center);
+}
+
+select-button:focus value {
+	color: #8CFFD6;
+}
+
+/* A page of plain choices. */
+pane.list select-button {
+	height: 7.4vh;
+	margin: 0 26vh;
+	font-size: 3.6vh;
+	font-effect: outline(2px #001008);
+}
+
+pane.list key {
+	text-align: center;
+}
+
+.section-heading {
+	display: block;
+	margin: 0.6vh 0 0.4vh 2vh;
+	font-size: 2.6vh;
+	color: #19B07C;
+}
+
+.section-heading.spaced {
+	margin-top: 2vh;
+}
+
+.readout {
+	display: block;
+	padding: 0.8vh 2vh 0 2vh;
+	font-size: 2vh;
+	color: #19B07C;
+	text-transform: none;
+}
+
+#about p {
+	text-align: center;
+	margin: 1vh 0;
+	word-break: break-word;
+	text-transform: none;
+	color: #1FD193;
+}
+
+#update_details {
+	white-space: pre-line;
+}
+
+#row_help {
+	height: 4.2vh;
+	font-size: 2.3vh;
+	white-space: nowrap;
+	text-transform: none;
+	color: #9BFFD8;
+}
+
+.keys {
+	font-size: 2.2vh;
+	color: #19B07C;
+	text-transform: none;
+}
+
+glyph {
+	margin: 0 0.15em 0 0.7em;
+	font-family: PromptFont;
+	font-weight: normal;
+	font-size: 1.25em;
+	color: #FFFFFF;
+	font-effect: none;
+}
+
+scrollbarvertical {
+	width: 1vh;
+}
+
+scrollbarvertical slidertrack {
+	background-color: rgba(255, 255, 255, 12%);
+}
+
+scrollbarvertical sliderbar {
+	width: 1vh;
+	min-height: 4vh;
+	background-color: #19B07C;
+}
+
+scrollbarvertical sliderarrowdec,
+scrollbarvertical sliderarrowinc {
+	height: 0;
+}

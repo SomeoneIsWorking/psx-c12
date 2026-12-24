@@ -41,8 +41,8 @@ psx::input::MouseTurn &mouseTurn(Core &core) {
   return static_cast<Session &>(*core.game->sessionState).mouseTurn;
 }
 
-PortOptions &portOptions(Core &core) {
-  return static_cast<Session &>(*core.game->sessionState).portOptions;
+OptionsMenu &optionsMenu(Core &core) {
+  return static_cast<Session &>(*core.game->sessionState).optionsMenu;
 }
 
 HangingCable &hangingCable(Core &core) {

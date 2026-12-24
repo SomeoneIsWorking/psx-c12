@@ -6,6 +6,7 @@
 #include "cinema/cinema_skip.h"
 #include "facts/title_facts.h"
 #include "frame/frame_driver.h"
+#include "frontend/options_menu.h"
 #include "render/bounds_screen_test.h"
 #include "render/camera_depth.h"
 #include "render/cell_collector.h"
@@ -21,6 +22,7 @@
 #include "save/stage_autosave.h"
 #include "title/enhancements.h"
 
+#include "c12_menu_skin.h"
 #include "core.h"
 #include "game.h"
 
@@ -66,6 +68,7 @@ void Runtime::registerOverrides(Game &game) {
   DrawReplay::registerOverrides(game);
   StageAutosave::registerOverrides(game);
   SaveList::registerOverrides(game);
+  OptionsMenu::registerOverrides(game);
 }
 
 psx::present::ReplayFrame *Runtime::replayFrame(Core &core) {
@@ -111,6 +114,10 @@ bool Runtime::analogPad() const {
 
 psx::input::KeyLayout Runtime::keyLayout() const {
   return c12::keyLayout();
+}
+
+const psx::ui::MenuSkin *Runtime::menuSkin() const {
+  return &c12_menu::skin;
 }
 
 psx::input::TouchLayout Runtime::touchLayout() const {

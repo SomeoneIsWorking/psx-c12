@@ -19,7 +19,9 @@ Frame loop: owned. Each step begins the logic frame, resumes the guest's update 
 | `DebugMenu` | `game/debug/debug_menu.*` | The Debug tab and `warp <mission>`, over the missions a new game plays |
 | `MissionWarp` | `game/debug/mission_warp.*` | The mission warp: the guest's next-mission request with a chosen mission, applied at a frame start |
 | `PublisherCardSkip` | `game/frontend/publisher_card_skip.*` | Start/Cross ends the front end's publisher card from its first frame |
-| `PortOptions`, `TextSlot` | `game/frontend/port_options.*`, `text_slot.*` | The port's settings as rows of the front end's OPTIONS menu; a text table slot lent to a label |
+| `OptionsMenu`, `assets/menu` | `game/frontend/options_menu.*` | OPTIONS on the title's menu and in the pause menu (`Pause_Cursor` `0x80051A74`) opens the port's menu, in the look of the game's pause menu |
+| `followGameOptions` | `game/title/game_options.*` | The game's volumes, speakers and brightness, kept in the settings file |
+| `TextSlot` | `game/frontend/text_slot.*` | A text table slot lent to a label of the port's |
 | `StageAutosave` | `game/save/stage_autosave.*` | The chapter save prompt (`Mission_SavePrompt` `0x8005D438`) as an autosave into psxport `CardAutosave` host copies, the player's card writes kept too (`Card_SyncResult` `0x8005AEA4`), and the title menu's CONTINUE on the newest copy; a save terminal the player walks up to (`SaveTerminal_Update` `0x8009A684`) saves by itself |
 | `SaveList`, `save_file` | `game/save/save_list.*`, `save_file.*` | One list of saves in place of the card screens (`SaveScreen_Update` `0x80059BD0`): newest first, autosaves marked; the save file's checks, place name, build and restore |
 | `StickCamera` | `game/camera/stick_camera.*` | Around `Camera_ManualInput` (`0x80015BB0`), which orbits from the analog pad's right stick (`Runtime::analogPad`): the stick's sense (right looks right, up looks up; psxport `camera_stick.*` holds the player's inversion) and the R3 recentre; the mouse on the same orbit |

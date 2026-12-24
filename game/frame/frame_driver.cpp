@@ -3,6 +3,7 @@
 #include "frame/vsync_continuation.h"
 #include "frontend/publisher_card_skip.h"
 #include "runtime/session.h"
+#include "title/game_options.h"
 
 #include "core.h"
 #include "game.h"
@@ -25,7 +26,8 @@ void FrameDriver::stepFrame(Core &core, std::uint32_t frame) {
   warp_.apply(core);
   PublisherCardSkip::apply(core);
   stageAutosave(core).frameStart(core);
-  portOptions(core).frameStart(core);
+  optionsMenu(core).frameStart(core);
+  followGameOptions(core);
   hangingCable(core).frameStart(core);
 
   game_.perf.markPre();

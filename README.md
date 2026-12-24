@@ -40,9 +40,9 @@ raw data track, the `.bin` file; a `.chd` file has a different one.
 
    It needs a graphics card with Vulkan support.
 
-Play with keyboard and mouse, a controller or a touch screen. Esc opens the port's own menu, with the picture settings and
-the options above. Its Controls tab changes every key, mouse button and controller button, and moves the touch buttons. F11 switches
-full screen.
+Play with keyboard and mouse, a controller or a touch screen. Options, on the title screen and in the pause menu,
+holds everything: the picture, draw distance, camera, volumes and the controls, where every key, mouse button and controller button
+can be changed and the touch buttons moved. Esc opens it at any time. F11 switches full screen.
 
 | Action | Keyboard and mouse | Controller (Xbox names) |
 |---|---|---|

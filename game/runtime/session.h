@@ -4,7 +4,7 @@
 
 #include "camera/visor_aim.h"
 #include "cinema/cinema_skip.h"
-#include "frontend/port_options.h"
+#include "frontend/options_menu.h"
 #include "game_runtime.h"
 #include "input/mouse_look.h"
 #include "render/camera_depth.h"
@@ -33,7 +33,7 @@ public:
   CinemaSkip cinemaSkip;
   StageAutosave stageAutosave;
   SaveList saveList;
-  PortOptions portOptions;
+  OptionsMenu optionsMenu;
   HangingCable hangingCable;
   LongTableContinuity longTable;
 };
@@ -49,7 +49,7 @@ psx::input::MouseTurn &mouseTurn(Core &core);
 CinemaSkip &cinemaSkip(Core &core);
 StageAutosave &stageAutosave(Core &core);
 SaveList &saveList(Core &core);
-PortOptions &portOptions(Core &core);
+OptionsMenu &optionsMenu(Core &core);
 HangingCable &hangingCable(Core &core);
 LongTableContinuity &longTableContinuity(Core &core);
 
