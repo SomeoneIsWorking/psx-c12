@@ -47,6 +47,7 @@ between fights he looks for switches, crates to push, ammunition and the way on.
 | Inventory | Tab, Right Shift | |
 | Pause | P | |
 | Speed Up | the key left of 1 | held; the game uses Tab, which other games have for it |
+| Quick Save, Quick Load | F5, F9 | where PC games have them |
 
 Fire, Use and Confirm are the same button in the game, so each of the three does the others' work; three keys let each hand find
 the one it expects. K, L, J, I are where versions before had them.

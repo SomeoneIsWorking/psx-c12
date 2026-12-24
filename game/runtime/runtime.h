@@ -24,6 +24,9 @@ public:
   bool autosaves() const override {
     return true;
   }
+  bool quickSaves() const override {
+    return true;
+  }
   bool interpolates() const override {
     return true;
   }

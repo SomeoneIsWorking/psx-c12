@@ -12,6 +12,7 @@ Play *C-12: Final Resistance* on your PC, from your own PlayStation disc.
 - **See further.** The street and its buildings are drawn twice as far away. The menu also has the original distance and four times it.
 - **Right-stick and mouse camera**, each with its own invert settings. The mouse also aims the visor.
 - **Sharper picture.** 3D is drawn at up to 8 times the original resolution.
+- **Quick save and quick load** at any moment, with F5 and F9.
 - **Autosave and Continue.** Where the original stops between chapters to ask about saving, the game saves by itself.
   It also saves when you walk up to a save point. The title menu starts with Continue.
 
@@ -61,6 +62,7 @@ can be changed and the touch buttons moved. Esc opens it at any time. F11 switch
 | Inventory | Tab | View |
 | Pause | P | Menu |
 | Speed the game up | The key left of 1, held | None until you set one |
+| Quick save, quick load | F5, F9 | None until you set one |
 
 On a touch screen a stick appears under the left thumb, a drag anywhere else turns the camera, and the action buttons are
 round the right thumb. A tap keeps Aim or Lock On until the next tap.

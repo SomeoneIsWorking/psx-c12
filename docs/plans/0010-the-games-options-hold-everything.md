@@ -26,3 +26,6 @@ Seen 2026-12-24 at 1920x1080: OPTIONS from the title and the pause menu with key
 screen; music, speakers and brightness changed reach the game's own values, and the street gets brighter.
 
 Draw distance was a percentage nobody could read (user, 2026-12-24): it is now Vanilla, Far and Farthest.
+
+A Saves page holds quick save, quick load, its undo and the backups (psxport 0288, 2026-12-24). The game stands still behind the menu when
+Esc opens it in play.
