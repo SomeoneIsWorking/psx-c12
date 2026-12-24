@@ -15,6 +15,7 @@
 #include "render/visor_frame.h"
 #include "render/world_depth.h"
 #include "render/world_mesh_pass.h"
+#include "runtime/controls.h"
 #include "runtime/session.h"
 #include "save/save_list.h"
 #include "save/stage_autosave.h"
@@ -106,6 +107,22 @@ const psx::game::HostIdentity *Runtime::hostIdentity() const {
 
 bool Runtime::analogPad() const {
   return rightStickCameraOn();
+}
+
+psx::input::KeyLayout Runtime::keyLayout() const {
+  return c12::keyLayout();
+}
+
+psx::input::TouchLayout Runtime::touchLayout() const {
+  return c12::touchLayout();
+}
+
+std::span<const psx::present::OutlineFont> Runtime::outlineFonts(Core &core) const {
+  return promptIcons(core).fonts(core);
+}
+
+const psx::present::OutlineGlyphs *Runtime::outlineGlyphs(Core &core) const {
+  return &promptIcons(core);
 }
 
 std::span<const psx::game::TitleIntSetting> Runtime::titleIntSettings() const {

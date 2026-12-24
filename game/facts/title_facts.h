@@ -471,4 +471,11 @@ inline constexpr std::uint32_t kClassEyeHeight = exe::ObjectClass_eyeHeight;
 // A MATRIX's translation words.
 inline constexpr std::uint32_t kMatrixTranslation = exe::Matrix_translation;
 
+// The weapon in hand and those carried (WeaponChoice).
+inline constexpr std::uint32_t kWeaponNextAddress = exe::Weapon_Next;
+inline constexpr std::uint32_t kWeaponSelectAddress = exe::Weapon_Select;
+inline constexpr std::uint32_t kCurrentWeaponAddress = exe::g_CurrentWeapon;
+inline constexpr std::uint32_t kWeaponsHeldAddress = exe::g_WeaponsHeld;
+inline constexpr std::uint32_t kWeapons = 6u; // the ids above are a fixed gun's
+
 } // namespace c12

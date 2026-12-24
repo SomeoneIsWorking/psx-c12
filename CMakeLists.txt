@@ -62,6 +62,9 @@ if(C12_BUILD_RUNTIME)
     game/replay/draw_section.cpp
     game/replay/matrix_sample.cpp
     game/replay/object_motion.cpp
+    game/runtime/controls.cpp
+    game/runtime/weapon_choice.cpp
+    game/render/prompt_icons.cpp
     game/runtime/runtime.cpp
     game/runtime/session.cpp
     game/save/save_file.cpp

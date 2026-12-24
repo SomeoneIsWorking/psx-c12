@@ -1,0 +1,72 @@
+# C-12's controls
+
+What the player does, and why each action sits where it does on keyboard and mouse, controller and touch screen. The keys are
+`game/runtime/controls.cpp`; every one can be changed in the port's menu (Esc, Controls). Sources: the published button list
+([psxdatacenter, SCES-03364](https://psxdatacenter.com/games/P/C/SCES-03364.html)) and the decomp.
+
+## From moment to moment
+
+Vaughan runs through streets and corridors, seen from behind. Cyborgs shoot from a distance and he shoots back while he keeps moving;
+between fights he looks for switches, crates to push, ammunition and the way on.
+
+- **All the time:** run and turn the camera.
+- **In every fight:** fire, held for as long as the target stands, and move at the same time. The game picks the target in front of him.
+  Lock On holds that target and makes him strafe around it.
+- **Often:** aim through the visor (first person), change weapon, crouch behind cover, the second attack, use and push things.
+- **Now and then:** shield, inventory, pause. The visor also reads out what it looks at, which some puzzles need.
+
+| action | button | held or tapped | with what |
+|---|---|---|---|
+| Fire | Cross | held | moving, aiming, Lock On |
+| Aim (visor) | R2 | held: it is up only while the button is down | looking, Fire |
+| Lock On, Strafe | R1 | held | moving, Fire |
+| Second Attack | Square | tapped | moving |
+| Use, push and pull | Cross | held to push | moving |
+| Crouch | Circle | tapped: down, and up again | - |
+| Shield | Triangle | held: it is up only while the button is down | moving |
+| Next weapon | L1 | tapped | moving, Fire |
+| Inventory, Pause | Select, Start | tapped | nothing |
+
+## Keyboard and mouse
+
+| action | keys | why there |
+|---|---|---|
+| Move | W A S D, arrows | |
+| Look | mouse | |
+| Fire | left button, K | under the finger that also aims |
+| Aim | right button, V | held while the left one fires, as in any shooter |
+| Lock On, Strafe | Left Shift | held with the little finger while W A S D strafe |
+| Second Attack | Q, middle button, J | a tap beside W |
+| Use, Push, Pull | E | beside W and D, so he can push while walking |
+| Crouch | C, Left Ctrl, L | |
+| Shield | F, I | held beside D, so he can go on moving |
+| Next, Previous Weapon | wheel down, wheel up, R | |
+| Weapon 1 to 6 | 1 to 6 | straight to a weapon he carries; the original only steps through them |
+| Confirm | Space, Enter | menus and story text wait for Cross, not Start, so Enter is not Pause |
+| Back | Backspace | |
+| Inventory | Tab, Right Shift | |
+| Pause | P | |
+
+Fire, Use and Confirm are the same button in the game, so each of the three does the others' work; three keys let each hand find
+the one it expects. K, L, J, I are where versions before had them.
+
+## Controller
+
+Left stick moves, right stick is the camera. **Left trigger aims, right trigger fires.** A confirms, uses and pushes (it fires too), B crouches, X
+is the second attack, Y the shield, the left bumper the next weapon, the right bumper Lock On, View the inventory and Menu pauses. Only
+Aim and Fire moved from the original, where they were R2 and Cross. The original's L2 does nothing.
+
+## Touch screen
+
+A stick stands where the left thumb lands. Dragging anywhere else turns the camera. Around the right thumb: Fire, large, and Aim above
+it; Use, Crouch and Second Attack on the inner arc; Shield, Weapon and Lock On on the outer one. Pause, inventory and the port's menu are
+small, in the top right corner, away from the health bar.
+
+- **Aim and Lock On** stay on after a tap and go off with the next, because the thumb that would hold them has to look and fire. A
+  longer press lets go with the finger.
+- The finger on **Fire** or **Aim** also turns the camera.
+- Every button can be moved, taken off and resized (Esc or the gear, Controls).
+
+## The third-person shooter mode
+
+Plan 0009 changes what Aim does and nothing else: the visor's first-person aim with the mode off, third-person aiming with it on.

@@ -37,6 +37,10 @@ public:
   bool mouseLook() const override {
     return true;
   }
+  psx::input::KeyLayout keyLayout() const override;
+  psx::input::TouchLayout touchLayout() const override;
+  std::span<const psx::present::OutlineFont> outlineFonts(Core &core) const override;
+  const psx::present::OutlineGlyphs *outlineGlyphs(Core &core) const override;
   psx::present::ReplayFrame *replayFrame(Core &core) override;
   std::span<const psx::game::TitleIntSetting> titleIntSettings() const override;
   const psx::game::TitleDebugMenu &debugMenu() const override {

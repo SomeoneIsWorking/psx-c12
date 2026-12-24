@@ -36,6 +36,15 @@ DebugMenu::DebugMenu() {
                        : "a warp is legal only in play, with no pause view or leave request";
           },
   });
+  verb({
+      .name = "weapons",
+      .summary = "Vaughan carries every weapon, with no ammunition added",
+      .run =
+          [](const psx::game::DebugCall &call) {
+            call.core.mem_w32(kWeaponsHeldAddress, (1u << kWeapons) - 1u);
+            call.reply = "all weapons carried";
+          },
+  });
 }
 
 } // namespace c12

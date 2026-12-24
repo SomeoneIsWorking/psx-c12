@@ -10,8 +10,10 @@
 #include "render/camera_depth.h"
 #include "render/cell_output.h"
 #include "render/hanging_cable.h"
+#include "render/prompt_icons.h"
 #include "render/visor_frame.h"
 #include "replay/draw_replay.h"
+#include "runtime/weapon_choice.h"
 #include "save/save_list.h"
 #include "save/stage_autosave.h"
 
@@ -25,6 +27,8 @@ public:
   DrawReplay drawReplay;
   VisorFrame visorFrame;
   VisorAim visorAim;
+  WeaponChoice weaponChoice;
+  PromptIcons promptIcons;
   psx::input::MouseTurn mouseTurn;
   CinemaSkip cinemaSkip;
   StageAutosave stageAutosave;
@@ -39,6 +43,8 @@ WorldVisibility &worldVisibility(Core &core);
 DrawReplay &drawReplay(Core &core);
 VisorFrame &visorFrame(Core &core);
 VisorAim &visorAim(Core &core);
+WeaponChoice &weaponChoice(Core &core);
+PromptIcons &promptIcons(Core &core);
 psx::input::MouseTurn &mouseTurn(Core &core);
 CinemaSkip &cinemaSkip(Core &core);
 StageAutosave &stageAutosave(Core &core);

@@ -7,6 +7,7 @@
 #include "hud_anchor_packets.h"
 #include "native_dispatch.h"
 #include "render/camera_depth.h"
+#include "runtime/session.h"
 
 #include <algorithm>
 #include <array>
@@ -73,6 +74,12 @@ template <std::uint32_t Address> void drawElement(Core *host) {
   }
 }
 
+// The guest switches weapons here, so the player's direct choice is made here too.
+void drawWeapon(Core *host) {
+  weaponChoice(*host).tick(*host);
+  drawElement<kHudDrawWeaponAddress>(host);
+}
+
 // The panel's frame is in the HUD camera's table and its text in the text camera's, whose drawing area is the panel's
 // inside. The text moves with the frame and is drawn in the area's rows across the whole buffer, which the margins
 // need.
@@ -116,7 +123,7 @@ void installHudAnchor(Game &game) {
   installElement<kHudDrawBatteryAddress>(game);
   installElement<kHudDrawWideGaugeAddress>(game);
   installElement<kHudDrawGaugeAddress>(game);
-  installElement<kHudDrawWeaponAddress>(game);
+  psx::cpu::installNativeOverride(game.core, kHudDrawWeaponAddress, "c12::HudAnchor weapon", drawWeapon);
   installElement<kHudDrawTimerAddress>(game);
   installElement<kHudDrawLogoAddress>(game);
   psx::cpu::installNativeOverride(

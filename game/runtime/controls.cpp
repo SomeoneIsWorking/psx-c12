@@ -1,0 +1,68 @@
+#include "runtime/controls.h"
+
+#include "host_input.h"
+
+#include <SDL3/SDL_scancode.h>
+
+#include <array>
+
+namespace c12 {
+namespace {
+
+using namespace psx::input;
+
+// The visor stays up while its button is held, so holding Aim is the game's own first-person aim; the third-person
+// shooter mode (plan 0009) changes what Aim does and nothing else here.
+// A prompt shows the first action of its button that has a key or a controller button. The game's prompts stand in
+// menus and story text, so Confirm and Back come before the actions of play. Those pages do not answer Start, so Enter
+// is Confirm and P pauses.
+constexpr std::array kLayout{
+    KeyBinding{
+        "confirm", "Confirm", kButtonCross, {SDL_SCANCODE_SPACE, SDL_SCANCODE_RETURN, SDL_SCANCODE_KP_ENTER}, {}},
+    KeyBinding{"back", "Back", kButtonTriangle, {SDL_SCANCODE_BACKSPACE}, {}},
+    KeyBinding{"use", "Use, Push, Pull", kButtonCross, {SDL_SCANCODE_E}, {kPadSouth}},
+    KeyBinding{"fire", "Fire", kButtonCross, {kMouseLeft, SDL_SCANCODE_K}, {kPadRightTrigger}},
+    KeyBinding{"aim", "Aim", kButtonR2, {kMouseRight, SDL_SCANCODE_V}, {kPadLeftTrigger}},
+    KeyBinding{
+        "second_attack", "Second Attack", kButtonSquare, {SDL_SCANCODE_Q, kMouseMiddle, SDL_SCANCODE_J}, {kPadWest}},
+    KeyBinding{"lock_on", "Lock On, Strafe", kButtonR1, {SDL_SCANCODE_LSHIFT}, {kPadRightShoulder}},
+    KeyBinding{"crouch", "Crouch", kButtonCircle, {SDL_SCANCODE_C, SDL_SCANCODE_LCTRL, SDL_SCANCODE_L}, {kPadEast}},
+    KeyBinding{"shield", "Shield", kButtonTriangle, {SDL_SCANCODE_F, SDL_SCANCODE_I}, {kPadNorth}},
+    KeyBinding{"next_weapon", "Next Weapon", kButtonL1, {kWheelDown, SDL_SCANCODE_R}, {kPadLeftShoulder}},
+    KeyBinding{kPreviousWeaponAction, "Previous Weapon", 0, {kWheelUp}, {}},
+    KeyBinding{kWeaponActions[0], "Weapon 1", 0, {SDL_SCANCODE_1}, {}},
+    KeyBinding{kWeaponActions[1], "Weapon 2", 0, {SDL_SCANCODE_2}, {}},
+    KeyBinding{kWeaponActions[2], "Weapon 3", 0, {SDL_SCANCODE_3}, {}},
+    KeyBinding{kWeaponActions[3], "Weapon 4", 0, {SDL_SCANCODE_4}, {}},
+    KeyBinding{kWeaponActions[4], "Weapon 5", 0, {SDL_SCANCODE_5}, {}},
+    KeyBinding{kWeaponActions[5], "Weapon 6", 0, {SDL_SCANCODE_6}, {}},
+    KeyBinding{"inventory", "Inventory", kButtonSelect, {SDL_SCANCODE_TAB, SDL_SCANCODE_RSHIFT}, {kPadBack}},
+    KeyBinding{"pause", "Pause", kButtonStart, {SDL_SCANCODE_P}, {kPadStart}},
+};
+
+// Around the right thumb: Fire under it, Aim above, what is used often on the inner arc and the rest on the outer one.
+// Aim and Lock On stay on after a tap, so the thumb is free to turn the view and fire.
+constexpr std::array kTouch{
+    TouchButton{"fire", "fire", kButtonCross, TouchCorner::BottomRight, 1.1F, 1.5F, 1.5F, true, false},
+    TouchButton{"aim", "target", kButtonR2, TouchCorner::BottomRight, 0.75F, 3.05F, 1.15F, true, true},
+    TouchButton{"use", "use", kButtonCross, TouchCorner::BottomRight, 2.6F, 1.65F},
+    TouchButton{"crouch", "crouch", kButtonCircle, TouchCorner::BottomRight, 2.5F, 0.55F},
+    TouchButton{"second_attack", "sword", kButtonSquare, TouchCorner::BottomRight, 2.05F, 2.75F},
+    TouchButton{"shield", "shield", kButtonTriangle, TouchCorner::BottomRight, 3.6F, 0.55F},
+    TouchButton{"next_weapon", "swap", kButtonL1, TouchCorner::BottomRight, 3.7F, 1.65F},
+    TouchButton{"lock_on", "lock_on", kButtonR1, TouchCorner::BottomRight, 3.2F, 2.75F, 1.0F, false, true},
+    TouchButton{"pause", "pause", kButtonStart, TouchCorner::TopRight, 0.4F, 0.4F, 0.8F},
+    TouchButton{"inventory", "bag", kButtonSelect, TouchCorner::TopRight, 1.6F, 0.4F, 0.8F},
+};
+
+} // namespace
+
+psx::input::KeyLayout keyLayout() {
+  return kLayout;
+}
+
+psx::input::TouchLayout touchLayout() {
+  return {.buttons = kTouch, .look = true};
+}
+
+} // namespace c12

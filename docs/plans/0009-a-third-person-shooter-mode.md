@@ -34,12 +34,13 @@ at, and puzzles use it.
 
 Decided by the user, 2026-12-24: C-12 gets one set of keyboard and mouse controls, planned as if it had been made for a PC, and the
 mode changes only what the right mouse button does. W A S D move and the mouse looks; the other actions sit around them and on
-the mouse (psxport plan 0282 has the table, `game/runtime/keyboard_layout.cpp` the keys).
+the mouse (psxport plan 0282 has the table, `game/runtime/controls.cpp` the keys).
 
 - Mode off: holding the right button is the first-person aim the game already has. The visor is up while R2 is held, so `aim` is R2.
 - Mode on: holding it goes into the third-person aim of step 4, and the visor needs a key of its own.
 
-The left button fires in both. Every key can be changed.
+The left button fires in both. Every key can be changed. These controls are in the port with the mode off (`docs/controls.md`), and the left trigger aims as the
+right button does.
 
 ## What is known
 

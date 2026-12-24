@@ -40,15 +40,29 @@ raw data track, the `.bin` file; a `.chd` file has a different one.
 
    It needs a graphics card with Vulkan support.
 
-Play with a controller or the keyboard. Esc opens the port's own menu, with the picture settings and the options
-above; F11 switches full screen.
+Play with keyboard and mouse, a controller or a touch screen. Esc opens the port's own menu, with the picture settings and
+the options above. Its Controls tab changes every key, mouse button and controller button, and moves the touch buttons. F11 switches
+full screen.
 
-| PlayStation button | Key |
-|---|---|
-| D-pad | Arrow keys or W A S D |
-| Cross, Circle, Square, Triangle | K, L, J, I |
-| L1, R1, L2, R2 | Q, E, 1, 3 |
-| Start, Select | Enter, Right Shift or Tab |
+| Action | Keyboard and mouse | Controller (Xbox names) |
+|---|---|---|
+| Move | W A S D or arrow keys | Left stick or D-pad |
+| Look around | Mouse | Right stick |
+| Fire | Left button | Right trigger or A |
+| Aim | Right button, held | Left trigger, held |
+| Lock on and strafe | Left Shift, held | Right bumper, held |
+| Second attack | Q or middle button | X |
+| Use, push, pull | E | A |
+| Crouch | C or Left Ctrl | B |
+| Shield | F | Y |
+| Change weapon | Wheel or R, or 1 to 6 for one you carry | Left bumper |
+| Confirm, and go on in story text | Space or Enter | A |
+| Back | Backspace | Y |
+| Inventory | Tab | View |
+| Pause | P | Menu |
+
+On a touch screen a stick appears under the left thumb, a drag anywhere else turns the camera, and the action buttons are
+round the right thumb. A tap keeps Aim or Lock On until the next tap.
 
 ## Screenshots
 

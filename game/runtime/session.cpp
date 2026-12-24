@@ -29,6 +29,14 @@ VisorAim &visorAim(Core &core) {
   return static_cast<Session &>(*core.game->sessionState).visorAim;
 }
 
+WeaponChoice &weaponChoice(Core &core) {
+  return static_cast<Session &>(*core.game->sessionState).weaponChoice;
+}
+
+PromptIcons &promptIcons(Core &core) {
+  return static_cast<Session &>(*core.game->sessionState).promptIcons;
+}
+
 psx::input::MouseTurn &mouseTurn(Core &core) {
   return static_cast<Session &>(*core.game->sessionState).mouseTurn;
 }

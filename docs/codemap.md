@@ -12,6 +12,8 @@ Frame loop: owned. Each step begins the logic frame, resumes the guest's update 
 | `createCatalog` | `game/entry/catalog.*` | The one-title catalog: `TitleIdentity` from `title.json` and a `c12::Runtime` |
 | `c12::Runtime` | `game/runtime/runtime.*` | The `GameRuntime`: stock VSync and libcd objects bound in `registerOverrides`, the native overrides, session, frame driver, module window, packet pool, Record path, run report |
 | `c12::Session`, `worldVisibility`, `drawReplay`, `cinemaSkip` | `game/runtime/session.*` | Per-Core title state: the extended cell list the collector last published, the draw replay |
+| `keyLayout`, `touchLayout` | `game/runtime/controls.*` | The actions with their keys, controller buttons and touch buttons (`docs/controls.md`) |
+| `WeaponChoice` | `game/runtime/weapon_choice.*` | A weapon picked by number or by turning the wheel back, through `Weapon_Select` |
 | `c12::FrameDriver` | `game/frame/frame_driver.*` | One logic frame: one guest turn to the VSync, one commit of its fields, audio per field |
 | `resumeVsyncContinuation` | `game/frame/vsync_continuation.*` | Resuming at a VSync continuation in `r31`, or refusing it |
 | `DebugMenu` | `game/debug/debug_menu.*` | The Debug tab and `warp <mission>`, over the missions a new game plays |
@@ -36,6 +38,7 @@ Frame loop: owned. Each step begins the logic frame, resumes the guest's update 
 | `installCameraDepthOverrides`, `spliceLongTable`, `orderingTableRoot` | `game/render/camera_depth.*` | The main camera's longer ordering table at its own shift in the title data window (binders, `Gfx_SwapAndSubmit`, `Camera_ClearTables`, `Effect_Draw`) and its GTE depth cue, grown with the draw distance, so models and effects reach the stretched far and sort as retail does; `RetailDepthRange` for game logic that reads the range; `LongTableContinuity` rebuilds the table after a state load |
 | `VisorFrame` | `game/render/visor_frame.*` | `Visor_Draw` (`0x80090214`): the visor's rounded frame lines moved to the drawn picture's edges, again for each in-between |
 | `installHudAnchor` | `game/render/hud_anchor.*` | The HUD elements at the sides of the 512-column picture (`Hud_Draw*`, `Visor_DrawTargetPanel`) moved to the drawn picture's edges |
+| `PromptIcons` | `game/render/prompt_icons.*` | The pad buttons in the game's texts and prompts, drawn as the key or button the player has set |
 | `DrawReplay` | `game/replay/draw_replay.*` | The 60 fps in-betweens: samples at `Game_Draw` (`0x80038440`) and replays it per in-between |
 | `DrawSection` | `game/replay/draw_section.*` | `Game_Draw` as psxport's `ReplaySection`: its run and the main camera's ordering table |
 | `CameraMotion` | `game/replay/camera_motion.*` | The main camera's source MATRIX (camera + 0x80), blended; its cuts from `Camera_Snap` and `Camera_PlaceAround` |
