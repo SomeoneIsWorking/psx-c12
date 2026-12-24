@@ -13,15 +13,25 @@ namespace {
 
 psx::config::Var<bool> cvWidescreen("PSXPORT_C12_WIDESCREEN", true, psx::config::kSaved);
 
-psx::config::Var<long> cvDrawDistance("PSXPORT_C12_DRAW_DISTANCE", kDrawDistanceDefaultPercent, psx::config::kSaved);
+psx::config::Var<long> cvViewDistance("PSXPORT_C12_VIEW_DISTANCE", 1, psx::config::kSaved);
 psx::config::Var<long> cvRightStickCamera("PSXPORT_C12_RIGHT_STICK_CAMERA", 1, psx::config::kSaved);
 psx::config::Var<bool> cvAutosave("PSXPORT_C12_AUTOSAVE", true, psx::config::kSaved);
-const psx::config::Registration kRegistration{cvWidescreen, cvDrawDistance, cvRightStickCamera, cvAutosave};
+const psx::config::Registration kRegistration{cvWidescreen, cvViewDistance, cvRightStickCamera, cvAutosave};
 
 const std::array<const char *, 2> kOffOn{"Off", "On"};
 
+// The game's own distance, twice it, and four times it, where the first mission's street ends.
+constexpr std::array<const char *, 3> kViewDistances{"Vanilla", "Far", "Farthest"};
+constexpr std::array<long, 3> kViewDistancePercent{0, 100, 300};
+constexpr psx::config::SteppedRange kViewDistanceRange{.min = 0, .max = 2, .step = 1};
+
 const std::array<psx::game::TitleIntSetting, 2> kPortSettings{{
-    {"draw_distance", "Draw distance", "%", &cvDrawDistance, psx::game::kDrawDistanceRange},
+    {.id = "draw_distance",
+     .label = "Draw distance",
+     .unit = "",
+     .var = &cvViewDistance,
+     .range = kViewDistanceRange,
+     .labels = kViewDistances},
     {.id = "right_stick_camera",
      .label = "Right-stick camera",
      .unit = "",
@@ -45,7 +55,8 @@ bool rightStickCameraOn() {
 }
 
 psx::game::DrawDistance currentDrawDistance() {
-  return psx::game::DrawDistance(psx::config::enh_int(cvDrawDistance));
+  return psx::game::DrawDistance(kViewDistancePercent.at(
+      static_cast<std::size_t>(kViewDistanceRange.clamp(psx::config::enh_int(cvViewDistance)))));
 }
 
 void applyPictureDefaults() {

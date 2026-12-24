@@ -8,7 +8,7 @@ in `external/psxport/docs/config.md`.
 | Variable | Default | Meaning |
 | --- | --- | --- |
 | `PSXPORT_C12_WIDESCREEN` | on | A 16:9 canvas that shows more world, not a stretch (`c12::WidescreenPolicy`). Persistable. |
-| `PSXPORT_C12_DRAW_DISTANCE` | 50 | The INCREASE of the world draw distance and its fog, in percent. 0 is the retail distance, 100 doubles it, 1000 is eleven times. Range 0..1000 in steps of 25; an off-grid value snaps to the nearest step. Persistable. |
+| `PSXPORT_C12_VIEW_DISTANCE` | 1 | How far the world and its fog are drawn: 0 Vanilla, the original distance; 1 Far, twice it; 2 Farthest, four times it, where the first mission's street ends. Persistable, menu Gameplay page. |
 | `PSXPORT_C12_AUTOSAVE` | on | The chapter save prompt saves without asking, into the autosave copies (`c12::StageAutosave`); off shows the retail prompt. The player's card saves are kept as copies and CONTINUE loads the newest either way. Persistable. |
 | `PSXPORT_C12_RIGHT_STICK_CAMERA` | on | The pad answers as an analog DualShock, so retail's own stick code runs: the right stick orbits the follow camera (stick up looks up) and the left stick moves by how far it is pushed; R3 puts the camera behind Vaughan (`c12::StickCamera`). Off is the digital pad, the left stick as the d-pad. Persistable, menu Gameplay page. |
 | `PSXPORT_C12_MUSIC`, `_SPEECH`, `_EFFECTS` | 70, 65, 55 | The game's volumes in percent, in steps of 5. The settings win over what a save holds. Persistable, menu Sound page. |
@@ -25,9 +25,7 @@ factor, `retail * (100 + percent) / 100`. Everything the world pass culls or fad
 - the terrain pass's far clip, the fog far word at `0x800F9238` (`game/render/world_mesh_pass.cpp`);
 - the fade tables (`game/render/fog_table.cpp`), stretched so the whole ramp moves out in proportion.
 
-The setting is in the in-game menu, Display pane, under Enhancements, as a stepped slider (psxport's generic
-`TitleIntSetting` row; the title declares it from `c12::titleIntSettings`). It is saved with the other
-settings and applies on the next frame.
+The player picks one of three names (`PSXPORT_C12_VIEW_DISTANCE`): a percentage did not say of what. It applies on the next frame.
 
 At 0 the collector and the terrain pass produce the retail buffers, and nothing else changes.
 

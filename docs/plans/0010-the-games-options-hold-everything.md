@@ -24,3 +24,5 @@ The user, 2026-12-24: the plain grey menu does not ship; each game gets a menu o
 
 Seen 2026-12-24 at 1920x1080: OPTIONS from the title and the pause menu with keyboard and controller, every page, and back to the same
 screen; music, speakers and brightness changed reach the game's own values, and the street gets brighter.
+
+Draw distance was a percentage nobody could read (user, 2026-12-24): it is now Vanilla, Far and Farthest.

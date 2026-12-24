@@ -41,7 +41,7 @@
 			</pane>
 
 			<pane id="gameplay" title="Gameplay">
-				<select-button adjust="title:draw_distance" help="How much further you see than on the PlayStation."><key>Draw distance</key><value></value></select-button>
+				<select-button adjust="title:draw_distance" help="Vanilla is the original. Far is twice as far, Farthest four times."><key>Draw distance</key><value></value></select-button>
 				<select-button adjust="title:right_stick_camera" help="The right stick turns the camera around you."><key>Right-stick camera</key><value></value></select-button>
 				<div id="title_settings"></div>
 			</pane>

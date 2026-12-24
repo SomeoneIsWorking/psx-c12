@@ -11,8 +11,6 @@ namespace c12 {
 // pc_enh knobs; read them through psx::config::enh / enh_int so comparison runs suppress them.
 psx::config::Var<bool> &widescreenCvar(); // PSXPORT_C12_WIDESCREEN
 
-inline constexpr long kDrawDistanceDefaultPercent = 50;
-
 // PSXPORT_C12_AUTOSAVE: the chapter save prompt saves into the autosave copies without asking; off in a comparison run.
 bool autosaveOn();
 
@@ -20,7 +18,7 @@ bool autosaveOn();
 // comparison run.
 bool rightStickCameraOn();
 
-// PSXPORT_C12_DRAW_DISTANCE, the percent increase; zero in a comparison run.
+// PSXPORT_C12_VIEW_DISTANCE as the increase it stands for; the retail distance in a comparison run.
 psx::game::DrawDistance currentDrawDistance();
 
 // C-12's own defaults for psxport's picture settings; the player's saved choice and the environment outrank them.
