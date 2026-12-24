@@ -75,7 +75,7 @@ round the right thumb. A tap keeps Aim or Lock On until the next tap.
 
 ## Known problems
 
-In v0.3.4, the current release:
+In v0.3.5, the current release:
 
 - Nobody has confirmed a full playthrough of this version yet, so something later in the game may still break.
 - On the walkway the picture shakes by about a pixel; the original does it too.
@@ -84,6 +84,10 @@ In v0.3.4, the current release:
 
 Press B in the game to save a report of what went wrong, or [open an
 issue](https://github.com/SomeoneIsWorking/psx-c12/issues).
+
+## Thanks
+
+To the players who report problems through RecompLauncher: the new keyboard and mouse controls began with one of theirs.
 
 ## For developers
 
