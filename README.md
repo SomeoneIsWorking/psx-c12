@@ -60,14 +60,15 @@ can be changed and the touch buttons moved. Esc opens it at any time. F11 switch
 | Back | Backspace | Y |
 | Inventory | Tab | View |
 | Pause | P | Menu |
+| Speed the game up | The key left of 1, held | None until you set one |
 
 On a touch screen a stick appears under the left thumb, a drag anywhere else turns the camera, and the action buttons are
 round the right thumb. A tap keeps Aim or Lock On until the next tap.
 
 ## Screenshots
 
-![The same frame at the original draw distance and at +50%](docs/media/draw-distance-comparison.png)
-*The original draw distance and +50%: the far end of the street is no longer black.*
+![The same frame at the original draw distance and half as far again](docs/media/draw-distance-comparison.png)
+*The original draw distance, and half as far again: the end of the street is no longer black. Far, the default, goes further still.*
 
 ![Vaughan in the first mission's ruined street at 16:9](docs/media/street.png)
 ![Vaughan running past storefronts in the first mission](docs/media/run.png)
