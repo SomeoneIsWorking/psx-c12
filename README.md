@@ -65,7 +65,8 @@ can be changed and the touch buttons moved. Esc opens it at any time. F11 switch
 | Quick save, quick load | F5, F9 | None until you set one |
 
 On a touch screen a stick appears under the left thumb, a drag anywhere else turns the camera, and the action buttons are
-round the right thumb. A tap keeps Aim or Lock On until the next tap.
+round the right thumb. A tap keeps Aim on until the next tap. Lock On is off at
+first and can be added under Options, Controls, Move Touch Buttons.
 
 ## Screenshots
 
@@ -78,7 +79,7 @@ round the right thumb. A tap keeps Aim or Lock On until the next tap.
 
 ## Known problems
 
-In v0.3.5, the current release:
+In v0.3.6, the current release:
 
 - Nobody has confirmed a full playthrough of this version yet, so something later in the game may still break.
 - On the walkway the picture shakes by about a pixel; the original does it too.
