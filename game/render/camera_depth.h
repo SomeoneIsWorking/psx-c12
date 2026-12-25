@@ -15,7 +15,6 @@
 
 #include <cstdint>
 #include <functional>
-#include <optional>
 
 class Core;
 class Game;
@@ -44,9 +43,9 @@ std::uint32_t orderingTableRoot(Core &core, std::uint32_t table, std::uint32_t l
 // and returns that table's walk root; 0 otherwise.
 std::uint32_t spliceLongTable(Core &core, const std::function<void(std::uint32_t, std::uint32_t)> &write);
 
-// The long table lives outside guest RAM, so a loaded machine state leaves the main camera on one it does not carry.
-// When the guest is not where this left it at the last frame's end, the table is built again, empty: that frame's own
-// packets are lost and the next draws whole.
+// A machine state from before the title data window was saved leaves the main camera on a long table it does not carry.
+// The window holds where the guest was at the last frame's end; when the guest is elsewhere the table is built again,
+// empty: that frame's own packets are lost and the next draws whole.
 class LongTableContinuity {
 public:
   void frameStart(Core &core);
@@ -60,8 +59,6 @@ private:
     friend bool operator==(const Mark &, const Mark &) = default;
   };
   static Mark read(Core &core);
-
-  std::optional<Mark> last_;
 };
 
 // While it lives the main camera's range field is the retail one, for game logic that reads it as a signed half word.

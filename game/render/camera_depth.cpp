@@ -30,14 +30,16 @@ constexpr std::uint32_t kChainEnd = kAddressMask;
 // The camera's range and the GTE's SZ are 16 bits.
 constexpr std::int64_t kDepthLimit = 0xFFFF;
 
-// The title data window: the long table, then the copy of the drawing camera a range-sized effect reads. The table's
+// The title data window: the long table, then the copy of the drawing camera a range-sized effect reads, then
+// `LongTableContinuity`'s mark. The table's
 // 24-bit links are its offsets, all below 0x10000, where main RAM is the kernel's below the executable and holds no
 // packet.
 constexpr std::uint32_t kLongTableAddress = psx::kExpansion1PhysicalBase;
 constexpr std::uint32_t kLongTableBytes = 0x10000;
 constexpr std::uint32_t kLongTableEntries = kLongTableBytes / 4;
 constexpr std::uint32_t kRetailCameraAddress = kLongTableAddress + kLongTableBytes;
-constexpr std::uint32_t kWindowBytes = kLongTableBytes + kCameraRecordBytes;
+constexpr std::uint32_t kMarkAddress = kRetailCameraAddress + kCameraRecordBytes;
+constexpr std::uint32_t kWindowBytes = kLongTableBytes + kCameraRecordBytes + 8u;
 
 // A walk longer than every node the packet pool and the table can hold has met a cycle.
 constexpr std::uint32_t kMaxChainNodes = (kPacketPoolHigh - kPacketPoolLow) / 4 + kLongTableEntries;
@@ -221,7 +223,8 @@ LongTableContinuity::Mark LongTableContinuity::read(Core &core) {
 
 void LongTableContinuity::frameStart(Core &core) {
   const std::uint32_t camera = mainCamera(core);
-  if (last_ == read(core) || !drawsLong(core, camera)) {
+  const Mark last{core.mem_r32(kMarkAddress), core.mem_r32(kMarkAddress + 4u)};
+  if (last == read(core) || !drawsLong(core, camera)) {
     return;
   }
   const psx::game::DrawDistance distance = currentDrawDistance();
@@ -234,7 +237,9 @@ void LongTableContinuity::frameStart(Core &core) {
 }
 
 void LongTableContinuity::frameEnd(Core &core) {
-  last_ = read(core);
+  const Mark mark = read(core);
+  core.mem_w32(kMarkAddress, mark.frame);
+  core.mem_w32(kMarkAddress + 4u, mark.packetCursor);
 }
 
 RetailDepthRange::RetailDepthRange(Core &core) : core_(core) {
@@ -296,7 +301,7 @@ std::uint32_t spliceLongTable(Core &core, const std::function<void(std::uint32_t
 }
 
 void installCameraDepthOverrides(Game &game) {
-  game.core.mapTitleData(kWindowBytes);
+  game.core.mapTitleData(kWindowBytes, Core::TitleData::Saved);
   psx::cpu::installNativeOverride(game.core, kCameraDrawListsAddress, "c12::cameraDrawLists", cameraDrawLists);
   psx::cpu::installNativeOverride(game.core, kCameraApplyAddress, "c12::cameraApply", cameraApply);
   psx::cpu::installNativeOverride(game.core, kGfxSwapAndSubmitAddress, "c12::swapAndSubmit", swapAndSubmit);
