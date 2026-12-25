@@ -27,3 +27,5 @@ Seen 2026-12-22 (station, hidden, card copy): the player leaves the terminal, tu
 enters, the Saving icon shows for about two seconds, he keeps walking under the pad, and standing there saves no more. A
 fresh start with that copy opens on CONTINUE, which puts him where it was made ((-166, 98) from the terminal; the older save
 had him at (-46, 69)). The card file is the same in all six runs. Not seen: the action button opening the card screen.
+
+Seen again 2026-12-26 at mission 2's terminal at 60 fps (the terminal moved under the player): one save kept, the Saving icon shown.
