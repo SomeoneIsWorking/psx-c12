@@ -104,50 +104,47 @@ MOMENTS = {
     "tank": Moment(10, HERE),
     "road": Moment(11, HERE),
     "gate": Moment(15, HERE),
-    "core": Moment(18, HERE),
 }
 
 RUN = (*hold("up", 6, 330), *taps("x", 120, 140, 160, 250, 270))
-TURN = (*hold("up", 6, 330), *look(60, 130, 16000), *look(190, 290, -16000), *taps("x", 140, 160, 300))
+STREET = (*hold("up", 6, 330), *hold("left", 30, 60), *taps("sq", 200, 260))
+TURN = (*hold("up", 6, 330), *look(60, 110, -22000), *look(190, 240, 22000), *taps("sq", 150, 290))
 ROUND = look(10, 330, 18000)
 DETOUR = ((10, "key f5 tap"), *hold("up", 40, 290), *taps("x", 100, 124, 200, 220), (300, "key f9 tap"), *hold("up", 340, 460))
 # Three of its pictures are one of the take.
-FAR = (*hold("up", 6, 720), *look(200, 300, 12000), *look(420, 520, -12000), *taps("x", *range(130, 700, 90)))
+FAR = (*hold("up", 6, 720), *hold("left", 30, 60), *taps("x", *range(130, 700, 90)))
 FAST = ((2, "key 53 down"), *((round(at / 3) + 4, line) for at, line in FAR), (238, "key 53 up"))
 # The buttons in a 1920x1080 picture (game/runtime/controls.cpp).
 FIRE, SWORD, SHIELD = "1665 743", "1470 510", "1368 715"
-FINGERS = ((2, "touch 0 tap 330 780"), (30, "touch 0 down 330 780"), (34, "touch 0 move 330 730"), (38, "touch 0 move 330 670"),
-           *thumb(FIRE, 90, 112), (150, "touch 2 down 1150 420"),
+FINGERS = ((2, "touch 0 tap 330 780"), (30, "touch 0 down 330 780"), (34, "touch 0 move 330 730"), (38, "touch 0 move 330 550"),
+           (150, "touch 2 down 1150 420"),
            *((152 + 2 * step, f"touch 2 move {1150 - 12 * step} 420") for step in range(1, 26)), (205, "touch 2 up 850 420"),
-           *thumb(SWORD, 225), *thumb(SHIELD, 270), (322, "touch 0 up 330 670"))
+           (215, "touch 0 up 330 550"), *thumb(FIRE, 230, 250), *thumb(SWORD, 270), *thumb(SHIELD, 300))
 
 TAKES = {
     # Widescreen, the gauges at the sides
-    "wide_43": Take("street", 340, RUN, NARROW, "wide"),
-    "wide_169": Take("street", 340, RUN, pair="wide"),
-    "wide2_43": Take("court", 340, RUN, NARROW, "wide2"),
-    "wide2_169": Take("court", 340, RUN, pair="wide2"),
-    "fps_30": Take("tank", 340, TURN, FIELDS_30, "tank"),
-    "fps_60": Take("tank", 340, TURN, pair="tank"),
+    "wide_43": Take("street", 340, STREET, NARROW, "wide"),
+    "wide_169": Take("street", 340, STREET, pair="wide"),
+    "wide2_43": Take("tank", 340, TURN, NARROW, "wide2"),
+    "wide2_169": Take("tank", 340, TURN, pair="wide2"),
+    "fps_30": Take("court", 340, RUN, FIELDS_30, "court"),
+    "fps_60": Take("court", 340, RUN, pair="court"),
     # The original's resolution and the highest
     "sharp_native": Take("gate", 340, RUN, NATIVE, "sharp"),
     "sharp": Take("gate", 340, RUN, pair="sharp"),
     # Draw distance: the original's and Far, the default
     "distance_vanilla": Take("street", 340, ROUND, VANILLA, "distance"),
     "distance_far": Take("street", 340, ROUND, pair="distance"),
-    "distance2_vanilla": Take("road", 340, ROUND, VANILLA, "distance2"),
-    "distance2_far": Take("road", 340, ROUND, pair="distance2"),
     # The right-stick camera
-    "camera": Take("court", 420, look(10, 400, 15000)),
+    "camera": Take("street", 420, look(10, 400, 18000)),
     # Options, then a key changed
     "options": Take("street", 520, controls(8), alone=True),
     "touch": Take("street", 330, FINGERS, TOUCH, alone=True),
     "quick": Take("tank", 470, DETOUR),
-    "speed": Take("tank", 240, FAST, fast=True),
+    "speed": Take("street", 240, FAST, fast=True),
     # End cards
     "end_street": Take("street", 420),
     "end_road": Take("road", 420),
-    "end_core": Take("core", 420),
     "end_tunnel": Take("tunnel", 420),
 }
 
