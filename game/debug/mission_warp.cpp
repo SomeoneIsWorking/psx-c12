@@ -50,7 +50,7 @@ std::string MissionWarp::enterSection(Core &core, std::uint32_t section) {
     return "a section is entered only in play";
   }
   const std::uint32_t world = core.mem_r32(kWorldAddress);
-  const std::uint32_t sections = core.mem_r32(core.mem_r32(world + kWorldSections) + kSectionsCount);
+  const std::uint32_t sections = 0u - core.mem_r32(core.mem_r32(world + kWorldSections) + kSectionsCount);
   const std::uint32_t table = core.mem_r32(core.mem_r32(world + kWorldPlaces) + kPlacesTable);
   const auto placesOf = [&](std::uint32_t of) {
     std::vector<std::uint32_t> places(core.mem_r16(table + 8u * of));

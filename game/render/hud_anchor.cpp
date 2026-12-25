@@ -76,9 +76,12 @@ template <std::uint32_t Address> void drawElement(Core *host) {
   }
 }
 
-// The guest switches weapons here, so the player's direct choice is made here too.
+// The guest switches weapons here, so the player's direct choice is made here too; an in-between puts back what it
+// changes, so the press is left for the real frame.
 void drawWeapon(Core *host) {
-  weaponChoice(*host).tick(*host);
+  if (!drawReplay(*host).frame().replaying()) {
+    weaponChoice(*host).tick(*host);
+  }
   drawElement<kHudDrawWeaponAddress>(host);
 }
 

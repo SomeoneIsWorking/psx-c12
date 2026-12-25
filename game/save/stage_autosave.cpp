@@ -112,7 +112,8 @@ void StageAutosave::savePrompt(Core *host) {
   core.r[31] = link;
 }
 
-// SaveTerminal_Update(): the guest's own first, whose action button still opens the card screen.
+// SaveTerminal_Update(): the guest's own first, whose action button still opens the card screen. An in-between saves
+// nothing.
 void StageAutosave::terminalUpdate(Core *host) {
   Core &core = *host;
   const std::uint32_t link = core.r[31];
@@ -120,7 +121,7 @@ void StageAutosave::terminalUpdate(Core *host) {
   if (!psx::cpu::callOriginalOrPropagate(core, kSaveTerminalUpdateAddress)) {
     return;
   }
-  if (autosaveOn()) {
+  if (autosaveOn() && !drawReplay(core).frame().replaying()) {
     stageAutosave(core).touchTerminal(core, terminal);
   }
   core.r[31] = link;

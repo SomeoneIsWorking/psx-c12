@@ -5,6 +5,7 @@
 #include "facts/title_facts.h"
 #include "frame/frame_driver.h"
 #include "game.h"
+#include "guest_call.h"
 
 #include <lucent/log.h>
 
@@ -46,11 +47,27 @@ DebugMenu::DebugMenu() {
           },
   });
   verb({
-      .name = "weapons",
-      .summary = "Vaughan carries every weapon, with no ammunition added",
+      .name = "die",
+      .summary = "Vaughan dies as of a hit",
       .run =
           [](const psx::game::DebugCall &call) {
-            call.core.mem_w32(kWeaponsHeldAddress, (1u << kWeapons) - 1u);
+            if (!MissionWarp::legal(call.core)) {
+              call.reply = "Vaughan dies only in play";
+              return;
+            }
+            psx::cpu::callGuestNow(
+                call.core, "c12::DebugMenu", kPlayerDieAddress, call.core.mem_r32(kPlayerPointerAddress), 0u);
+            call.reply = "ok: dying";
+          },
+  });
+  verb({
+      .name = "weapons",
+      .summary = "Vaughan carries every weapon, each with a pickup's ammunition",
+      .run =
+          [](const psx::game::DebugCall &call) {
+            for (std::uint32_t weapon = 0; weapon < kWeapons; ++weapon) {
+              psx::cpu::callGuestNow(call.core, "c12::DebugMenu", kWeaponGiveAddress, weapon, 0u);
+            }
             call.reply = "all weapons carried";
           },
   });

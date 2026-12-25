@@ -16,7 +16,7 @@ Frame loop: owned. Each step begins the logic frame, resumes the guest's update 
 | `WeaponChoice` | `game/runtime/weapon_choice.*` | A weapon picked by number or by turning the wheel back, through `Weapon_Select` |
 | `c12::FrameDriver` | `game/frame/frame_driver.*` | One logic frame: one guest turn to the VSync, one commit of its fields, audio per field |
 | `resumeVsyncContinuation` | `game/frame/vsync_continuation.*` | Resuming at a VSync continuation in `r31`, or refusing it |
-| `DebugMenu` | `game/debug/debug_menu.*` | The Debug tab and `warp <mission>`, over the missions a new game plays |
+| `DebugMenu` | `game/debug/debug_menu.*` | The Debug tab and `warp <mission>`, over the missions a new game plays; `weapons` gives all six with ammunition, `die` ends the player |
 | `MissionWarp` | `game/debug/mission_warp.*` | The mission warp: the guest's next-mission request with a chosen mission, applied at a frame start; `section <n>` goes to another section of the mission through one of its exits |
 | `PublisherCardSkip` | `game/frontend/publisher_card_skip.*` | Start/Cross ends the front end's publisher card from its first frame |
 | `OptionsMenu`, `assets/menu` | `game/frontend/options_menu.*` | OPTIONS on the title's menu and in the pause menu (`Pause_Cursor` `0x80051A74`) opens the port's menu, in the look of the game's pause menu |
