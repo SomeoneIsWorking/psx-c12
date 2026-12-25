@@ -33,8 +33,8 @@ import film as filming  # noqa: E402
 from film import Film  # noqa: E402
 
 FILMS = ROOT / "scratch/film"
-SETTINGS = {"aspect": "1", "fps60": "1", "ires": "0"}  # 16:9, 60 fps, the highest resolution
-AT_START = ("aspect", "fps60", "touch_controls")  # read when the game starts: a take that changes one gets a run of its own
+SETTINGS = {"fps60": "1", "ires": "0"}  # 16:9, 60 fps, the highest resolution
+AT_START = ("PSXPORT_C12_WIDESCREEN", "fps60", "touch_controls")  # read when the game starts: a take that changes one gets a run of its own
 QUIET = {"PSXPORT_C12_MUSIC": "0", "PSXPORT_C12_SPEECH": "0"}
 # The game's words (c12-decomp config/symbols): 3 in a mission, 0 while it is played, and Vaughan's object.
 SCENE_STATE, GAME_MODE, PLAYER = 0x800F1B40, 0x800F1B4C, 0x800F05CC
@@ -92,7 +92,7 @@ def thumb(place: str, *at: int) -> tuple[Event, ...]:
     return tuple((when, f"touch 1 tap {place} 8") for when in at)
 
 
-NARROW, FIELDS_30, NATIVE, TOUCH = {"aspect": "0"}, {"fps60": "0"}, {"ires": "1"}, {"touch_controls": "1"}
+NARROW, FIELDS_30, NATIVE, TOUCH = {"PSXPORT_C12_WIDESCREEN": "0"}, {"fps60": "0"}, {"ires": "1"}, {"touch_controls": "1"}
 VANILLA = {"PSXPORT_C12_VIEW_DISTANCE": "0"}
 
 SKIP = tuple((at, "tap x 6") for at in (10, 60, 110))  # a mission's opening scene
@@ -103,7 +103,6 @@ MOMENTS = {
     "court": Moment(6, HERE),
     "tank": Moment(10, HERE),
     "road": Moment(11, HERE),
-    "gate": Moment(15, HERE),
 }
 
 RUN = (*hold("up", 6, 330), *taps("x", 120, 140, 160, 250, 270))
@@ -130,8 +129,8 @@ TAKES = {
     "fps_30": Take("court", 340, RUN, FIELDS_30, "court"),
     "fps_60": Take("court", 340, RUN, pair="court"),
     # The original's resolution and the highest
-    "sharp_native": Take("gate", 340, RUN, NATIVE, "sharp"),
-    "sharp": Take("gate", 340, RUN, pair="sharp"),
+    "sharp_native": Take("tunnel", 340, RUN, NATIVE, "sharp"),
+    "sharp": Take("tunnel", 340, RUN, pair="sharp"),
     # Draw distance: the original's and Far, the default
     "distance_vanilla": Take("street", 340, ROUND, VANILLA, "distance"),
     "distance_far": Take("street", 340, ROUND, pair="distance"),
