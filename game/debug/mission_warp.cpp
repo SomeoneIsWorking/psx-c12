@@ -2,6 +2,7 @@
 
 #include "core.h"
 #include "facts/title_facts.h"
+#include "guest_call.h"
 
 #include <lucent/log.h>
 
@@ -42,6 +43,41 @@ std::vector<std::uint32_t> MissionWarp::chain(Core &core) {
 std::string MissionWarp::arm(std::uint32_t mission) {
   armed_ = mission;
   return lucent::format("ok: warp armed for mission {}", mission);
+}
+
+std::string MissionWarp::enterSection(Core &core, std::uint32_t section) {
+  if (!legal(core)) {
+    return "a section is entered only in play";
+  }
+  const std::uint32_t world = core.mem_r32(kWorldAddress);
+  const std::uint32_t sections = core.mem_r32(core.mem_r32(world + kWorldSections) + kSectionsCount);
+  const std::uint32_t table = core.mem_r32(core.mem_r32(world + kWorldPlaces) + kPlacesTable);
+  const auto placesOf = [&](std::uint32_t of) {
+    std::vector<std::uint32_t> places(core.mem_r16(table + 8u * of));
+    for (std::uint32_t i = 0; i < places.size(); ++i) {
+      places[i] = core.mem_r32(table + 8u * of + 4u) + i * kPlaceStride;
+    }
+    return places;
+  };
+  if (section >= sections) {
+    return lucent::format("this mission has {} section(s)", sections);
+  }
+  for (std::uint32_t from = 0; from < sections; ++from) {
+    for (const std::uint32_t exit : placesOf(from)) {
+      if (from == section || (core.mem_r16(exit + kPlaceFlags) & kPlaceActs) == 0u ||
+          (core.mem_r8(exit + kPlaceEffects) & kPlaceLeaves) != kPlaceLeaves) {
+        continue;
+      }
+      for (const std::uint32_t place : placesOf(section)) {
+        if (((core.mem_r16(place + kPlaceId) ^ core.mem_r16(exit + kPlaceTarget)) & kPlaceIdMask) == 0u) {
+          core.mem_w32(core.mem_r32(core.mem_r32(kPlayerPointerAddress) + kObjectActor) + kActorExit, place);
+          psx::cpu::callGuestNow(core, "c12::MissionWarp", kSectionLeaveAddress);
+          return lucent::format("ok: to section {} of {}", section, sections);
+        }
+      }
+    }
+  }
+  return lucent::format("no exit leads to section {} of {}", section, sections);
 }
 
 std::optional<std::uint32_t> MissionWarp::apply(Core &core) {

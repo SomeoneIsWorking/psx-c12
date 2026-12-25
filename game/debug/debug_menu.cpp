@@ -37,6 +37,15 @@ DebugMenu::DebugMenu() {
           },
   });
   verb({
+      .name = "section",
+      .summary = "enter another section of this mission, where one of its exits leads",
+      .params = {psx::game::DebugParam::integer("section", 0, 7)},
+      .run =
+          [](const psx::game::DebugCall &call) {
+            call.reply = MissionWarp::enterSection(call.core, static_cast<std::uint32_t>(call.values.value(0)));
+          },
+  });
+  verb({
       .name = "weapons",
       .summary = "Vaughan carries every weapon, with no ammunition added",
       .run =

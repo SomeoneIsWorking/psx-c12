@@ -17,7 +17,7 @@ Frame loop: owned. Each step begins the logic frame, resumes the guest's update 
 | `c12::FrameDriver` | `game/frame/frame_driver.*` | One logic frame: one guest turn to the VSync, one commit of its fields, audio per field |
 | `resumeVsyncContinuation` | `game/frame/vsync_continuation.*` | Resuming at a VSync continuation in `r31`, or refusing it |
 | `DebugMenu` | `game/debug/debug_menu.*` | The Debug tab and `warp <mission>`, over the missions a new game plays |
-| `MissionWarp` | `game/debug/mission_warp.*` | The mission warp: the guest's next-mission request with a chosen mission, applied at a frame start |
+| `MissionWarp` | `game/debug/mission_warp.*` | The mission warp: the guest's next-mission request with a chosen mission, applied at a frame start; `section <n>` goes to another section of the mission through one of its exits |
 | `PublisherCardSkip` | `game/frontend/publisher_card_skip.*` | Start/Cross ends the front end's publisher card from its first frame |
 | `OptionsMenu`, `assets/menu` | `game/frontend/options_menu.*` | OPTIONS on the title's menu and in the pause menu (`Pause_Cursor` `0x80051A74`) opens the port's menu, in the look of the game's pause menu |
 | `followGameOptions` | `game/title/game_options.*` | The game's volumes, speakers and brightness, kept in the settings file |
@@ -33,6 +33,7 @@ Frame loop: owned. Each step begins the logic frame, resumes the guest's update 
 | `CellOutput`, `WorldVisibility` | `game/render/cell_output.*` | Guest and host cell outputs; the published list, nearest first |
 | `boxScreenTest`, `sphereScreenTest` | `game/render/bounds_screen_test.*` | `0x800A9E78`/`0x800AA130`: the bounding-volume screen tests every object, actor and effect is culled by, widened by the canvas margin |
 | `drawWorldMeshPass` | `game/render/world_mesh_pass.*` | `FUN_8006769C`: terrain polygons, the widened screen reject, the extended far clip |
+| `installFloorProbe` | `game/collision/floor_probe.*` | The height a floor made of an object's box answers (`Bounds_BoxRay` `0x800BA974`), exact for a vertical ray |
 | `installWorldDepth` | `game/render/world_depth.*` | The depth test between the terrain pass's polygons and the models' (`Model_DrawFaces` `0x800B9AD4`) |
 | `HangingCable` | `game/render/hanging_cable.*` | `Cable_Draw`, found in the resident mission module by its opening words: the cable's pieces culled at the widened picture's edges |
 | `installStaticScreen` | `game/render/static_screen.*` | `Static_Draw` (`0x8008186C`): the GAME OVER static over the widened picture |
@@ -43,7 +44,7 @@ Frame loop: owned. Each step begins the logic frame, resumes the guest's update 
 | `PromptIcons` | `game/render/prompt_icons.*` | The pad buttons in the game's texts and prompts, drawn as the key or button the player has set |
 | `DrawReplay` | `game/replay/draw_replay.*` | The 60 fps in-betweens: samples at `Game_Draw` (`0x80038440`) and replays it per in-between |
 | `DrawSection` | `game/replay/draw_section.*` | `Game_Draw` as psxport's `ReplaySection`: its run and the main camera's ordering table |
-| `CameraMotion` | `game/replay/camera_motion.*` | The main camera's source MATRIX (camera + 0x80), blended; its cuts from `Camera_Snap` and `Camera_PlaceAround` |
+| `CameraMotion` | `game/replay/camera_motion.*` | The main camera's source MATRIX (camera + 0x80), blended round its look-at; its cuts from `Camera_Snap` and `Camera_PlaceAround` |
 | `ObjectMotion` | `game/replay/object_motion.*` | Each object's MATRIX and its skeleton's animation clocks, paired by record, class and skeleton |
 | `MatrixSample` | `game/replay/matrix_sample.*` | One guest MATRIX sampled and written blended by psxport's `TransformRule` |
 | `widenedHalfWidth`, `widenedWindowMargin` | `game/widescreen/canvas_widening.*` | The one widening rule: a retail half width scaled by presentation/native width |

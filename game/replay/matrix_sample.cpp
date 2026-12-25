@@ -13,13 +13,21 @@ MatrixSample MatrixSample::read(Core &core, std::uint32_t address) {
   return sample;
 }
 
-void MatrixSample::writeBlended(psx::present::GuestRedraw &redraw, const MatrixSample &from, float t) const {
+MatrixSample::Words MatrixSample::blended(const MatrixSample &from, float t) const {
   static constexpr psx::present::TransformRule kRule;
-  std::array<std::uint32_t, psx::present::TransformRule::kWords> out{};
+  Words out{};
   kRule.blend({.address = address, .from = from.words, .to = words}, t, out);
-  for (std::uint32_t i = 0; i < out.size(); ++i) {
-    redraw.writeWord(address + 4u * i, out[i]);
+  return out;
+}
+
+void MatrixSample::write(psx::present::GuestRedraw &redraw, const Words &shown) const {
+  for (std::uint32_t i = 0; i < shown.size(); ++i) {
+    redraw.writeWord(address + 4u * i, shown[i]);
   }
+}
+
+void MatrixSample::writeBlended(psx::present::GuestRedraw &redraw, const MatrixSample &from, float t) const {
+  write(redraw, blended(from, t));
 }
 
 } // namespace c12

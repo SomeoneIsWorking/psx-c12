@@ -35,6 +35,7 @@ if(C12_BUILD_RUNTIME)
 
   add_library(c12_runtime STATIC
     game/cd/cd_command_completion.cpp
+    game/collision/floor_probe.cpp
     game/debug/debug_menu.cpp
     game/debug/mission_warp.cpp
     game/camera/stick_camera.cpp

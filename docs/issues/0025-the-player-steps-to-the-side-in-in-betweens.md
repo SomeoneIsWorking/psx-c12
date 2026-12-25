@@ -1,7 +1,7 @@
 ---
 id: 0025
 title: The player steps to the side and back in the in-betweens of a fast camera turn
-status: open
+status: resolved
 state_items: [S010]
 tags: [interpolation, camera]
 created: 2026-12-25
@@ -19,5 +19,9 @@ right stick turns the camera. A patch of his back, followed from picture to pict
 
 An original pixel is 4.5 pixels wide here. The background's steps of about 26 pixels a picture hide it from a casual look.
 
-Not traced. The camera's matrix and the player's are blended each for itself and written back as whole numbers
-(`game/replay/matrix_sample.cpp`), so rounding of either is the first thing to look at; the camera's own approach is the second.
+## Cause and fix
+
+The camera's position was blended in a straight line, but it goes round the player: with the turn and the approach together the point it
+looks at left the middle of the picture. And the place was rounded to whole units, half a unit being a pixel. `CameraMotion` now
+keeps the look-at evenly moving in the view and takes the whole place that shifts it least. The same turn: at most 0.5 pixels beside the
+halfway point at 1080p, 1.7 before.

@@ -4,6 +4,7 @@
 #include "camera/visor_aim.h"
 #include "cd/cd_command_completion.h"
 #include "cinema/cinema_skip.h"
+#include "collision/floor_probe.h"
 #include "facts/title_facts.h"
 #include "frame/frame_driver.h"
 #include "frontend/options_menu.h"
@@ -59,6 +60,7 @@ void Runtime::registerOverrides(Game &game) {
   installBoundsScreenTestOverrides(game);
   installCameraDepthOverrides(game);
   installWorldDepth(game);
+  installFloorProbe(game);
   installStaticScreen(game);
   VisorFrame::registerOverrides(game);
   installHudAnchor(game);

@@ -16,6 +16,8 @@ namespace c12 {
 class MissionWarp {
 public:
   std::string arm(std::uint32_t mission);
+  // Goes to `section` of the mission in play, through an exit that leads there.
+  static std::string enterSection(Core &core, std::uint32_t section);
   // Raises the armed request when legal; the mission requested.
   std::optional<std::uint32_t> apply(Core &core);
 

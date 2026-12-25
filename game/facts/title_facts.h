@@ -136,6 +136,26 @@ inline constexpr std::uint32_t kFirstMission = 2u;
 inline constexpr std::uint32_t kLevelModuleNameMax = 32u;
 inline constexpr std::uint32_t kLastMission = 0x17u;
 
+// A section's exits: g_World names the mission's section count (sections +0x10) and each section's places (places +8,
+// {u16 count, records} a section). A place whose flags and effects have the exit bits leads to the place in another
+// section with its target as id (11 bits; the section is above them). Section_Leave goes to the place at the player's
+// actor + exit.
+inline constexpr std::uint32_t kWorldAddress = exe::g_World;
+inline constexpr std::uint32_t kWorldSections = exe::World_sections;
+inline constexpr std::uint32_t kSectionsCount = 0x10u;
+inline constexpr std::uint32_t kWorldPlaces = exe::World_places;
+inline constexpr std::uint32_t kPlacesTable = 0x8u;
+inline constexpr std::uint32_t kPlaceStride = exe::Place_size;
+inline constexpr std::uint32_t kPlaceId = exe::Place_id;
+inline constexpr std::uint32_t kPlaceFlags = exe::Place_flags;
+inline constexpr std::uint32_t kPlaceTarget = exe::Place_target;
+inline constexpr std::uint32_t kPlaceEffects = exe::Place_effects;
+inline constexpr std::uint32_t kPlaceActs = 0x80u;
+inline constexpr std::uint32_t kPlaceLeaves = 0x5u;
+inline constexpr std::uint32_t kPlaceIdMask = 0x7FFu;
+inline constexpr std::uint32_t kActorExit = exe::Actor_exit;
+inline constexpr std::uint32_t kSectionLeaveAddress = exe::Section_Leave;
+
 // The gameplay loop's draw section Game_Draw(mode) and its mode word (0 in play, 1 in the pause view).
 inline constexpr std::uint32_t kDrawSectionAddress = exe::Game_Draw;
 inline constexpr std::uint32_t kGameModeAddress = exe::g_GameMode;
@@ -197,6 +217,8 @@ inline constexpr std::uint32_t kCameraControllerRig = exe::CameraController_rig;
 inline constexpr std::uint32_t kCameraControllerLookAt = exe::CameraController_lookAt;
 inline constexpr std::uint32_t kRigSourceTransform = exe::CameraRig_source;
 inline constexpr std::uint32_t kRigPosition = exe::CameraRig_position;
+// The controller that wrote the rig this tick; its look-at is three s16.
+inline constexpr std::uint32_t kRigController = exe::CameraRig_controller;
 // Camera_DrawLists' scratchpad draw state: the table being linked into (its length a u16), and the packet pool's cursor
 // and end.
 inline constexpr std::uint32_t kDrawTableLengthAddress = scratchpad::g_DrawTableLength;
@@ -247,6 +269,12 @@ inline constexpr std::uint32_t kBoundsBoxScreenTestAddress = exe::Bounds_BoxScre
 inline constexpr std::uint32_t kBoundsSphereScreenTestAddress = exe::Bounds_SphereScreenTest;
 // Square root by table (0x800EEB38); the sphere test passes its radius word through it.
 inline constexpr std::uint32_t kBoundsRadiusAddress = exe::SquareRoot0;
+// Bounds_BoxRay, the table's slot +8 for a box: its whole extents (three u16), its centre (three s16) and a matrix of
+// its own (a pointer, 0 when it has none).
+inline constexpr std::uint32_t kBoundsBoxRayAddress = exe::Bounds_BoxRay;
+inline constexpr std::uint32_t kBoxExtents = exe::BoundsBox_extents;
+inline constexpr std::uint32_t kBoxCentre = exe::BoundsBox_centre;
+inline constexpr std::uint32_t kBoxMatrix = exe::BoundsBox_matrix;
 inline constexpr std::uint32_t kDrawCameraAddress = scratchpad::g_DrawCamera;
 inline constexpr std::uint32_t kCameraScreenWidth = exe::Camera_screenWidth;
 
