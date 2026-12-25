@@ -57,4 +57,8 @@ SaveList &saveList(Core &core) {
   return static_cast<Session &>(*core.game->sessionState).saveList;
 }
 
+FarPackets &farPackets(Core &core) {
+  return static_cast<Session &>(*core.game->sessionState).farPackets;
+}
+
 } // namespace c12

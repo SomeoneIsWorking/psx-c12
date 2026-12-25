@@ -38,6 +38,7 @@ Frame loop: owned. Each step begins the logic frame, resumes the guest's update 
 | `HangingCable` | `game/render/hanging_cable.*` | `Cable_Draw`, found in the resident mission module by its opening words: the cable's pieces culled at the widened picture's edges |
 | `installStaticScreen` | `game/render/static_screen.*` | `Static_Draw` (`0x8008186C`): the GAME OVER static over the widened picture |
 | `FogTables` | `game/render/fog_table.*` | The fade tables, stretched by the draw distance scale |
+| `FarPackets` | `game/render/far_packets.*` | Terrain packets past the packet pool's room, kept on the host by table entry until the long table is spliced (issue 0028) |
 | `installCameraDepthOverrides`, `spliceLongTable`, `orderingTableRoot` | `game/render/camera_depth.*` | The main camera's longer ordering table at its own shift in the title data window (binders, `Gfx_SwapAndSubmit`, `Camera_ClearTables`, `Effect_Draw`) and its GTE depth cue, grown with the draw distance, so models and effects reach the stretched far and sort as retail does; `RetailDepthRange` for game logic that reads the range; `LongTableContinuity` rebuilds the table after a state load |
 | `VisorFrame` | `game/render/visor_frame.*` | `Visor_Draw` (`0x80090214`): the visor's rounded frame lines moved to the drawn picture's edges, again for each in-between |
 | `installHudAnchor` | `game/render/hud_anchor.*` | The HUD elements at the sides of the 512-column picture (`Hud_Draw*`, `Visor_DrawTargetPanel`) moved to the drawn picture's edges |

@@ -9,6 +9,7 @@
 #include "input/mouse_look.h"
 #include "render/camera_depth.h"
 #include "render/cell_output.h"
+#include "render/far_packets.h"
 #include "render/hanging_cable.h"
 #include "render/prompt_icons.h"
 #include "render/visor_frame.h"
@@ -36,6 +37,7 @@ public:
   OptionsMenu optionsMenu;
   HangingCable hangingCable;
   LongTableContinuity longTable;
+  FarPackets farPackets;
 };
 
 // The per-Core title state of the Game `core` belongs to.
@@ -52,5 +54,6 @@ SaveList &saveList(Core &core);
 OptionsMenu &optionsMenu(Core &core);
 HangingCable &hangingCable(Core &core);
 LongTableContinuity &longTableContinuity(Core &core);
+FarPackets &farPackets(Core &core);
 
 } // namespace c12

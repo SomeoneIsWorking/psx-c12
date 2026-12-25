@@ -8,6 +8,7 @@
 #include "guest_memory_map.h"
 #include "native_dispatch.h"
 #include "replay/draw_section.h"
+#include "runtime/session.h"
 #include "title/enhancements.h"
 
 #include <lucent/log.h>
@@ -86,6 +87,7 @@ std::uint32_t ownBuildTable(Core &core, std::uint32_t camera) {
 // Clears the long table to the length that covers the stretched range at the camera's shift (as ClearOTagR does), and
 // makes it the camera's build table with that length and the stretched far as its range.
 void lengthen(Core &core, std::uint32_t camera, const psx::game::DrawDistance &distance) {
+  farPackets(core).clear();
   const std::uint32_t shift = core.mem_r16(camera + kCameraTableShift);
   const std::int64_t far = std::min<std::int64_t>(distance.scale(retailRange(core, camera)), kDepthLimit);
   const auto length = static_cast<std::uint32_t>(
@@ -202,6 +204,10 @@ void setFogNearFar(Core *host) {
 
 } // namespace
 
+bool longTableActive(Core &core) {
+  return drawsLong(core, mainCamera(core));
+}
+
 DepthCue stretchedDepthCue(DepthCue retail, const psx::game::DrawDistance &distance) {
   const std::int64_t wanted = distance.scale(retail.dqa);
   const std::int64_t dqa = std::clamp<std::int64_t>(
@@ -280,6 +286,8 @@ std::uint32_t spliceLongTable(Core &core, const std::function<void(std::uint32_t
     }
   };
   // Each packet is linked from the last one kept, stepping over the long table's own entries.
+  FarPackets &far = farPackets(core);
+  far.beginSplice();
   std::uint32_t holder = root;
   std::uint32_t next =
       core.mem_r32(orderingTableHead(kLongTableAddress, core.mem_r16(camera + kCameraTableLength))) & kAddressMask;
@@ -289,6 +297,7 @@ std::uint32_t spliceLongTable(Core &core, const std::function<void(std::uint32_t
       std::abort();
     }
     if (next < kLongTableBytes) {
+      far.place(core, kLongTableAddress + next, root, holder);
       next = core.mem_r32(kLongTableAddress + next) & kAddressMask;
       continue;
     }
@@ -297,6 +306,7 @@ std::uint32_t spliceLongTable(Core &core, const std::function<void(std::uint32_t
     next = core.mem_r32(holder) & kAddressMask;
   }
   relink(holder, rest);
+  far.clear();
   return root;
 }
 

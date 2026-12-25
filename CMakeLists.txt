@@ -57,6 +57,7 @@ if(C12_BUILD_RUNTIME)
     game/render/view_frustum.cpp
     game/render/visor_frame.cpp
     game/render/world_depth.cpp
+    game/render/far_packets.cpp
     game/render/world_mesh_pass.cpp
     game/replay/camera_motion.cpp
     game/replay/draw_replay.cpp

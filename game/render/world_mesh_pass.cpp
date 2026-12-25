@@ -7,7 +7,9 @@
 #include "gte.h"
 #include "gte_registers.h"
 #include "native_dispatch.h"
+#include "render/camera_depth.h"
 #include "render/cell_output.h"
+#include "render/far_packets.h"
 #include "render/fog_table.h"
 #include "runtime/session.h"
 #include "title/enhancements.h"
@@ -185,6 +187,8 @@ private:
   std::uint32_t limitWord_ = 0;
   std::uint32_t threshold_ = 0;
   std::uint32_t packet_ = 0;
+  bool longTable_ = longTableActive(core_);
+  bool poolFull_ = false; // the polygon in flight goes to FarPackets
   FogTables fog_;
   std::span<const CellGroup> hostCells_;
   std::vector<std::uint32_t> visited_;
@@ -426,9 +430,11 @@ Step WorldMeshPass::rejectByDepth() {
   depth_ = depth;
   packet_ = scratch(kSlotPacket);
   const std::int32_t limit = static_cast<std::int32_t>(scratch(kSlotPacketLimit));
-  if (!(static_cast<std::int32_t>(packet_) + kPacketHeadroomWords < limit)) {
+  const std::int32_t reach = static_cast<std::int32_t>(packet_) + kPacketHeadroomWords;
+  if (!(reach < limit)) {
     return Step::Stop;
   }
+  poolFull_ = longTable_ && reach + static_cast<std::int32_t>(FarPackets::kPoolReserve) >= limit;
   return Step::Accept;
 }
 
@@ -568,6 +574,10 @@ void WorldMeshPass::shadeVertices() {
 
 void WorldMeshPass::emitFlat() {
   const std::uint32_t otAddress = (static_cast<std::uint32_t>(otSlot_) << 2) + scratch(kSlotOtBase);
+  if (poolFull_) {
+    farPackets(core_).keep(core_, otAddress, packet_, (quad_ ? kFlatQuadLink : kFlatTriLink) >> 24);
+    return;
+  }
   const std::uint32_t head = core_.mem_r32(otAddress);
   core_.mem_w32(otAddress, packet_ & kAddressMask);
   core_.mem_w32(packet_, head | (quad_ ? kFlatQuadLink : kFlatTriLink));
@@ -723,6 +733,11 @@ void WorldMeshPass::linkSubdivided() {
       core_.mem_w8(packet_ + 7, static_cast<std::uint8_t>(code));
       core_.mem_w16(packet_ + 0x1A, texturePage_);
       core_.mem_w16(packet_ + 0xE, clut);
+      if (poolFull_) {
+        farPackets(core_).keep(core_, otAddress, packet_, shape.link >> 24);
+        packet_ += shape.stride;
+        continue;
+      }
       core_.mem_w32(packet_, previous | shape.link);
       previous = packet_ & kAddressMask;
       packet_ += shape.stride;
@@ -731,6 +746,9 @@ void WorldMeshPass::linkSubdivided() {
   chain(counts_ & 0xFFu, kFlatQuadShape);
   code ^= 8u;
   chain((counts_ >> 8) & 0xFFu, kFlatTriShape);
+  if (poolFull_) {
+    return;
+  }
   core_.mem_w32(otAddress, previous | headTag);
   setScratch(kSlotPacket, packet_);
 }

@@ -21,6 +21,9 @@ class Game;
 
 namespace c12 {
 
+// Whether the main camera draws into the long table now.
+bool longTableActive(Core &core);
+
 // The GTE depth cue (DQA, DQB) stretched so the fade at z is retail's at z / scale. When DQA would leave its 16 bits
 // it saturates and DQB keeps full fog at the stretched far.
 struct DepthCue {
