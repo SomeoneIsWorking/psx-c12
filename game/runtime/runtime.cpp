@@ -130,6 +130,14 @@ std::uint32_t Runtime::touchButtonsShown(Core &core) const {
   return c12::touchButtonsShown(core);
 }
 
+psx::input::EscapeStep Runtime::escapeStep(Core &core) const {
+  return c12::escapeStep(core);
+}
+
+bool Runtime::skippable(Core &core) const {
+  return c12::skippable(core);
+}
+
 std::span<const psx::present::OutlineFont> Runtime::outlineFonts(Core &core) const {
   return promptIcons(core).fonts(core);
 }

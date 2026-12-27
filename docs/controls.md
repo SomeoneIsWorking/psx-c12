@@ -1,7 +1,7 @@
 # C-12's controls
 
 What the player does, and why each action sits where it does on keyboard and mouse, controller and touch screen. The keys are
-`game/runtime/controls.cpp`; every one can be changed in the port's menu (Esc, Controls). Sources: the published button list
+`game/runtime/controls.cpp`; every one can be changed in the port's menu (Options, Controls). Sources: the published button list
 ([psxdatacenter, SCES-03364](https://psxdatacenter.com/games/P/C/SCES-03364.html)) and the decomp.
 
 ## From moment to moment
@@ -33,19 +33,20 @@ between fights he looks for switches, crates to push, ammunition and the way on.
 |---|---|---|
 | Move | W A S D, arrows | |
 | Look | mouse | |
-| Fire | left button, K | under the finger that also aims |
+| Fire | left button, J | under the finger that also aims |
 | Aim | right button, V | held while the left one fires, as in any shooter |
 | Lock On, Strafe | Left Shift | held with the little finger while W A S D strafe |
-| Second Attack | Q, middle button, J | a tap beside W |
+| Second Attack | Q, middle button | a tap beside W |
 | Use, Push, Pull | E | beside W and D, so he can push while walking |
-| Crouch | C, Left Ctrl, L | |
-| Shield | F, I | held beside D, so he can go on moving |
+| Crouch | C, Left Ctrl | |
+| Shield | F | held beside D, so he can go on moving |
 | Next, Previous Weapon | wheel down, wheel up, R | |
 | Weapon 1 to 6 | 1 to 6 | straight to a weapon he carries; the original only steps through them |
 | Confirm | Space, Enter | menus and story text wait for Cross, not Start, so Enter is not Pause |
 | Back | Backspace | |
-| Inventory | Tab, Right Shift | |
-| Pause | P | |
+| Inventory | Tab, I | |
+| Pause | Esc, P | Esc also closes the pause menu, and goes back one step on its pages |
+| Skip a scene | Esc, Enter, Space | A, B or Start on a controller too; the corner names Enter while one begins |
 | Speed Up | the key left of 1 | held; the game uses Tab, which other games have for it |
 | Quick Save, Quick Load | F5, F9 | where PC games have them |
 

@@ -26,13 +26,12 @@ constexpr std::array kLayout{
         "confirm", "Confirm", kButtonCross, {SDL_SCANCODE_SPACE, SDL_SCANCODE_RETURN, SDL_SCANCODE_KP_ENTER}, {}},
     KeyBinding{"back", "Back", kButtonTriangle, {SDL_SCANCODE_BACKSPACE}, {}},
     KeyBinding{"use", "Use, Push, Pull", kButtonCross, {SDL_SCANCODE_E}, {kPadSouth}},
-    KeyBinding{"fire", "Fire", kButtonCross, {kMouseLeft, SDL_SCANCODE_K}, {kPadRightTrigger}},
+    KeyBinding{"fire", "Fire", kButtonCross, {kMouseLeft, SDL_SCANCODE_J}, {kPadRightTrigger}},
     KeyBinding{"aim", "Aim", kButtonR2, {kMouseRight, SDL_SCANCODE_V}, {kPadLeftTrigger}},
-    KeyBinding{
-        "second_attack", "Second Attack", kButtonSquare, {SDL_SCANCODE_Q, kMouseMiddle, SDL_SCANCODE_J}, {kPadWest}},
+    KeyBinding{"second_attack", "Second Attack", kButtonSquare, {SDL_SCANCODE_Q, kMouseMiddle}, {kPadWest}},
     KeyBinding{"lock_on", "Lock On, Strafe", kButtonR1, {SDL_SCANCODE_LSHIFT}, {kPadRightShoulder}},
-    KeyBinding{"crouch", "Crouch", kButtonCircle, {SDL_SCANCODE_C, SDL_SCANCODE_LCTRL, SDL_SCANCODE_L}, {kPadEast}},
-    KeyBinding{"shield", "Shield", kButtonTriangle, {SDL_SCANCODE_F, SDL_SCANCODE_I}, {kPadNorth}},
+    KeyBinding{"crouch", "Crouch", kButtonCircle, {SDL_SCANCODE_C, SDL_SCANCODE_LCTRL}, {kPadEast}},
+    KeyBinding{"shield", "Shield", kButtonTriangle, {SDL_SCANCODE_F}, {kPadNorth}},
     KeyBinding{kNextWeaponAction, "Next Weapon", kButtonL1, {kWheelDown, SDL_SCANCODE_R}, {kPadLeftShoulder}},
     KeyBinding{kPreviousWeaponAction, "Previous Weapon", 0, {kWheelUp}, {}},
     KeyBinding{kWeaponActions[0], "Weapon 1", 0, {SDL_SCANCODE_1}, {}},
@@ -41,7 +40,7 @@ constexpr std::array kLayout{
     KeyBinding{kWeaponActions[3], "Weapon 4", 0, {SDL_SCANCODE_4}, {}},
     KeyBinding{kWeaponActions[4], "Weapon 5", 0, {SDL_SCANCODE_5}, {}},
     KeyBinding{kWeaponActions[5], "Weapon 6", 0, {SDL_SCANCODE_6}, {}},
-    KeyBinding{"inventory", "Inventory", kButtonSelect, {SDL_SCANCODE_TAB, SDL_SCANCODE_RSHIFT}, {kPadBack}},
+    KeyBinding{"inventory", "Inventory", kButtonSelect, {SDL_SCANCODE_TAB, SDL_SCANCODE_I}, {kPadBack}},
     KeyBinding{"pause", "Pause", kButtonStart, {SDL_SCANCODE_P}, {kPadStart}},
 };
 
@@ -77,6 +76,25 @@ std::uint32_t touchButtonsShown(Core &core) {
     shown &= ~(1U << static_cast<unsigned>(next - kTouch.begin()));
   }
   return shown;
+}
+
+EscapeStep escapeStep(Core &core) {
+  if (core.mem_r32(kSceneStateAddress) != kSceneStateRunning) {
+    return {};
+  }
+  if (core.mem_r32(kGameModeAddress) != kGameModePaused) {
+    return EscapeStep::pause(kButtonStart);
+  }
+  return EscapeStep::back(core.mem_r32(kPausePageAddress) == kPausePageMenu ? kButtonStart : kButtonTriangle);
+}
+
+bool skippable(Core &core) {
+  const std::uint32_t scene = core.mem_r32(kSceneStateAddress);
+  if (scene == kSceneStateFrontEnd) {
+    const std::uint32_t module = core.mem_r32(kModuleSlotAddress);
+    return module != 0u && core.mem_r32(module + kFrontEndState) == kFrontEndStateCard;
+  }
+  return scene == kSceneStateRunning && core.mem_r32(kActiveCinemaAddress) != 0u;
 }
 
 } // namespace c12

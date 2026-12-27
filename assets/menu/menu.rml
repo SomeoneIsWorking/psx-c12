@@ -45,6 +45,12 @@
 				<select-button adjust="title:draw_distance" help="Vanilla is the original. Far is twice as far, Farthest four times."><key>Draw distance</key><value></value></select-button>
 				<select-button adjust="title:right_stick_camera" help="The right stick turns the camera around you."><key>Right-stick camera</key><value></value></select-button>
 				<div id="title_settings"></div>
+				<select-button open="speed" help="Runs the game faster while you press a key."><key>Game speed</key></select-button>
+			</pane>
+
+			<pane id="speed" title="Game speed">
+				<select-button adjust="title:speed_up" help="How fast the game runs when it is sped up."><key>Speed-up</key><value></value></select-button>
+				<select-button adjust="title:speed_up_switch" help="Hold the key, or press it for on and again for off. The key is in Controls."><key>Speed-up key</key><value></value></select-button>
 			</pane>
 
 			<pane id="sound" title="Sound">

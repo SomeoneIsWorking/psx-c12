@@ -159,6 +159,7 @@ inline constexpr std::uint32_t kSectionLeaveAddress = exe::Section_Leave;
 // The gameplay loop's draw section Game_Draw(mode) and its mode word (0 in play, 1 in the pause view).
 inline constexpr std::uint32_t kDrawSectionAddress = exe::Game_Draw;
 inline constexpr std::uint32_t kGameModeAddress = exe::g_GameMode;
+inline constexpr std::uint32_t kGameModePaused = 1u;
 // A camera record (the list at gp+0xC90; the main one at gp+0x9E4): its ordering table length (u16), its two tables
 // by buffer parity and the one being built, which Gfx_SwapAndSubmit sets after the VSync.
 inline constexpr std::uint32_t kCameraTableLength = exe::Camera_tableLength;

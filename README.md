@@ -43,7 +43,7 @@ raw data track, the `.bin` file; a `.chd` file has a different one.
 
 Play with keyboard and mouse, a controller or a touch screen. Options, on the title screen and in the pause menu,
 holds everything: the picture, draw distance, camera, volumes and the controls, where every key, mouse button and controller button
-can be changed and the touch buttons moved. Esc opens it at any time. F11 switches full screen.
+can be changed and the touch buttons moved. Esc pauses. F11 switches full screen.
 
 | Action | Keyboard and mouse | Controller (Xbox names) |
 |---|---|---|
