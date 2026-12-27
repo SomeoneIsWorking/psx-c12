@@ -22,7 +22,7 @@ private:
   static void pauseViews(Core &core);
   static void pauseCursor(Core *core);
 
-  TextSlot label_{0x12Eu}; // no game text fills it
+  TextSlot label_{0x12Eu};
 };
 
 } // namespace c12

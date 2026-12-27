@@ -203,7 +203,7 @@ void StageAutosave::offerContinue(Core &core) {
       return;
     }
     if (!continueLabel_.show(core, label, kContinueLabel)) {
-      lucent::error("c12-autosave", "text slot 0x{:x} is in use; no CONTINUE", continueLabel_.id());
+      lucent::error("c12-autosave", "no text slot is empty; no CONTINUE");
       return;
     }
     for (std::uint32_t i = kRetailMainMenuCount * kMenuItemStride; i-- > 0;) {
@@ -216,8 +216,8 @@ void StageAutosave::offerContinue(Core &core) {
     core.mem_w32(menu, 0u);
     lucent::info("c12-autosave", "the title menu opens on CONTINUE");
   }
-  if (core.mem_r32(menu + kMenuItems) == continueLabel_.id()) {
-    continueLabel_.show(core, label, kContinueLabel);
+  if (core.mem_r32(menu + kMenuItems) == continueLabel_.id() && continueLabel_.show(core, label, kContinueLabel)) {
+    core.mem_w32(menu + kMenuItems, continueLabel_.id());
   }
 }
 
