@@ -60,7 +60,7 @@ can be changed and the touch buttons moved. Esc pauses. F11 switches full screen
 | Confirm, and go on in story text | Space or Enter | A |
 | Back | Backspace | Y |
 | Inventory | Tab | View |
-| Pause | P | Menu |
+| Pause | Esc, P | Menu |
 | Speed the game up | The key left of 1, held | None until you set one |
 | Quick save, quick load | F5, F9 | None until you set one |
 
