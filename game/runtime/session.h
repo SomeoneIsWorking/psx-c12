@@ -17,6 +17,7 @@
 #include "runtime/weapon_choice.h"
 #include "save/save_list.h"
 #include "save/stage_autosave.h"
+#include "shooter/shooter_mode.h"
 
 class Core;
 
@@ -28,6 +29,7 @@ public:
   DrawReplay drawReplay;
   VisorFrame visorFrame;
   VisorAim visorAim;
+  ShooterMode shooterMode;
   WeaponChoice weaponChoice;
   PromptIcons promptIcons;
   psx::input::MouseTurn mouseTurn;
@@ -45,6 +47,7 @@ WorldVisibility &worldVisibility(Core &core);
 DrawReplay &drawReplay(Core &core);
 VisorFrame &visorFrame(Core &core);
 VisorAim &visorAim(Core &core);
+ShooterMode &shooterMode(Core &core);
 WeaponChoice &weaponChoice(Core &core);
 PromptIcons &promptIcons(Core &core);
 psx::input::MouseTurn &mouseTurn(Core &core);

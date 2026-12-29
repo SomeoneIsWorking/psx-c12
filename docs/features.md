@@ -78,6 +78,17 @@ Title hops only. Each row is where C-12 joins a psxport feature hop (`psxport F-
 | 4 | psxport F-INPUT mouse look (plan 0241): `StickCamera` `turnByMouse` adds `Pad::mouseLook` to the manual targets; `VisorAim::update` to the visor's angles |
 | 5 | guest `Camera_FollowAngles` (`0x80018124`) takes the targets; `CameraMotion` blends the camera matrix for the in-betweens |
 
+## C12-SHOOTER (title only)
+
+| hop | owner |
+|---|---|
+| 1 | `game/title/enhancements.cpp:shooterModeOn` — the knob; `Runtime::analogPad` answers analog with it |
+| 2 | `game/runtime/pad_scan.cpp` → `ShooterMode::afterScan` — once a tick after `Pad_Scan`: `VisorKey` splits R2 into aim and visor, the mode takes or leaves the controls, `LookInput` turns the view and `g_MoveYaw` follows it |
+| 3 | `game/camera/stick_camera.cpp` → `ShooterMode::leadCamera` — where the zone leaves the angles to the stick, the guest's camera gets the mode's and hands over without a cut; where a zone fixes them, the mode cuts in and out |
+| 4 | `ShooterMode::targetingOverride` (`Targeting_Update`) → `ShooterAim::target`; `playerMoveOverride` (`Player_Move`) → `ShooterWalk::move`; `weaponPlaceOverride`, `fireBeamOverride`, `targetOverride` send the shots to the crosshair |
+| 5 | `ShooterMode::collectCellsOverride` (`View_CollectCells`, after the objects moved) → `ShoulderCamera::place`, then `ShooterAim::look` for the next tick |
+| 6 | `ShooterMode::hudDrawOverride` (`Hud_Draw`) — the crosshair; `CameraMotion` turns the in-betweens about `ShooterMode::pivot` |
+
 ## F-SAVE
 
 | hop | joins | owner |

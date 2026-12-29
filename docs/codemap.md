@@ -26,7 +26,13 @@ Frame loop: owned. Each step begins the logic frame, resumes the guest's update 
 | `SaveList`, `save_file` | `game/save/save_list.*`, `save_file.*` | One list of saves in place of the card screens (`SaveScreen_Update` `0x80059BD0`): newest first, autosaves marked; the save file's checks, place name, build and restore |
 | `StickCamera` | `game/camera/stick_camera.*` | Around `Camera_ManualInput` (`0x80015BB0`), which orbits from the analog pad's right stick (`Runtime::analogPad`): the stick's sense (right looks right, up looks up; psxport `camera_stick.*` holds the player's inversion) and the R3 recentre; the mouse on the same orbit |
 | `VisorAim` | `game/camera/visor_aim.*` | `VisorAim_Update` (`0x800364A8`) while the visor is worn: the view turns by the mouse, by the stick's deflection, or by a held d-pad direction that gathers speed; otherwise the guest's own under `RetailDepthRange` |
-| `CinemaSkip` | `game/cinema/cinema_skip.*` | After `Pad_Scan` (`0x80043DEC`): Start bound to the cinema skip action while a cinema runs, so `Cinema_Update` takes its own skip on Start |
+| `CinemaSkip` | `game/cinema/cinema_skip.*` | After `Pad_Scan` (`0x80043DEC`, wrapped by `runtime/pad_scan.*`): Start bound to the cinema skip action while a cinema runs, so `Cinema_Update` takes its own skip on Start |
+| `ShooterMode` | `game/shooter/shooter_mode.*` | The third-person shooter mode (plan 0009): who has the camera and controls each tick, the hand-overs, and every guest function it stands in for |
+| `ShoulderCamera` | `game/shooter/shoulder_camera.*` | Its camera: framing, walls, hiding Vaughan when it is too near; written after the objects have moved, before `View_CollectCells` |
+| `ShooterAim` | `game/shooter/shooter_aim.*` | What the crosshair meets (`guest_trace.*`, the game's own shot rays), the `Targeting` record from it, and the weapon turned to it |
+| `ShooterWalk` | `game/shooter/shooter_walk.*` | Movement relative to the view, through the guest's lock-on strafe |
+| `LookInput`, `VisorKey` | `game/shooter/look_input.*`, `visor_key.*` | Stick and mouse as one look (gyro goes there); the visor's own button while R2 aims |
+| - | `game/camera/view_matrix.*`, `steady_place.*` | Yaw and pitch as a guest camera MATRIX and back; a camera's place in whole units that keeps its look-at still |
 | `completeCdReadySyncCommand` | `game/cd/cd_command_completion.*` | `CdReadySync` (`0x800ABD98`) and the command-status completion it owes |
 | `rebuildViewFrustumCorners` | `game/render/view_frustum.*` | `FUN_800660D8`, widened with the canvas |
 | `collectVisibleCells`, `CellCollector` | `game/render/cell_collector.*` | `FUN_800684C0`: the retail cell buffer and the extended host list, the cell box test widened with the frustum |

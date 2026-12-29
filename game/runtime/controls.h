@@ -17,6 +17,9 @@ inline constexpr std::array<const char *, 6> kWeaponActions{
     "weapon_1", "weapon_2", "weapon_3", "weapon_4", "weapon_5", "weapon_6"};
 inline constexpr const char *kPreviousWeaponAction = "previous_weapon";
 
+// The visor while the third-person shooter mode has its button for aiming (VisorKey); nothing with the mode off.
+inline constexpr const char *kVisorAction = "visor";
+
 inline constexpr const char *kNextWeaponAction = "next_weapon";
 
 psx::input::KeyLayout keyLayout();

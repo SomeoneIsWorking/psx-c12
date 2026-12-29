@@ -3,7 +3,6 @@
 #include "camera/stick_camera.h"
 #include "camera/visor_aim.h"
 #include "cd/cd_command_completion.h"
-#include "cinema/cinema_skip.h"
 #include "collision/floor_probe.h"
 #include "facts/title_facts.h"
 #include "frame/frame_driver.h"
@@ -18,6 +17,7 @@
 #include "render/world_depth.h"
 #include "render/world_mesh_pass.h"
 #include "runtime/controls.h"
+#include "runtime/pad_scan.h"
 #include "runtime/session.h"
 #include "save/save_list.h"
 #include "save/stage_autosave.h"
@@ -64,7 +64,8 @@ void Runtime::registerOverrides(Game &game) {
   installStaticScreen(game);
   VisorFrame::registerOverrides(game);
   installHudAnchor(game);
-  CinemaSkip::registerOverrides(game);
+  installPadScan(game);
+  ShooterMode::registerOverrides(game);
   StickCamera::registerOverrides(game);
   VisorAim::registerOverrides(game);
   DrawReplay::registerOverrides(game);
@@ -111,7 +112,7 @@ const psx::game::HostIdentity *Runtime::hostIdentity() const {
 }
 
 bool Runtime::analogPad() const {
-  return rightStickCameraOn();
+  return rightStickCameraOn() || shooterModeOn();
 }
 
 psx::input::KeyLayout Runtime::keyLayout() const {

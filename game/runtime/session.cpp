@@ -29,6 +29,10 @@ VisorAim &visorAim(Core &core) {
   return static_cast<Session &>(*core.game->sessionState).visorAim;
 }
 
+ShooterMode &shooterMode(Core &core) {
+  return static_cast<Session &>(*core.game->sessionState).shooterMode;
+}
+
 WeaponChoice &weaponChoice(Core &core) {
   return static_cast<Session &>(*core.game->sessionState).weaponChoice;
 }

@@ -19,6 +19,8 @@ class CameraMotion final : public psx::present::MotionSource {
 public:
   // The cut declarations, outside a replay: Camera_Snap and Camera_PlaceAround.
   static void registerOverrides(Game &game);
+  // The main camera is somewhere else from the next sample on.
+  static void cutView(Core &core);
 
   [[nodiscard]] const char *name() const override {
     return "camera";

@@ -18,6 +18,9 @@ bool autosaveOn();
 // comparison run.
 bool rightStickCameraOn();
 
+// PSXPORT_C12_SHOOTER_MODE, the camera and controls of a third-person shooter (game/shooter); off in a comparison run.
+bool shooterModeOn();
+
 // PSXPORT_C12_VIEW_DISTANCE as the increase it stands for; the retail distance in a comparison run.
 psx::game::DrawDistance currentDrawDistance();
 

@@ -1,7 +1,7 @@
 ---
 id: 0009
 title: A third-person shooter mode, in camera and controls
-status: planned
+status: in-progress
 state_items: [S026]
 tags: [camera, input, user-request]
 updated: 2026-12-29
@@ -51,7 +51,18 @@ right button does.
 - `Target_Pick` (`0x80041980`) finds what lies along a direction, walls included. The visor uses it.
 - `CameraMotion` blends the camera for 60 fps from its matrix, whoever wrote it.
 
-## To read first
+## What the game turned out to have
+
+c12-decomp `docs/player-and-weapons.md` has the evidence.
+
+- The lock-on strafe (`Player_Move` with its second argument) turns the torso all the way to an aim point while the legs go the way
+  he moves, or backwards. There is no side step animation. The mode moves him through it and sets the pace itself.
+- Shots go along the weapon object's matrix. The visor already turns that to the point under its crosshair; the mode does the same.
+  Only a rocket still homes in, on the enemy under the crosshair. Weapon 1 is a blade: it stays in the hand that swings it.
+- Many play areas fix the angles of the follow camera, so "the stick may turn it" is no test for who has the camera. The mode has
+  it wherever the game's camera follows Vaughan and he is on his feet.
+
+## What was open before it was built
 
 - Where the player's update turns him into the direction he runs, and whether a strafe or backward run animation exists. If none
   does, the legs run the way he moves and the upper body turns to the aim, provided the skeleton allows it.
@@ -68,7 +79,10 @@ right button does.
 4. The aim button, the trigger layout, mouse and keyboard.
 5. The handovers to the visor, turrets, climbing and cinemas; then a played mission.
 
-It is one row on the Mods tab, off by default; off is the present game. Damage, enemies and level data are unchanged. Aiming by
+Steps 1 to 4 are in, and of step 5 the visor, dying, and the setting turned on and off in play (2026-12-29). Still to be seen in
+play: climbing, crates, mounted guns, cinemas in the middle of a mission, and a whole mission.
+
+It is one row on the Gameplay page, off by default; off is the present game. Damage, enemies and level data are unchanged. Aiming by
 hand changes the difficulty, so a light aim assist on the pad is judged at step 3.
 
 Open: whether the lock-on should stay as an option within the mode.

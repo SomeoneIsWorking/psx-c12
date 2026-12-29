@@ -74,4 +74,15 @@ right corner, and the port's menu is reached from the pause menu.
 
 ## The third-person shooter mode
 
-Plan 0009 changes what Aim does and nothing else: the visor's first-person aim with the mode off, third-person aiming with it on.
+Off by default (Gameplay, Third-person shooter; plan 0009). The keys stay where they are; what they do changes in this:
+
+| | With the mode on |
+|---|---|
+| Mouse, right stick | look: the camera stays where it is pointed, over the right shoulder |
+| W A S D, left stick | move relative to the view; Vaughan keeps facing the crosshair |
+| Aim (right button, left trigger) | held: a closer camera, slower turning, a walking pace |
+| Fire (left button, right trigger) | shoots at the crosshair, which turns red on an enemy |
+| **T, right stick click** | the visor, up with one press and down with the next; Aim also takes it down |
+| Lock On | nothing: the crosshair chooses the target |
+
+Climbing, pushing crates, mounted guns and scenes keep the game's own camera and controls.

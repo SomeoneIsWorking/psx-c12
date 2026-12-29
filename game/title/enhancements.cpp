@@ -16,7 +16,9 @@ psx::config::Var<bool> cvWidescreen("PSXPORT_C12_WIDESCREEN", true, psx::config:
 psx::config::Var<long> cvViewDistance("PSXPORT_C12_VIEW_DISTANCE", 1, psx::config::kSaved);
 psx::config::Var<long> cvRightStickCamera("PSXPORT_C12_RIGHT_STICK_CAMERA", 1, psx::config::kSaved);
 psx::config::Var<bool> cvAutosave("PSXPORT_C12_AUTOSAVE", true, psx::config::kSaved);
-const psx::config::Registration kRegistration{cvWidescreen, cvViewDistance, cvRightStickCamera, cvAutosave};
+psx::config::Var<long> cvShooterMode("PSXPORT_C12_SHOOTER_MODE", 0, psx::config::kSaved);
+const psx::config::Registration kRegistration{
+    cvWidescreen, cvViewDistance, cvRightStickCamera, cvAutosave, cvShooterMode};
 
 const std::array<const char *, 2> kOffOn{"Off", "On"};
 
@@ -25,7 +27,7 @@ constexpr std::array<const char *, 3> kViewDistances{"Vanilla", "Far", "Farthest
 constexpr std::array<long, 3> kViewDistancePercent{0, 100, 300};
 constexpr psx::config::SteppedRange kViewDistanceRange{.min = 0, .max = 2, .step = 1};
 
-const std::array<psx::game::TitleIntSetting, 2> kPortSettings{{
+const std::array<psx::game::TitleIntSetting, 3> kPortSettings{{
     {.id = "draw_distance",
      .label = "Draw distance",
      .unit = "",
@@ -36,6 +38,12 @@ const std::array<psx::game::TitleIntSetting, 2> kPortSettings{{
      .label = "Right-stick camera",
      .unit = "",
      .var = &cvRightStickCamera,
+     .range = {.min = 0, .max = 1, .step = 1},
+     .labels = kOffOn},
+    {.id = "shooter_mode",
+     .label = "Third-person shooter",
+     .unit = "",
+     .var = &cvShooterMode,
      .range = {.min = 0, .max = 1, .step = 1},
      .labels = kOffOn},
 }};
@@ -52,6 +60,10 @@ bool autosaveOn() {
 
 bool rightStickCameraOn() {
   return psx::config::enh_int(cvRightStickCamera) != 0;
+}
+
+bool shooterModeOn() {
+  return psx::config::enh_int(cvShooterMode) != 0;
 }
 
 psx::game::DrawDistance currentDrawDistance() {

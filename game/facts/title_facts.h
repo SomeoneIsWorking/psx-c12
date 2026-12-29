@@ -533,4 +533,91 @@ inline constexpr std::uint32_t kCurrentWeaponAddress = exe::g_CurrentWeapon;
 inline constexpr std::uint32_t kWeaponsHeldAddress = exe::g_WeaponsHeld;
 inline constexpr std::uint32_t kWeapons = 6u; // the ids above are a fixed gun's
 
+// The third-person shooter mode (game/shooter); evidence in c12-decomp docs/player-and-weapons.md.
+// The look at the end of a tick's updates, and the shake added to the camera's source before them.
+inline constexpr std::uint32_t kViewCollectCellsAddress = exe::View_CollectCells; // (camera)
+inline constexpr std::uint32_t kCameraShakeAddress = exe::Camera_Shake;
+inline constexpr std::uint32_t kCameraControllerPosition = exe::CameraController_position;
+inline constexpr std::uint32_t kRigYaw = exe::CameraRig_yaw;
+inline constexpr std::uint32_t kCameraRigAddress = exe::g_CameraRig;
+inline constexpr std::uint32_t kCameraFollows = exe::CameraController_follows; // the MATRIX it follows
+inline constexpr std::uint32_t kCameraAttributes = exe::CameraController_attributes;
+inline constexpr std::uint32_t kCameraActive = 0x1u;
+inline constexpr std::uint32_t kCameraLeaveLockOnAddress = exe::Camera_LeaveLockOn;
+// The yaw the left stick is relative to (a word), the body yaw a tick starts from, and the tick's movement bits.
+inline constexpr std::uint32_t kMoveYawAddress = exe::g_MoveYaw;
+inline constexpr std::uint32_t kPlayerYawAddress = exe::g_PlayerYaw;
+inline constexpr std::uint32_t kPlayerMoveBitsAddress = exe::g_PlayerMoveBits;
+inline constexpr std::uint32_t kMoveByStick = 0x1u;
+// Player_Move(player, strafe); the actor's speed 0..0x7F and yaw, its actions of the tick, and the body's.
+inline constexpr std::uint32_t kPlayerMoveAddress = exe::Player_Move;
+inline constexpr std::uint32_t kActorMoveSpeed = exe::Actor_moveSpeed;
+inline constexpr std::uint32_t kActorMoveYaw = exe::Actor_moveYaw;
+inline constexpr std::uint32_t kStickRuns = 0x7Du; // from here the guest runs, and running never strafes
+inline constexpr std::uint32_t kActorActions = exe::Actor_actions;
+inline constexpr std::uint32_t kActorAimTicks = exe::Actor_aimTicks; // u16, counting down from a shot
+inline constexpr std::uint32_t kControlFireAction = exe::ControlTable_fire;
+inline constexpr std::uint32_t kWeaponBlade = 0u;
+inline constexpr std::uint32_t kWeaponMuzzle = exe::WeaponState_muzzle; // s16, in the weapon's axes
+inline constexpr std::uint32_t kActionRun = 0x10u;
+inline constexpr std::uint32_t kActionWalk = 0x20u;
+inline constexpr std::uint32_t kActorRunning = 0x10u;
+inline constexpr std::uint32_t kActorWalking = 0x20u;
+inline constexpr std::uint32_t kActorClimbing = 0x4000000u;
+inline constexpr std::uint32_t kActorInVisor = 0x8000000u; // or in a mounted view
+inline constexpr std::uint32_t kActorPushing = 0x10000000u;
+inline constexpr std::uint32_t kBodySpeed = exe::Body_speed;
+inline constexpr std::uint32_t kBodyMovesForward = 0x8u;
+inline constexpr std::uint32_t kBodyMovesBack = 0x10u;
+inline constexpr std::uint32_t kBodyRuns = 0x80u;
+// An object as a target, and its model's flags.
+inline constexpr std::uint32_t kObjectTargetKind = exe::Object_targetKind;
+inline constexpr std::uint8_t kTargetable = 0x2u;
+inline constexpr std::uint32_t kObjectTargetSide = exe::Object_targetSide; // negative: dying, or no target
+inline constexpr std::uint32_t kObjectCentre = exe::Object_centre;
+inline constexpr std::uint32_t kObjectHealth = exe::Object_health;
+inline constexpr std::uint32_t kObjectHeld = exe::Object_held;
+inline constexpr std::uint32_t kObjectBlendAnimation = exe::Object_blendAnimation;
+inline constexpr std::uint8_t kBlendWholeBody = 3u;
+inline constexpr std::uint32_t kSkeletonFlags = exe::Skeleton_flags;
+inline constexpr std::uint32_t kSkeletonHidden = 0x1u;
+inline constexpr std::uint32_t kJointMatrix = 0x30u;
+// The player's Targeting record.
+inline constexpr std::uint32_t kPlayerTargeting = exe::PlayerState_targeting;
+inline constexpr std::uint32_t kTargetingUpdateAddress = exe::Targeting_Update; // (targeting)
+inline constexpr std::uint32_t kTargetingTargetAddress = exe::Targeting_Target;
+inline constexpr std::uint32_t kTargetingFlags = exe::Targeting_flags;
+inline constexpr std::uint16_t kTargetingHasPoint = 0x1u;
+inline constexpr std::uint16_t kTargetingInFront = 0x4u;
+inline constexpr std::uint16_t kTargetingKept = 0x40u;
+inline constexpr std::uint32_t kTargetingMarker = exe::Targeting_marker;
+inline constexpr std::uint32_t kTargetingFound = exe::Targeting_target;
+inline constexpr std::uint32_t kTargetingLocked = exe::Targeting_locked;
+inline constexpr std::uint32_t kTargetingActive = exe::Targeting_active;
+inline constexpr std::uint32_t kTargetingHasTarget = exe::Targeting_hasTarget;
+inline constexpr std::uint32_t kTargetingMarkerTicks = exe::Targeting_markerTicks;
+inline constexpr std::uint16_t kMarkerTicks = 0xFu;
+inline constexpr std::uint32_t kTargetingHealthTicks = exe::Targeting_healthTicks;
+inline constexpr std::uint32_t kTargetingAimPoint = exe::Targeting_aimPoint;
+inline constexpr std::uint32_t kTargetingShownHealth = exe::Targeting_shownHealth;
+// Shots: the weapon's matrix, the beam's and the rocket's own start, and the traces.
+inline constexpr std::uint32_t kWeaponPlaceAddress = exe::Weapon_Place;
+inline constexpr std::uint32_t kWeaponFireBeamAddress = exe::Weapon_FireBeam;
+inline constexpr std::uint32_t kRocketTargetReturn = exe::Weapon_FireRocketTargetReturn;
+inline constexpr std::uint32_t kMatrixLookAtAddress = exe::Matrix_LookAt; // (matrix, s32 target, s32 up)
+inline constexpr std::uint32_t kWorldTraceAddress =
+    exe::World_Trace; // (from, to, reject, require, objects, ignore, hit)
+inline constexpr std::uint32_t kObjectTraceAddress =
+    exe::Object_Trace; // (from, to, flags, reject, require, ignore, hit)
+inline constexpr std::uint32_t kTraceHitObject = exe::TraceHit_object;
+inline constexpr std::uint32_t kTraceHitBytes = exe::TraceHit_size;
+inline constexpr std::uint32_t kShotRequires = 0x4000400u;
+inline constexpr std::uint32_t kShotObjectFlags = 0x548u;
+inline constexpr std::uint32_t kCameraRejects = 0x40000020u;
+// The visor's cross, in the HUD camera's table; (s16 x and y, size, colour, brightness).
+inline constexpr std::uint32_t kHudDrawAddress = exe::Hud_Draw;
+inline constexpr std::uint32_t kCrosshairDrawAddress = exe::Crosshair_Draw;
+inline constexpr std::uint32_t kColourWhite = 1u;
+inline constexpr std::uint32_t kColourRed = 5u;
+
 } // namespace c12

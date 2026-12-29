@@ -36,6 +36,7 @@
 			<pane id="gameplay" title="Gameplay">
 				<select-button adjust="title:draw_distance" help="Vanilla is the original. Far is twice as far, Farthest four times."><key>Draw distance</key><value></value></select-button>
 				<select-button adjust="title:right_stick_camera" help="The right stick turns the camera around you."><key>Right-stick camera</key><value></value></select-button>
+				<select-button adjust="title:shooter_mode" help="Camera over the shoulder, a crosshair, and you move and shoot where you look."><key>Third-person shooter</key><value></value></select-button>
 				<div id="title_settings"></div>
 				<select-button open="speed" help="Runs the game faster while you press a key."><key>Game speed</key></select-button>
 			</pane>

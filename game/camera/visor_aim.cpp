@@ -1,5 +1,6 @@
 #include "camera/visor_aim.h"
 
+#include "camera/view_matrix.h"
 #include "core.h"
 #include "facts/title_facts.h"
 #include "game.h"
@@ -11,7 +12,6 @@
 #include <algorithm>
 #include <array>
 #include <cmath>
-#include <numbers>
 
 namespace c12 {
 namespace {
@@ -28,7 +28,6 @@ constexpr double kPitchTopRate = 25.0;
 constexpr double kStickStep = 22.0;
 // A held direction reaches the top rate over this many ticks, so a tap is a small turn.
 constexpr double kPadTicksToTop = 14.0;
-constexpr double kRadiansPerUnit = std::numbers::pi / 2048.0;
 constexpr double kOne = 4096.0;
 // The mouse turns the view by its distance, in the same angle steps as the follow camera.
 constexpr double kMouseUnitsPerCount = 1.0;
@@ -85,18 +84,6 @@ double crosshairOffset(double rate, double projection) {
   return std::tan(rate * 2.0 * kRadiansPerUnit) * projection;
 }
 
-// Yaw then pitch, as the guest's RotY * RotX.
-void writeView(Core &core, std::uint32_t matrix, double yaw, double pitch) {
-  const double sy = std::sin(yaw * kRadiansPerUnit);
-  const double cy = std::cos(yaw * kRadiansPerUnit);
-  const double sx = std::sin(pitch * kRadiansPerUnit);
-  const double cx = std::cos(pitch * kRadiansPerUnit);
-  const std::array<double, 9> rows{cy, sy * sx, sy * cx, 0.0, cx, -sx, -sy, cy * sx, cy * cx};
-  for (std::uint32_t i = 0; i < rows.size(); ++i) {
-    core.mem_w16(matrix + i * 2u, static_cast<std::uint16_t>(fixed(rows[i])));
-  }
-}
-
 } // namespace
 
 void VisorAim::Axis::adopt(std::int32_t guestAngle, std::int32_t guestRate) {
@@ -136,6 +123,7 @@ bool VisorAim::ownsTick(Core &core) {
 void VisorAim::updateOverride(Core *host) {
   Core &core = *host;
   const std::uint32_t link = core.r[31];
+  shooterMode(core).handToVisor(core);
   if (ownsTick(core)) {
     visorAim(core).update(core);
   } else {
@@ -193,7 +181,7 @@ void VisorAim::update(Core &core) {
   core.mem_w32(body, core.mem_r32(body) | kBodyTurned);
 
   const std::uint32_t view = core.mem_r32(camera + kCameraSourceTransform);
-  writeView(core, view, yaw_.angle, pitch_.angle);
+  writeView(core, view, {.yaw = yaw_.angle, .pitch = pitch_.angle});
   core.mem_w32(view + kMatrixTranslation, core.mem_r32(player + kObjectTransform + kMatrixTranslation));
   core.mem_w32(view + kMatrixTranslation + 8u, core.mem_r32(player + kObjectTransform + kMatrixTranslation + 8u));
   std::int32_t eye = static_cast<std::int16_t>(core.mem_r16(core.mem_r32(player + kObjectClass) + kClassEyeHeight));

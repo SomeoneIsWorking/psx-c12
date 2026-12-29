@@ -16,8 +16,8 @@ namespace {
 
 using namespace psx::input;
 
-// The visor stays up while its button is held, so holding Aim is the game's own first-person aim; the third-person
-// shooter mode (plan 0009) changes what Aim does and nothing else here.
+// The visor stays up while its button is held, so holding Aim is the game's own first-person aim; in the
+// third-person shooter mode Aim is its closer camera, and the visor has T and the right stick's click (VisorKey).
 // A prompt shows the first action of its button that has a key or a controller button. The game's prompts stand in
 // menus and story text, so Confirm and Back come before the actions of play. Those pages do not answer Start, so Enter
 // is Confirm and P pauses.
@@ -28,6 +28,7 @@ constexpr std::array kLayout{
     KeyBinding{"use", "Use, Push, Pull", kButtonCross, {SDL_SCANCODE_E}, {kPadSouth}},
     KeyBinding{"fire", "Fire", kButtonCross, {kMouseLeft, SDL_SCANCODE_J}, {kPadRightTrigger}},
     KeyBinding{"aim", "Aim", kButtonR2, {kMouseRight, SDL_SCANCODE_V}, {kPadLeftTrigger}},
+    KeyBinding{kVisorAction, "Visor (Third-Person Shooter)", 0, {SDL_SCANCODE_T}, {}},
     KeyBinding{"second_attack", "Second Attack", kButtonSquare, {SDL_SCANCODE_Q, kMouseMiddle}, {kPadWest}},
     KeyBinding{"lock_on", "Lock On, Strafe", kButtonR1, {SDL_SCANCODE_LSHIFT}, {kPadRightShoulder}},
     KeyBinding{"crouch", "Crouch", kButtonCircle, {SDL_SCANCODE_C, SDL_SCANCODE_LCTRL}, {kPadEast}},

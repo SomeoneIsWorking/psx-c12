@@ -1,5 +1,6 @@
 #include "replay/camera_motion.h"
 
+#include "camera/steady_place.h"
 #include "core.h"
 #include "facts/title_facts.h"
 #include "game.h"
@@ -12,7 +13,6 @@
 #include <algorithm>
 #include <cmath>
 #include <cstdlib>
-#include <limits>
 
 namespace c12 {
 
@@ -72,17 +72,6 @@ psx::gte::TranslationWords rounded(const Vector3 &place) {
   return out;
 }
 
-// `lookAt` from a camera at `camera`, in the camera's axes (the matrix's columns).
-Vector3 seen(const Matrix3 &axes, const Vector3 &lookAt, const Vector3 &camera) {
-  Vector3 out{};
-  for (std::size_t column = 0; column < out.size(); ++column) {
-    for (std::size_t row = 0; row < camera.size(); ++row) {
-      out[column] += axes[row][column] * (lookAt[row] - camera[row]);
-    }
-  }
-  return out;
-}
-
 } // namespace
 
 void CameraMotion::registerOverrides(Game &game) {
@@ -103,6 +92,11 @@ void CameraMotion::cut(Core &core, std::uint32_t controller) {
                 core.r[kReturnAddress],
                 core.game->timing.logicFrame);
   replay.camera().snapped_.push_back(source);
+}
+
+void CameraMotion::cutView(Core &core) {
+  drawReplay(core).camera().snapped_.push_back(
+      core.mem_r32(core.mem_r32(kCameraPointerAddress) + kCameraSourceTransform));
 }
 
 void CameraMotion::snapOverride(Core *host) {
@@ -134,8 +128,12 @@ void CameraMotion::sample(Core &core) {
   if (const std::uint32_t source = core.mem_r32(core.mem_r32(kCameraPointerAddress) + kCameraSourceTransform)) {
     View &view = to_.emplace(View{.source = MatrixSample::read(core, source)});
     view.controller = core.mem_r32(source - kRigSourceTransform + kRigController);
-    for (std::uint32_t axis = 0; view.controller != 0u && axis < view.lookAt.size(); ++axis) {
-      view.lookAt[axis] = core.mem_r16s(view.controller + kCameraControllerLookAt + 2u * axis);
+    if (const std::optional<Vector3> pivot = shooterMode(core).pivot()) {
+      view.lookAt = *pivot;
+    } else {
+      for (std::uint32_t axis = 0; view.controller != 0u && axis < view.lookAt.size(); ++axis) {
+        view.lookAt[axis] = core.mem_r16s(view.controller + kCameraControllerLookAt + 2u * axis);
+      }
     }
   }
   if (to_ && std::ranges::find(snapped_, to_->source.address) != snapped_.end()) {
@@ -154,8 +152,8 @@ CameraMotion::position(const View &from, const View &to, const psx::gte::Rotatio
   const Matrix3 axes = psx::present::rotationMatrix(shown);
   const Vector3 lookAt = between(from.lookAt, to.lookAt, t);
   const Vector3 wanted =
-      between(seen(axesOf(from.source), from.lookAt, earlier), seen(axesOf(to.source), to.lookAt, later), t);
-  // `seen` undone. The guest's rows are not quite of unit length, so their transpose does not undo them.
+      between(seenFrom(axesOf(from.source), from.lookAt, earlier), seenFrom(axesOf(to.source), to.lookAt, later), t);
+  // `seenFrom` undone. The guest's rows are not quite of unit length, so their transpose does not undo them.
   const std::optional<Matrix3> undo = lucent::rotation::inverse(axes);
   if (!undo) {
     return rounded(between(earlier, later, t));
@@ -166,23 +164,7 @@ CameraMotion::position(const View &from, const View &to, const psx::gte::Rotatio
       exact[row] -= (*undo)[column][row] * wanted[column];
     }
   }
-  // The position is whole units, and half a unit aside is a pixel or more of a big picture. Of the whole places round
-  // the exact one, the one that moves the look-at least across the view.
-  Vector3 best = exact;
-  double least = std::numeric_limits<double>::max();
-  for (unsigned corner = 0; corner < 8u; ++corner) {
-    Vector3 candidate{};
-    for (std::size_t axis = 0; axis < candidate.size(); ++axis) {
-      candidate[axis] = std::floor(exact[axis]) + ((corner >> axis) & 1u);
-    }
-    const Vector3 at = seen(axes, lookAt, candidate);
-    const double aside = std::hypot(at[0] - wanted[0], at[1] - wanted[1]);
-    if (aside < least) {
-      least = aside;
-      best = candidate;
-    }
-  }
-  return rounded(best);
+  return rounded(steadiestPlace(axes, lookAt, exact));
 }
 
 psx::present::MotionCount CameraMotion::write(psx::present::GuestRedraw &redraw, float t) const {

@@ -5,7 +5,6 @@
 #include <optional>
 
 class Core;
-class Game;
 
 namespace c12 {
 
@@ -16,12 +15,10 @@ namespace c12 {
 // c12-decomp docs/re-frontier.md (frontend.cinema-skip).
 class CinemaSkip {
 public:
-  static void registerOverrides(Game &game);
-
-private:
-  static void scanOverride(Core *core);
+  // From the override of Pad_Scan (runtime/pad_scan.h), after the guest's own body.
   void afterScan(Core &core);
 
+private:
   // The skip action's own button record while Start stands in for it.
   std::optional<std::uint32_t> boundSkip_;
 };

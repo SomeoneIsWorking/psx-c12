@@ -62,6 +62,9 @@ void StickCamera::manualInputOverride(Core *host) {
         core, kCameraManualInputAddress, psx::cpu::ExecutionBudget::currentTurn(core), "C-12 camera manual input");
   };
   const std::uint32_t controller = core.r[kArgument0];
+  if (shooterMode(core).leadCamera(core, controller)) {
+    return;
+  }
   // The visor aims by the mouse while it is worn.
   const psx::input::MouseSteps mouse = core.mem_r16(kVisorModeAddress) == kVisorModeWorn
                                            ? psx::input::MouseSteps{}
@@ -71,7 +74,8 @@ void StickCamera::manualInputOverride(Core *host) {
     turnByMouse(core, controller, mouse);
     return;
   }
-  if ((core.mem_r16(kPressedButtonsAddress) & kRecentreButton) != 0u) {
+  // In the shooter mode the click is the visor's.
+  if (!shooterModeOn() && (core.mem_r16(kPressedButtonsAddress) & kRecentreButton) != 0u) {
     core.mem_w16(controller + kCameraModeRequest, kCameraModeBehindTarget);
   }
   // Retail orbits the eye the way the stick is pushed: right carries it right, which looks left, and down lowers it,
