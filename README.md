@@ -79,7 +79,7 @@ first and can be added under Options, Controls, Move Touch Buttons.
 
 ## Known problems
 
-In v0.3.6, the current release:
+In v0.3.7, the current release:
 
 - Nobody has confirmed a full playthrough of this version yet, so something later in the game may still break.
 - On the walkway the picture shakes by about a pixel; the original does it too.
