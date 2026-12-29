@@ -57,6 +57,7 @@ right button does.
   does, the legs run the way he moves and the upper body turns to the aim, provided the skeleton allows it.
 - How a shot fired outside the visor takes its target and direction, for each weapon, and for grenades.
 - The follow camera's collision, which a close camera needs indoors.
+- Gyro aim (psxport plan 0317) belongs in this mode; leave the look input open to a third source.
 - Climbing, crates, turrets, ladders and scripted shots: each keeps the game's own camera and controls.
 
 ## Order
