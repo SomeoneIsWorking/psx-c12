@@ -666,7 +666,12 @@ std::uint16_t WorldMeshPass::buildSubdivisionVertex(std::uint32_t index, std::ui
 
   const psx::gte::ProjectedVertex projected = core_.gte().projected(2);
   vertex.screen = projected;
-  const bool refine = area_ < static_cast<std::int32_t>(kRefineAreaLimit) && (fine_ == 0 || index >= storedVertices_);
+  // The guest slides a new corner out of its edge's screen midpoint, where the console's flat texturing had that texel,
+  // so a split does not show. With perspective texturing the texel is at the projection already: anywhere else the wall
+  // bends at the split and swims while the camera nears it (issue 0031).
+  const bool flatTexture = core_.game->mods.perspective == 0 || projected.place().z <= 0.0f;
+  const bool refine =
+      flatTexture && area_ < static_cast<std::int32_t>(kRefineAreaLimit) && (fine_ == 0 || index >= storedVertices_);
   if (refine) {
     const std::int32_t sx0 = (sx(a.screen.word()) + sx(b.screen.word())) >> 1;
     const std::int32_t sy0 = (sy(a.screen.word()) + sy(b.screen.word())) >> 1;
