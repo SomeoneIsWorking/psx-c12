@@ -4,14 +4,14 @@ title: A third-person shooter mode, in camera and controls
 status: planned
 state_items: [S026]
 tags: [camera, input, user-request]
-updated: 2026-12-24
+updated: 2026-12-29
 created: 2026-12-23
 ---
 
 # A third-person shooter mode, in camera and controls
 
 Asked for 2026-12-23: a mod that makes C-12 play as a third-person shooter in its camera and controls, after any known one.
-Recorded only; not started.
+The user asked for it to be built next, together with the wobble (issue 0031), in one release (2026-12-29).
 
 The model is Gears of War, without its cover system: the camera close behind the right shoulder, Vaughan always facing where it
 looks, a crosshair in the middle, the left trigger to aim closer and the right trigger to fire.
