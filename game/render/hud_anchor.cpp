@@ -8,6 +8,7 @@
 #include "native_dispatch.h"
 #include "render/camera_depth.h"
 #include "runtime/session.h"
+#include "shooter/target_marks.h"
 
 #include <algorithm>
 #include <array>
@@ -90,6 +91,9 @@ void drawWeapon(Core *host) {
 // need.
 void drawTargetPanel(Core *host) {
   Core &core = *host;
+  if (TargetMarks::panelHidden(core)) {
+    return;
+  }
   const psx::present::HorizontalMargins edges = psx::present::hudMargins(core);
   const std::uint32_t textCamera = core.mem_r32(kHudTextCameraPointerAddress);
   const FrontSlots frame(core, core.mem_r32(kHudCameraPointerAddress));

@@ -3,6 +3,7 @@
 #include "core.h"
 #include "facts/title_facts.h"
 #include "host_input.h"
+#include "title/enhancements.h"
 
 #include <SDL3/SDL_scancode.h>
 
@@ -30,7 +31,7 @@ constexpr std::array kLayout{
     KeyBinding{"aim", "Aim", kButtonR2, {kMouseRight, SDL_SCANCODE_V}, {kPadLeftTrigger}},
     KeyBinding{kVisorAction, "Visor (Third-Person Shooter)", 0, {SDL_SCANCODE_T}, {}},
     KeyBinding{"second_attack", "Second Attack", kButtonSquare, {SDL_SCANCODE_Q, kMouseMiddle}, {kPadWest}},
-    KeyBinding{"lock_on", "Lock On, Strafe", kButtonR1, {SDL_SCANCODE_LSHIFT}, {kPadRightShoulder}},
+    KeyBinding{kLockOnAction, "Lock On, Strafe", kButtonR1, {SDL_SCANCODE_LSHIFT}, {kPadRightShoulder}},
     KeyBinding{"crouch", "Crouch", kButtonCircle, {SDL_SCANCODE_C, SDL_SCANCODE_LCTRL}, {kPadEast}},
     KeyBinding{"shield", "Shield", kButtonTriangle, {SDL_SCANCODE_F}, {kPadNorth}},
     KeyBinding{kNextWeaponAction, "Next Weapon", kButtonL1, {kWheelDown, SDL_SCANCODE_R}, {kPadLeftShoulder}},
@@ -55,7 +56,7 @@ constexpr std::array kTouch{
     TouchButton{"shield", "shield", kButtonTriangle, TouchCorner::BottomRight, 2.7F, 1.65F},
     TouchButton{"crouch", "crouch", kButtonCircle, TouchCorner::BottomRight, 2.5F, 0.55F},
     TouchButton{kNextWeaponAction, "swap", kButtonL1, TouchCorner::BottomRight, 3.6F, 0.55F},
-    TouchButton{"lock_on", "lock_on", kButtonR1, TouchCorner::BottomRight, 3.8F, 1.65F, 1.0F, false, true, true},
+    TouchButton{kLockOnAction, "lock_on", kButtonR1, TouchCorner::BottomRight, 3.8F, 1.65F, 1.0F, false, true, true},
     TouchButton{"pause", "pause", kButtonStart, TouchCorner::TopRight, 0.4F, 0.4F, 0.8F},
     TouchButton{"inventory", "bag", kButtonSelect, TouchCorner::TopRight, 1.6F, 0.4F, 0.8F},
 };
@@ -72,9 +73,14 @@ psx::input::TouchLayout touchLayout() {
 
 std::uint32_t touchButtonsShown(Core &core) {
   std::uint32_t shown = ~0U;
+  const auto hide = [&shown](std::string_view id) {
+    shown &= ~(1U << static_cast<unsigned>(std::ranges::find(kTouch, id, &TouchButton::id) - kTouch.begin()));
+  };
   if (std::popcount(core.mem_r32(kWeaponsHeldAddress)) < 2) {
-    const auto next = std::ranges::find(kTouch, std::string_view{kNextWeaponAction}, &TouchButton::id);
-    shown &= ~(1U << static_cast<unsigned>(next - kTouch.begin()));
+    hide(kNextWeaponAction);
+  }
+  if (shooterModeOn()) {
+    hide(kLockOnAction); // the crosshair chooses the target there
   }
   return shown;
 }

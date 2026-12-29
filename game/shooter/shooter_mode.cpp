@@ -8,6 +8,7 @@
 #include "replay/camera_motion.h"
 #include "runtime/session.h"
 #include "shooter/guest_trace.h"
+#include "shooter/target_marks.h"
 #include "title/enhancements.h"
 
 #include <lucent/log.h>
@@ -20,6 +21,7 @@ namespace {
 
 constexpr const char *kOwner = "C-12 shooter mode";
 constexpr std::uint32_t kArgument0 = 4;
+constexpr std::uint32_t kArgument1 = 5;
 constexpr std::uint32_t kResult = 2;
 constexpr std::uint32_t kReturnAddress = 31;
 
@@ -29,9 +31,9 @@ constexpr double kPitchAtStart = -0x48;
 constexpr double kLevelling = 0.25;
 constexpr int kFixedAfter = 2; // ticks without the stick's turn: a zone fixes the angles
 constexpr int kReturnTicks = 10;
-constexpr std::uint32_t kCrosshairSize = 0x300u;
-constexpr std::uint32_t kCrosshairFaint = 0xA00u;
-constexpr std::uint32_t kCrosshairFull = 0x1000u;
+// How far from the crosshair's point the light may end: in eye heights, and per unit of distance from the camera.
+constexpr double kSpotNear = 0.2;
+constexpr double kSpotNearFar = 0.02;
 
 std::uint16_t angle(double value) {
   return static_cast<std::uint16_t>(static_cast<std::uint32_t>(std::lround(value)) & kAngleMask);
@@ -60,9 +62,15 @@ void ShooterMode::registerOverrides(Game &game) {
   install(kTargetingTargetAddress, targetOverride);
   install(kWeaponPlaceAddress, weaponPlaceOverride);
   install(kWeaponFireBeamAddress, fireBeamOverride);
+  install(kWeaponFireSalvoAddress, fireSalvoOverride);
   install(kCameraShakeAddress, cameraShakeOverride);
   install(kViewCollectCellsAddress, collectCellsOverride);
   install(kHudDrawAddress, hudDrawOverride);
+  install(kTargetingDrawAddress, targetingDrawOverride);
+  install(kFindPushAddress, findHoldOverride<kFindPushAddress>);
+  install(kFindClimbAddress, findHoldOverride<kFindClimbAddress>);
+  install(kUpdateSightAddress, updateSightOverride);
+  install(kSelectAnimationAddress, selectAnimationOverride);
 }
 
 std::optional<lucent::rotation::Vector3> ShooterMode::pivot() const {
@@ -127,6 +135,7 @@ void ShooterMode::afterScan(Core &core) {
     takeFromGuest(core);
   }
   if (!owns_) {
+    steerPush(core);
     return;
   }
   const ViewAngles turn = look_.turn(core, camera_.aimShare(), aim_.enemy() != 0u);
@@ -135,6 +144,15 @@ void ShooterMode::afterScan(Core &core) {
   const double level = levelling_ ? (kPitchAtStart - view_.pitch) * kLevelling : 0.0;
   view_.pitch = std::clamp(view_.pitch + turn.pitch + level, -kPitchLimit, kPitchLimit);
   core.mem_w32(kMoveYawAddress, angle(view_.yaw));
+}
+
+// The guest's camera may stand beside him while he holds a crate, and its push goes by his own heading: forward pushes
+// and back pulls, as over the shoulder.
+void ShooterMode::steerPush(Core &core) {
+  const std::uint32_t object = player(core);
+  if (object != 0u && (core.mem_r32(core.mem_r32(object + kObjectActor) + kActorFlags) & kActorPushing) != 0u) {
+    core.mem_w32(kMoveYawAddress, core.mem_r16(core.mem_r32(object + kObjectBody) + kBodyYaw) & kAngleMask);
+  }
 }
 
 void ShooterMode::take(Core &core, const ViewAngles &view, bool eased) {
@@ -158,6 +176,7 @@ void ShooterMode::take(Core &core, const ViewAngles &view, bool eased) {
 void ShooterMode::leave(Core &core, bool eased) {
   lucent::debug("c12.shooter", "lets the view go");
   owns_ = false;
+  nearFade_.clear(core);
   // A zone's fixed camera may stand anywhere, too far to turn back to.
   const bool fixed = fixedTicks_ >= kFixedAfter;
   returning_ = eased && !fixed ? kReturnTicks : 0;
@@ -166,7 +185,6 @@ void ShooterMode::leave(Core &core, bool eased) {
   }
   if (const std::uint32_t object = player(core);
       object != 0u && core.mem_r32(kSceneStateAddress) == kSceneStateRunning) {
-    camera_.show(core, object);
     ShooterAim::release(core, object);
     core.mem_w8(object + kObjectBlendAnimation, kBlendWholeBody);
   }
@@ -197,14 +215,22 @@ void ShooterMode::handToVisor(Core &core) {
   if (!worn) {
     return;
   }
-  // `leave` showed him; the visor had just hidden him.
-  const std::uint32_t model = core.mem_r32(core.mem_r32(player(core) + kObjectSkeleton)) + kSkeletonFlags;
-  core.mem_w32(model, core.mem_r32(model) | kSkeletonHidden);
   inVisor_ = true;
   core.mem_w16(kVisorYawAddress, angle(view_.yaw));
   core.mem_w16(kVisorPitchAddress,
                static_cast<std::uint16_t>(static_cast<std::int16_t>(
                    std::lround(std::clamp(view_.pitch, -kVisorPitchLimit, kVisorPitchLimit)))));
+}
+
+bool ShooterMode::lookAt(const lucent::rotation::Vector3 &point) {
+  const lucent::rotation::Vector3 &eye = camera_.eye();
+  const double x = point[0] - eye[0];
+  const double y = point[1] - eye[1];
+  const double z = point[2] - eye[2];
+  view_.yaw = std::atan2(x, z) / kRadiansPerUnit;
+  view_.pitch = std::clamp(std::atan2(-y, std::hypot(x, z)) / kRadiansPerUnit, -kPitchLimit, kPitchLimit);
+  levelling_ = false;
+  return owns_;
 }
 
 void ShooterMode::placeView(Core &core) {
@@ -227,6 +253,45 @@ void ShooterMode::placeView(Core &core) {
   camera_.place(core, object, follower(core), view_, aiming_);
   core.mem_w16(kCameraRigAddress + kRigYaw, angle(view_.yaw));
   aim_.look(core, object, camera_, view_);
+  nearFade_.update(core, object, camera_.eye(), camera_.pivot(), camera_.eyeHeight());
+  placeSight(core);
+}
+
+// The light from his implant ends where the crosshair is, which the tick knows only now.
+void ShooterMode::placeSight(Core &core) {
+  if (!sightDue_) {
+    return;
+  }
+  sightDue_ = false;
+  const std::uint32_t object = player(core);
+  const std::uint32_t aimPoint = core.mem_r32(object + kObjectState) + kPlayerTargeting + kTargetingAimPoint;
+  for (std::uint32_t axis = 0; axis < 3u; ++axis) {
+    core.mem_w16(aimPoint + 2u * axis,
+                 static_cast<std::uint16_t>(static_cast<std::int16_t>(std::lround(aim_.point()[axis]))));
+  }
+  const std::uint32_t current = core.mem_r32(kCurrentObjectAddress);
+  core.mem_w32(kCurrentObjectAddress, object);
+  owns_ = false; // the guest's own function runs
+  psx::cpu::callGuestNow(core, kOwner, kUpdateSightAddress);
+  owns_ = true;
+  core.mem_w32(kCurrentObjectAddress, current);
+  hideStraySpot(core, core.mem_r32(core.mem_r32(object + kObjectState) + kPlayerSightSpot));
+}
+
+// Something between his head and the crosshair's point stops the light early: seen from the shoulder its spot would lie
+// beside the crosshair.
+void ShooterMode::hideStraySpot(Core &core, std::uint32_t spot) const {
+  const std::uint32_t place = core.mem_r32(spot + kEffectMatrix) + kMatrixTranslation;
+  double off = 0.0;
+  double away = 0.0;
+  for (std::uint32_t axis = 0; axis < 3u; ++axis) {
+    const double point = aim_.point()[axis];
+    off = std::hypot(off, static_cast<std::int32_t>(core.mem_r32(place + 4u * axis)) - point);
+    away = std::hypot(away, camera_.eye()[axis] - point);
+  }
+  if (off > kSpotNear * camera_.eyeHeight() + kSpotNearFar * away) {
+    core.mem_w32(spot + kEffectFlags, core.mem_r32(spot + kEffectFlags) | kEffectHidden);
+  }
 }
 
 void ShooterMode::easeBack(Core &core) {
@@ -243,21 +308,6 @@ void ShooterMode::easeBack(Core &core) {
             source,
             {.yaw = there.yaw + turnBetween(there.yaw, view_.yaw) * share,
              .pitch = std::lerp(there.pitch, view_.pitch, share)});
-}
-
-void ShooterMode::drawCrosshair(Core &core) const {
-  GuestCalls calls(core, 8u);
-  const std::uint32_t centre = calls.scratch();
-  core.mem_w16(centre, static_cast<std::uint16_t>(kVisorCentreX));
-  core.mem_w16(centre + 2u, static_cast<std::uint16_t>(kVisorCentreY));
-  const bool enemy = aim_.enemy() != 0u;
-  psx::cpu::callGuestNow(core,
-                         kOwner,
-                         kCrosshairDrawAddress,
-                         centre,
-                         kCrosshairSize,
-                         enemy ? kColourRed : kColourWhite,
-                         enemy || aiming_ ? kCrosshairFull : kCrosshairFaint);
 }
 
 void ShooterMode::playerMoveOverride(Core *host) {
@@ -280,7 +330,7 @@ void ShooterMode::targetingOverride(Core *host) {
   }
 }
 
-// Every shot goes along the weapon, which points at the crosshair; only a rocket still homes in, on the enemy there.
+// Every shot goes along the weapon, which points at the crosshair; only a rocket is still given the enemy there.
 void ShooterMode::targetOverride(Core *host) {
   Core &core = *host;
   const ShooterMode &mode = shooterMode(core);
@@ -320,6 +370,21 @@ void ShooterMode::fireBeamOverride(Core *host) {
   mode.beamTarget_ = 0u;
 }
 
+// The salvo steers after a locked target: here the enemy under the crosshair, or none.
+void ShooterMode::fireSalvoOverride(Core *host) {
+  Core &core = *host;
+  const ShooterMode &mode = shooterMode(core);
+  if (!mode.owns_) {
+    original(core, kWeaponFireSalvoAddress);
+    return;
+  }
+  const std::uint32_t targeting = core.mem_r32(player(core) + kObjectState) + kPlayerTargeting;
+  core.mem_w32(targeting + kTargetingInViewCount, 0u);
+  core.mem_w32(targeting + kTargetingLocked, mode.aim_.enemy());
+  original(core, kWeaponFireSalvoAddress);
+  core.mem_w32(targeting + kTargetingLocked, 0u);
+}
+
 void ShooterMode::cameraShakeOverride(Core *host) {
   Core &core = *host;
   const std::uint32_t place = viewSource(core) + kMatrixTranslation;
@@ -349,9 +414,46 @@ void ShooterMode::collectCellsOverride(Core *host) {
 
 void ShooterMode::hudDrawOverride(Core *host) {
   Core &core = *host;
+  TargetMarks::show(core, shooterMode(core).owns_);
   original(core, kHudDrawAddress);
-  if (const ShooterMode &mode = shooterMode(core); mode.owns_) {
-    mode.drawCrosshair(core);
+}
+
+// The marks at the crosshair stand for the lock-on's.
+void ShooterMode::targetingDrawOverride(Core *host) {
+  if (!shooterMode(*host).owns_) {
+    original(*host, kTargetingDrawAddress);
+  }
+}
+
+// The guest neither pushes nor climbs while a weapon is aimed, which here it always is.
+template <std::uint32_t Address> void ShooterMode::findHoldOverride(Core *host) {
+  Core &core = *host;
+  if (!shooterMode(core).owns_) {
+    original(core, Address);
+    return;
+  }
+  const std::uint32_t active = core.mem_r32(player(core) + kObjectState) + kPlayerTargeting + kTargetingActive;
+  const std::uint32_t before = core.mem_r32(active);
+  core.mem_w32(active, 0u);
+  original(core, Address);
+  core.mem_w32(active, before);
+}
+
+void ShooterMode::updateSightOverride(Core *host) {
+  if (ShooterMode &mode = shooterMode(*host); mode.owns_) {
+    mode.sightDue_ = true;
+  } else {
+    original(*host, kUpdateSightAddress);
+  }
+}
+
+void ShooterMode::selectAnimationOverride(Core *host) {
+  Core &core = *host;
+  const std::uint32_t object = core.r[kArgument0];
+  const std::uint32_t entries = core.r[kArgument1];
+  original(core, kSelectAnimationAddress);
+  if (shooterMode(core).owns_ && object == player(core)) {
+    ShooterAim::raiseWeapon(core, object, entries, core.r[kResult]);
   }
 }
 

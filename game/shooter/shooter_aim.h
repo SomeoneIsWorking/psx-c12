@@ -28,9 +28,15 @@ public:
   // After Weapon_Place: turns the gun of `player` to the point under the crosshair, as the visor does. A blade stays
   // with the hand that swings it.
   void turnWeapon(Core &core, std::uint32_t player) const;
+  // After Player_SelectAnimation: a gun fired on the run is held up as it is by a standing man.
+  static void raiseWeapon(Core &core, std::uint32_t player, std::uint32_t entries, std::uint32_t count);
 
   [[nodiscard]] const lucent::rotation::Vector3 &point() const {
     return point_;
+  }
+  // How far along the crosshair's ray, from the eye, it leaves Vaughan behind.
+  [[nodiscard]] double start() const {
+    return start_;
   }
   // The enemy under the crosshair, or 0.
   [[nodiscard]] std::uint32_t enemy() const {
@@ -42,6 +48,7 @@ private:
   lucent::rotation::Vector3 point_{};
   double reach_ = 0.0; // from the eye to the point, but never nearer than a body turns to calmly
   double height_ = 0.0;
+  double start_ = 0.0;
   std::uint32_t enemy_ = 0;
 };
 

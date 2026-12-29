@@ -22,8 +22,6 @@ public:
   void place(Core &core, std::uint32_t player, std::uint32_t controller, const ViewAngles &view, bool aiming);
   // A camera shake the guest added to the source this tick, which `place` puts back.
   void shake(const lucent::rotation::Vector3 &offset);
-  // Shows Vaughan and his weapon again when the camera had come too near to show them.
-  void show(Core &core, std::uint32_t player);
 
   // Where the view turns about: his head.
   [[nodiscard]] const lucent::rotation::Vector3 &pivot() const {
@@ -44,7 +42,6 @@ private:
   void followHead(Core &core, std::uint32_t player);
   [[nodiscard]] lucent::rotation::Vector3
   standOff(Core &core, std::uint32_t player, const lucent::rotation::Matrix3 &axes);
-  void setHidden(Core &core, std::uint32_t player, bool hidden);
 
   lucent::rotation::Vector3 pivot_{};
   lucent::rotation::Vector3 eye_{};
@@ -55,7 +52,6 @@ private:
   double distance_ = 0.0;
   int arrival_ = 0; // ticks left of the way from the guest's camera
   bool placed_ = false;
-  bool hidden_ = false;
 };
 
 } // namespace c12

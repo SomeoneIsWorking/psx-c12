@@ -9,6 +9,7 @@
 
 #include "camera/view_matrix.h"
 #include "shooter/look_input.h"
+#include "shooter/near_fade.h"
 #include "shooter/shooter_aim.h"
 #include "shooter/shooter_walk.h"
 #include "shooter/shoulder_camera.h"
@@ -38,6 +39,18 @@ public:
 
   // Where the view turns about while the mode has it.
   [[nodiscard]] std::optional<lucent::rotation::Vector3> pivot() const;
+  // How far before the camera the crosshair's ray is past him.
+  [[nodiscard]] double targetsFrom() const {
+    return aim_.start();
+  }
+  // For the debug menu: turns the view so the crosshair lies on `point` as seen from where the camera is now.
+  bool lookAt(const lucent::rotation::Vector3 &point);
+  [[nodiscard]] std::uint32_t enemy() const {
+    return owns_ ? aim_.enemy() : 0u;
+  }
+  [[nodiscard]] const NearFade &nearFade() const {
+    return nearFade_;
+  }
 
 private:
   static void playerMoveOverride(Core *core);
@@ -45,9 +58,14 @@ private:
   static void targetOverride(Core *core);
   static void weaponPlaceOverride(Core *core);
   static void fireBeamOverride(Core *core);
+  static void fireSalvoOverride(Core *core);
   static void cameraShakeOverride(Core *core);
   static void collectCellsOverride(Core *core);
   static void hudDrawOverride(Core *core);
+  static void targetingDrawOverride(Core *core);
+  template <std::uint32_t Address> static void findHoldOverride(Core *core);
+  static void updateSightOverride(Core *core);
+  static void selectAnimationOverride(Core *core);
 
   // Vaughan is on his feet, in play and without the visor.
   static bool playable(Core &core);
@@ -59,9 +77,12 @@ private:
   // Once the objects have moved: places the camera, or eases it back to the guest's.
   void placeView(Core &core);
   void easeBack(Core &core);
-  void drawCrosshair(Core &core) const;
+  static void steerPush(Core &core);
+  void placeSight(Core &core);
+  void hideStraySpot(Core &core, std::uint32_t spot) const;
 
   ShoulderCamera camera_;
+  NearFade nearFade_;
   ShooterAim aim_;
   ShooterWalk walk_;
   LookInput look_;
@@ -73,6 +94,7 @@ private:
   bool owns_ = false;
   bool aiming_ = false;
   bool levelling_ = false; // the view tilts to where it starts, until the player tilts it
+  bool sightDue_ = false;  // his implant's light waits for the crosshair's point
   bool inVisor_ = false;   // the visor took over from the mode
 };
 

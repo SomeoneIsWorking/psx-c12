@@ -7,6 +7,7 @@
 #include "shooter/shoulder_camera.h"
 
 #include <algorithm>
+#include <array>
 #include <cmath>
 #include <limits>
 #include <optional>
@@ -65,6 +66,20 @@ Vector3 centreOf(Core &core, std::uint32_t object) {
           static_cast<double>(core.mem_r16s(object + kObjectCentre + 4u))};
 }
 
+// The weapon in hand is a gun, not the blade.
+bool holdsGun(Core &core) {
+  const std::uint32_t kind = core.mem_r32(kCurrentWeaponAddress);
+  return kind != kWeaponBlade && kind < kWeapons;
+}
+
+// He runs without firing: a running arm carries the gun, and it comes up to fire.
+bool carriesGun(Core &core, std::uint32_t player) {
+  const std::uint32_t trigger = core.mem_r32(core.mem_r32(kControlTableAddress) + kControlFireAction);
+  const std::uint32_t actor = core.mem_r32(player + kObjectActor);
+  return (core.mem_r32(actor + kActorActions) & kActionRun) != 0u && core.mem_r16(actor + kActorAimTicks) == 0u &&
+         (core.mem_r16(trigger + kButtonFlags) & kButtonDown) == 0u;
+}
+
 void writeHalves(Core &core, std::uint32_t address, const Vector3 &point) {
   for (std::uint32_t axis = 0; axis < point.size(); ++axis) {
     const double whole = std::clamp(std::round(point[axis]), -32768.0, 32767.0);
@@ -83,6 +98,7 @@ void ShooterAim::look(Core &core, std::uint32_t player, const ShoulderCamera &ca
   eye_ = camera.eye();
   height_ = camera.eyeHeight();
   const double level = std::max(dot(minus(camera.pivot(), eye_), forward), 0.0) + kPastHim * height_;
+  start_ = level;
   const Vector3 from = along(eye_, forward, level);
   double length = within(from, forward);
   enemy_ = 0;
@@ -92,6 +108,10 @@ void ShooterAim::look(Core &core, std::uint32_t player, const ShoulderCamera &ca
   if (const auto thing = traceObjects(core, from, along(from, forward, length), player)) {
     length = std::clamp(dot(minus(thing->point, from), forward), 1.0, length);
     enemy_ = isEnemy(core, thing->object) ? thing->object : 0u;
+  }
+  // A wall beside him may be in front of the ray's start: what lies behind it is not in view.
+  if (enemy_ != 0u && traceWorld(core, eye_, from, 0u, kShotRequires, false, player)) {
+    enemy_ = 0u;
   }
   point_ = along(from, forward, length);
   reach_ = level + std::max(length, kTorsoReach * height_);
@@ -131,17 +151,28 @@ void ShooterAim::release(Core &core, std::uint32_t player) {
   }
 }
 
-void ShooterAim::turnWeapon(Core &core, std::uint32_t player) const {
-  const std::uint32_t weapon = core.mem_r32(player + kObjectHeld);
-  const std::uint32_t kind = core.mem_r32(kCurrentWeaponAddress);
-  if (weapon == 0u || kind == kWeaponBlade || kind >= kWeapons || height_ == 0.0) {
+void ShooterAim::raiseWeapon(Core &core, std::uint32_t player, std::uint32_t entries, std::uint32_t count) {
+  if (!holdsGun(core) || carriesGun(core, player)) {
     return;
   }
-  // A running arm carries it; it comes up to fire.
-  const std::uint32_t trigger = core.mem_r32(core.mem_r32(kControlTableAddress) + kControlFireAction);
-  const std::uint32_t actor = core.mem_r32(player + kObjectActor);
-  if ((core.mem_r32(actor + kActorActions) & kActionRun) != 0u && core.mem_r16(actor + kActorAimTicks) == 0u &&
-      (core.mem_r16(trigger + kButtonFlags) & kButtonDown) == 0u) {
+  constexpr std::array<std::array<std::uint16_t, 2>, 4> kRaised{{{kGunLowTargeting, kGunRaisedTargeting},
+                                                                 {kGunLow, kGunRaised},
+                                                                 {kGunFiresLow, kGunFires},
+                                                                 {kGunFiresSecondLow, kGunFiresSecond}}};
+  for (std::uint32_t entry = entries; entry != entries + count * kAnimationEntryBytes; entry += kAnimationEntryBytes) {
+    for (const auto &[low, raised] : kRaised) {
+      if (core.mem_r16(entry) == low) {
+        core.mem_w16(entry, raised);
+        core.mem_w32(entry + kAnimationSpeed, 0u); // its own pace, not the legs'
+        break;
+      }
+    }
+  }
+}
+
+void ShooterAim::turnWeapon(Core &core, std::uint32_t player) const {
+  const std::uint32_t weapon = core.mem_r32(player + kObjectHeld);
+  if (weapon == 0u || !holdsGun(core) || height_ == 0.0 || carriesGun(core, player)) {
     return;
   }
   const std::uint32_t matrix = weapon + kObjectTransform;

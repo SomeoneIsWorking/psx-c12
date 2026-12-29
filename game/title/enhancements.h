@@ -14,12 +14,15 @@ psx::config::Var<bool> &widescreenCvar(); // PSXPORT_C12_WIDESCREEN
 // PSXPORT_C12_AUTOSAVE: the chapter save prompt saves into the autosave copies without asking; off in a comparison run.
 bool autosaveOn();
 
-// PSXPORT_C12_RIGHT_STICK_CAMERA, 1 when the pad is an analog DualShock whose right stick orbits the follow camera; 0 in a
-// comparison run.
+// PSXPORT_C12_RIGHT_STICK_CAMERA, 1 when the pad is an analog DualShock whose right stick orbits the follow camera; 0
+// in a comparison run.
 bool rightStickCameraOn();
 
 // PSXPORT_C12_SHOOTER_MODE, the camera and controls of a third-person shooter (game/shooter); off in a comparison run.
 bool shooterModeOn();
+
+// PSXPORT_C12_CLEAR_VISOR, the visor without its frame, tint and scan lines (plan 0033); off in a comparison run.
+bool clearVisorOn();
 
 // PSXPORT_C12_VIEW_DISTANCE as the increase it stands for; the retail distance in a comparison run.
 psx::game::DrawDistance currentDrawDistance();

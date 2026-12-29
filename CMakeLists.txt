@@ -38,6 +38,7 @@ if(C12_BUILD_RUNTIME)
     game/collision/floor_probe.cpp
     game/debug/debug_menu.cpp
     game/debug/mission_warp.cpp
+    game/debug/scene_verbs.cpp
     game/camera/steady_place.cpp
     game/camera/stick_camera.cpp
     game/camera/view_matrix.cpp
@@ -77,10 +78,12 @@ if(C12_BUILD_RUNTIME)
     game/save/stage_autosave.cpp
     game/shooter/guest_trace.cpp
     game/shooter/look_input.cpp
+    game/shooter/near_fade.cpp
     game/shooter/shooter_aim.cpp
     game/shooter/shooter_mode.cpp
     game/shooter/shooter_walk.cpp
     game/shooter/shoulder_camera.cpp
+    game/shooter/target_marks.cpp
     game/shooter/visor_key.cpp
     game/title/enhancements.cpp
     game/title/game_options.cpp

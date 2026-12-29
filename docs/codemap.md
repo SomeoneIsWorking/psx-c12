@@ -28,8 +28,10 @@ Frame loop: owned. Each step begins the logic frame, resumes the guest's update 
 | `VisorAim` | `game/camera/visor_aim.*` | `VisorAim_Update` (`0x800364A8`) while the visor is worn: the view turns by the mouse, by the stick's deflection, or by a held d-pad direction that gathers speed; otherwise the guest's own under `RetailDepthRange` |
 | `CinemaSkip` | `game/cinema/cinema_skip.*` | After `Pad_Scan` (`0x80043DEC`, wrapped by `runtime/pad_scan.*`): Start bound to the cinema skip action while a cinema runs, so `Cinema_Update` takes its own skip on Start |
 | `ShooterMode` | `game/shooter/shooter_mode.*` | The third-person shooter mode (plan 0009): who has the camera and controls each tick, the hand-overs, and every guest function it stands in for |
-| `ShoulderCamera` | `game/shooter/shoulder_camera.*` | Its camera: framing, walls, hiding Vaughan when it is too near; written after the objects have moved, before `View_CollectCells` |
+| `ShoulderCamera` | `game/shooter/shoulder_camera.*` | Its camera: framing and walls; written after the objects have moved, before `View_CollectCells` |
 | `ShooterAim` | `game/shooter/shooter_aim.*` | What the crosshair meets (`guest_trace.*`, the game's own shot rays), the `Targeting` record from it, and the weapon turned to it |
+| `TargetMarks` | `game/shooter/target_marks.*` | The visor's cross, target marks and readout over the shoulder (plan 0034): the game's HUD element 15, looking from past Vaughan |
+| `NearFade` | `game/shooter/near_fade.*` | Characters the camera comes too near to thin out (psxport `DepthTest::fadeModel`; `world_depth.*` names the model) |
 | `ShooterWalk` | `game/shooter/shooter_walk.*` | Movement relative to the view, through the guest's lock-on strafe |
 | `LookInput`, `VisorKey` | `game/shooter/look_input.*`, `visor_key.*` | Stick and mouse as one look (gyro goes there); the visor's own button while R2 aims |
 | - | `game/camera/view_matrix.*`, `steady_place.*` | Yaw and pitch as a guest camera MATRIX and back; a camera's place in whole units that keeps its look-at still |
@@ -46,7 +48,7 @@ Frame loop: owned. Each step begins the logic frame, resumes the guest's update 
 | `FogTables` | `game/render/fog_table.*` | The fade tables, stretched by the draw distance scale |
 | `FarPackets` | `game/render/far_packets.*` | Terrain packets past the packet pool's room, kept on the host by table entry until the long table is spliced (issue 0028) |
 | `installCameraDepthOverrides`, `spliceLongTable`, `orderingTableRoot` | `game/render/camera_depth.*` | The main camera's longer ordering table at its own shift in the title data window (binders, `Gfx_SwapAndSubmit`, `Camera_ClearTables`, `Effect_Draw`) and its GTE depth cue, grown with the draw distance, so models and effects reach the stretched far and sort as retail does; `RetailDepthRange` for game logic that reads the range; `LongTableContinuity` rebuilds the table after a state load |
-| `VisorFrame` | `game/render/visor_frame.*` | `Visor_Draw` (`0x80090214`): the visor's rounded frame lines moved to the drawn picture's edges, again for each in-between |
+| `VisorFrame` | `game/render/visor_frame.*` | `Visor_Draw` (`0x80090214`): the visor's rounded frame lines, and a mounted gun's (`MountedGun_DrawFrame`, `0x8008FAD4`), moved to the drawn picture's edges, again for each in-between; draws no visor frame with the clear visor on |
 | `installHudAnchor` | `game/render/hud_anchor.*` | The HUD elements at the sides of the 512-column picture (`Hud_Draw*`, `Visor_DrawTargetPanel`) moved to the drawn picture's edges |
 | `PromptIcons` | `game/render/prompt_icons.*` | The pad buttons in the game's texts and prompts, drawn as the key or button the player has set |
 | `DrawReplay` | `game/replay/draw_replay.*` | The 60 fps in-betweens: samples at `Game_Draw` (`0x80038440`) and replays it per in-between, without the sound pitch objects set while drawn |

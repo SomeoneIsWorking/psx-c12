@@ -57,6 +57,7 @@ inline constexpr psx::gpu::GuestPacketPoolWindows kPacketPoolWindows{
 // kFrameLoopVSyncReturn.
 inline constexpr std::uint32_t kSceneStateAddress = exe::g_SceneState;
 inline constexpr std::uint32_t kSceneStateRunning = 3u;
+inline constexpr std::uint32_t kSceneStateLoads = 2u;
 inline constexpr std::uint32_t kLeaveRequestAddress = exe::g_LeaveRequest;
 inline constexpr std::uint32_t kLeaveNextMission = 5u;
 inline constexpr std::uint32_t kMissionIndexAddress = exe::g_MissionIndex;
@@ -201,7 +202,9 @@ inline constexpr std::uint32_t kCameraListAddress = exe::g_CameraList;
 // the drawing camera (kDrawCameraAddress).
 inline constexpr std::uint32_t kEffectDrawAddress = exe::Effect_Draw;
 inline constexpr std::uint32_t kEffectFlags = exe::Effect_flags;
+inline constexpr std::uint32_t kEffectHidden = 0x1u;
 inline constexpr std::uint32_t kEffectRangeSized = 0x20u;
+inline constexpr std::uint32_t kEffectMatrix = exe::Effect_matrix; // pointer
 // Its source transform: a MATRIX of the camera's world rotation and position, which Camera_BuildMatrices makes the
 // view.
 inline constexpr std::uint32_t kCameraSourceTransform = exe::Camera_source;
@@ -229,11 +232,15 @@ inline constexpr std::uint32_t kFrameCountAddress = exe::g_FrameCount; // gp+0xC
 inline constexpr std::uint32_t kPacketEndAddress = scratchpad::g_PacketEnd;
 // ScreenEffect_Draw runs the active screen effect once a gameplay frame, before Game_Draw. Visor_Draw (effect 2) builds
 // the visor's rounded frame first when it fits: a LINE_G2 from x 0 and one from x 512 on each of 176 rows, end to end
-// from the cursor.
+// from the cursor. A mounted gun's (effect 1) has 192 such rows, and 23 of them two more lines from the middle.
 inline constexpr std::uint32_t kScreenEffectDrawAddress = exe::ScreenEffect_Draw;
 inline constexpr std::uint32_t kVisorDrawAddress = exe::Visor_Draw;
-inline constexpr std::uint32_t kVisorFrameRows = 0xB0u;
-inline constexpr std::uint32_t kVisorFrameLineBytes = 0x14u;
+inline constexpr std::uint32_t kVisorFrameLines = 2u * 176u;
+inline constexpr std::uint32_t kGunFrameDrawAddress = exe::MountedGun_DrawFrame;
+inline constexpr std::uint32_t kGunFrameLines = 2u * (192u + 23u);
+inline constexpr std::uint32_t kFrameLineBytes = 0x14u;
+inline constexpr std::uint32_t kFrameLineX = 0x8u; // its first end
+inline constexpr std::uint16_t kFrameRightX = 512u;
 // The HUD's side elements (c12-decomp docs/re-frontier.md present.hud): each draws one element into the first slots of
 // the HUD camera's table (gp+0xA08) or the main camera's. The visor's target panel puts its text in a camera of its own
 // (gp+0xA04), whose drawing area is the panel's inside.
@@ -245,6 +252,18 @@ inline constexpr std::uint32_t kHudDrawWeaponAddress = exe::Hud_DrawWeapon;
 inline constexpr std::uint32_t kHudDrawTimerAddress = exe::Hud_DrawTimer;
 inline constexpr std::uint32_t kHudDrawLogoAddress = exe::Hud_DrawLogo;
 inline constexpr std::uint32_t kVisorDrawTargetPanelAddress = exe::Visor_DrawTargetPanel;
+// The visor's marks are HUD element 15, which only the visor and a mounted gun open; its target is an object or 0, and
+// its panel's height (u16) goes down to 0 without one.
+inline constexpr std::uint32_t kVisorDrawTargetsAddress = exe::Visor_DrawTargets;
+inline constexpr std::uint32_t kVisorDrawWarningsAddress = exe::Visor_DrawWarnings;
+inline constexpr std::uint32_t kVisorTargetAddress = exe::g_VisorTarget;
+inline constexpr std::uint32_t kVisorPanelHeightAddress = exe::g_VisorPanelHeight;
+inline constexpr std::uint32_t kVisorTargetsElement = 15u;
+inline constexpr std::uint32_t kVisorTargetsFlagsAddress =
+    exe::g_HudElements + kVisorTargetsElement * exe::HudElement_size + exe::HudElement_flags;
+inline constexpr std::uint32_t kHudElementActive = 0x1u;
+inline constexpr std::uint32_t kHudElementOpenAddress = exe::HudElement_Open;   // (element)
+inline constexpr std::uint32_t kHudElementCloseAddress = exe::HudElement_Close; // (element)
 inline constexpr std::uint32_t kHudCameraPointerAddress = exe::g_HudCamera;
 inline constexpr std::uint32_t kHudTextCameraPointerAddress = exe::g_HudTextCamera;
 // The object list: a head word, records linked by +4 up to the sentinel, each with its class (draw method at
@@ -419,6 +438,7 @@ inline constexpr std::uint32_t kSaveStateMissionStart = 0x80000000u;
 inline constexpr std::uint32_t kSceneStateLoadedGame = 7u;
 inline constexpr std::uint32_t kLeaveLoadedGame = 6u;
 inline constexpr std::uint32_t kFrontEndStateLoadGame = 5u;
+inline constexpr std::uint32_t kFrontEndStateTitle = 2u;
 inline constexpr std::uint32_t kFrontEndStateMenu = 3u;
 // The front end's main menu (module + 0x3104): the cursor, ten items {text, next state, enabled} of 12 bytes from +4,
 // the item count at +0x7C. Retail holds LOAD GAME, NEW GAME, OPTIONS with the cursor on NEW GAME. Item text is an
@@ -528,10 +548,43 @@ inline constexpr std::uint32_t kMatrixTranslation = exe::Matrix_translation;
 inline constexpr std::uint32_t kWeaponNextAddress = exe::Weapon_Next;
 inline constexpr std::uint32_t kWeaponSelectAddress = exe::Weapon_Select;
 inline constexpr std::uint32_t kWeaponGiveAddress = exe::Weapon_Give;
+inline constexpr std::uint32_t kWeaponRecordsAddress = exe::g_WeaponRecords;
+inline constexpr std::uint32_t kWeaponRecordBytes = 0x34u;
+inline constexpr std::uint32_t kWeaponRecordItem = exe::WeaponRecord_item;
+inline constexpr std::uint32_t kInventoryItemsAddress = exe::g_InventoryItems;
+inline constexpr std::uint32_t kInventoryItemBytes = 4u;
+inline constexpr std::uint32_t kInventoryItemCharge = exe::InventoryItem_charge;
+inline constexpr std::uint16_t kSecondAttackCharged = 0x1000u;
 inline constexpr std::uint32_t kPlayerDieAddress = exe::Player_Die;
 inline constexpr std::uint32_t kCurrentWeaponAddress = exe::g_CurrentWeapon;
 inline constexpr std::uint32_t kWeaponsHeldAddress = exe::g_WeaponsHeld;
 inline constexpr std::uint32_t kWeapons = 6u; // the ids above are a fixed gun's
+
+// For the debug menu: a load page waits for a press while its flags (u16) have the bit, once its text is written out; a
+// cinema can be skipped from its 30th tick unless its flags have the bit, and ends by itself once they have the skipped
+// ones; and Vaughan's body keeps his place in 4096ths and in s16 beside the object's.
+inline constexpr std::uint32_t kLoadPageShownAddress = exe::g_LoadPageShown;
+inline constexpr std::uint32_t kLoadPageFlagsAddress = exe::g_LoadPageFlags;
+inline constexpr std::uint32_t kLoadPageTextAddress = exe::g_LoadPageText;
+inline constexpr std::uint16_t kLoadPageWaits = 0x4u;
+inline constexpr std::uint32_t kCinemaFlags = exe::Cinema_flags;
+inline constexpr std::uint32_t kCinemaTicks = exe::Cinema_ticks;
+inline constexpr std::uint32_t kCinemaKeepsStream = exe::Cinema_keepsStream;
+inline constexpr std::uint32_t kCinemaSkipFrom = 30u;
+inline constexpr std::uint32_t kCinemaNoSkip = 0x400000u;
+inline constexpr std::uint32_t kCinemaSkipped = 0x880000u;
+inline constexpr std::uint32_t kStreamSpeaks = 0x20u;
+inline constexpr std::uint32_t kStreamEndAddress = exe::Stream_End;
+inline constexpr std::uint32_t kRecordKind = exe::ObjectRecord_kind;
+inline constexpr std::uint16_t kKindGunSeat = 0x14u;
+inline constexpr std::uint32_t kGunSeatFlags = exe::GunSeatState_flags;
+inline constexpr std::uint32_t kGunSeatHis = 0x8u;
+inline constexpr std::uint32_t kGunSeatTakenAt = exe::GunSeatState_takenAt;
+inline constexpr std::uint16_t kKindMountedGun = 0x11u;
+inline constexpr std::uint32_t kVisorSetModeAddress = exe::Visor_SetMode; // (mode, object)
+inline constexpr std::uint32_t kVisorModeGun = 2u;
+inline constexpr std::uint32_t kBodyExact = exe::Body_exact;
+inline constexpr std::uint32_t kBodyPosition = exe::Body_position;
 
 // The third-person shooter mode (game/shooter); evidence in c12-decomp docs/player-and-weapons.md.
 // The look at the end of a tick's updates, and the shake added to the camera's source before them.
@@ -593,6 +646,7 @@ inline constexpr std::uint16_t kTargetingKept = 0x40u;
 inline constexpr std::uint32_t kTargetingMarker = exe::Targeting_marker;
 inline constexpr std::uint32_t kTargetingFound = exe::Targeting_target;
 inline constexpr std::uint32_t kTargetingLocked = exe::Targeting_locked;
+inline constexpr std::uint32_t kTargetingInViewCount = exe::Targeting_inViewCount;
 inline constexpr std::uint32_t kTargetingActive = exe::Targeting_active;
 inline constexpr std::uint32_t kTargetingHasTarget = exe::Targeting_hasTarget;
 inline constexpr std::uint32_t kTargetingMarkerTicks = exe::Targeting_markerTicks;
@@ -603,6 +657,7 @@ inline constexpr std::uint32_t kTargetingShownHealth = exe::Targeting_shownHealt
 // Shots: the weapon's matrix, the beam's and the rocket's own start, and the traces.
 inline constexpr std::uint32_t kWeaponPlaceAddress = exe::Weapon_Place;
 inline constexpr std::uint32_t kWeaponFireBeamAddress = exe::Weapon_FireBeam;
+inline constexpr std::uint32_t kWeaponFireSalvoAddress = exe::Weapon_FireSalvo;
 inline constexpr std::uint32_t kRocketTargetReturn = exe::Weapon_FireRocketTargetReturn;
 inline constexpr std::uint32_t kMatrixLookAtAddress = exe::Matrix_LookAt; // (matrix, s32 target, s32 up)
 inline constexpr std::uint32_t kWorldTraceAddress =
@@ -614,10 +669,25 @@ inline constexpr std::uint32_t kTraceHitBytes = exe::TraceHit_size;
 inline constexpr std::uint32_t kShotRequires = 0x4000400u;
 inline constexpr std::uint32_t kShotObjectFlags = 0x548u;
 inline constexpr std::uint32_t kCameraRejects = 0x40000020u;
-// The visor's cross, in the HUD camera's table; (s16 x and y, size, colour, brightness).
 inline constexpr std::uint32_t kHudDrawAddress = exe::Hud_Draw;
-inline constexpr std::uint32_t kCrosshairDrawAddress = exe::Crosshair_Draw;
-inline constexpr std::uint32_t kColourWhite = 1u;
-inline constexpr std::uint32_t kColourRed = 5u;
+// The marks at a target of the guest's lock-on.
+inline constexpr std::uint32_t kTargetingDrawAddress = exe::Targeting_Draw;
+inline constexpr std::uint32_t kFindPushAddress = exe::Player_FindPush;
+inline constexpr std::uint32_t kFindClimbAddress = exe::Player_FindClimb;
+inline constexpr std::uint32_t kUpdateSightAddress = exe::Player_UpdateSight;
+inline constexpr std::uint32_t kPlayerSightSpot = exe::PlayerState_sightSpot; // Effect pointer
+// Player_SelectAnimation(player, entries): the count, each entry led by its id (u16) and with its speed at +4. What the
+// arms do with a gun while he runs, and the same standing.
+inline constexpr std::uint32_t kSelectAnimationAddress = exe::Player_SelectAnimation;
+inline constexpr std::uint32_t kAnimationEntryBytes = 0x10u;
+inline constexpr std::uint32_t kAnimationSpeed = 0x4u;
+inline constexpr std::uint16_t kGunLowTargeting = 0x37u;
+inline constexpr std::uint16_t kGunRaisedTargeting = 0x38u;
+inline constexpr std::uint16_t kGunLow = 0x3Cu;
+inline constexpr std::uint16_t kGunRaised = 0x3Du;
+inline constexpr std::uint16_t kGunFiresLow = 0x45u;
+inline constexpr std::uint16_t kGunFires = 0x46u;
+inline constexpr std::uint16_t kGunFiresSecondLow = 0x4Du;
+inline constexpr std::uint16_t kGunFiresSecond = 0x4Eu;
 
 } // namespace c12

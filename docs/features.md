@@ -86,8 +86,8 @@ Title hops only. Each row is where C-12 joins a psxport feature hop (`psxport F-
 | 2 | `game/runtime/pad_scan.cpp` → `ShooterMode::afterScan` — once a tick after `Pad_Scan`: `VisorKey` splits R2 into aim and visor, the mode takes or leaves the controls, `LookInput` turns the view and `g_MoveYaw` follows it |
 | 3 | `game/camera/stick_camera.cpp` → `ShooterMode::leadCamera` — where the zone leaves the angles to the stick, the guest's camera gets the mode's and hands over without a cut; where a zone fixes them, the mode cuts in and out |
 | 4 | `ShooterMode::targetingOverride` (`Targeting_Update`) → `ShooterAim::target`; `playerMoveOverride` (`Player_Move`) → `ShooterWalk::move`; `weaponPlaceOverride`, `fireBeamOverride`, `targetOverride` send the shots to the crosshair |
-| 5 | `ShooterMode::collectCellsOverride` (`View_CollectCells`, after the objects moved) → `ShoulderCamera::place`, then `ShooterAim::look` for the next tick |
-| 6 | `ShooterMode::hudDrawOverride` (`Hud_Draw`) — the crosshair; `CameraMotion` turns the in-betweens about `ShooterMode::pivot` |
+| 5 | `ShooterMode::collectCellsOverride` (`View_CollectCells`, after the objects moved) → `ShoulderCamera::place`, then `ShooterAim::look` for the next tick, `NearFade::update`, and the light of Vaughan's implant (`Player_UpdateSight`) with the new point |
+| 6 | `ShooterMode::hudDrawOverride` (`Hud_Draw`) → `TargetMarks` — the crosshair, target marks and readout; `CameraMotion` turns the in-betweens about `ShooterMode::pivot` |
 
 ## F-SAVE
 

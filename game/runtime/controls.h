@@ -21,6 +21,7 @@ inline constexpr const char *kPreviousWeaponAction = "previous_weapon";
 inline constexpr const char *kVisorAction = "visor";
 
 inline constexpr const char *kNextWeaponAction = "next_weapon";
+inline constexpr const char *kLockOnAction = "lock_on";
 
 psx::input::KeyLayout keyLayout();
 psx::input::TouchLayout touchLayout();

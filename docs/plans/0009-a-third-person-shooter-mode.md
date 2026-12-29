@@ -58,7 +58,8 @@ c12-decomp `docs/player-and-weapons.md` has the evidence.
 - The lock-on strafe (`Player_Move` with its second argument) turns the torso all the way to an aim point while the legs go the way
   he moves, or backwards. There is no side step animation. The mode moves him through it and sets the pace itself.
 - Shots go along the weapon object's matrix. The visor already turns that to the point under its crosshair; the mode does the same.
-  Only a rocket still homes in, on the enemy under the crosshair. Weapon 1 is a blade: it stays in the hand that swings it.
+  Rockets fly straight in the game; the five of weapon 3's second attack steer after the enemy that was under the crosshair at
+  their launch. A second attack works once its weapon is charged. Weapon 1 is a blade: it stays in the hand that swings it.
 - Many play areas fix the angles of the follow camera, so "the stick may turn it" is no test for who has the camera. The mode has
   it wherever the game's camera follows Vaughan and he is on his feet.
 
@@ -79,10 +80,12 @@ c12-decomp `docs/player-and-weapons.md` has the evidence.
 4. The aim button, the trigger layout, mouse and keyboard.
 5. The handovers to the visor, turrets, climbing and cinemas; then a played mission.
 
-Steps 1 to 4 are in, and of step 5 the visor, dying, and the setting turned on and off in play (2026-12-29). Still to be seen in
-play: climbing, crates, mounted guns, cinemas in the middle of a mission, and a whole mission.
+All five steps are in (2026-12-29). Seen in play: the visor, dying, the setting turned on and off, a ladder climbed to its top and left, a crate
+held, a mounted gun taken and left, a scene in the middle of a mission, enemies killed with the crosshair, and the first streets of mission 1.
+Vaughan and whoever stands within about their own height of the camera fade out; a big enemy a little farther off still covers a side.
+Still to be seen: a whole mission.
 
 It is one row on the Gameplay page, off by default; off is the present game. Damage, enemies and level data are unchanged. Aiming by
 hand changes the difficulty, so a light aim assist on the pad is judged at step 3.
 
-Open: whether the lock-on should stay as an option within the mode.
+Decided 2026-12-29: Lock On is not offered while the mode is on.

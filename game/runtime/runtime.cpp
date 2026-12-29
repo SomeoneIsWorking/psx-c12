@@ -19,6 +19,7 @@
 #include "runtime/controls.h"
 #include "runtime/pad_scan.h"
 #include "runtime/session.h"
+#include "shooter/target_marks.h"
 #include "save/save_list.h"
 #include "save/stage_autosave.h"
 #include "title/enhancements.h"
@@ -66,6 +67,7 @@ void Runtime::registerOverrides(Game &game) {
   installHudAnchor(game);
   installPadScan(game);
   ShooterMode::registerOverrides(game);
+  TargetMarks::registerOverrides(game);
   StickCamera::registerOverrides(game);
   VisorAim::registerOverrides(game);
   DrawReplay::registerOverrides(game);

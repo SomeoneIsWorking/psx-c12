@@ -26,8 +26,7 @@ constexpr Framing kFree{.side = 0.42, .rise = 0.06, .back = 1.5};
 constexpr Framing kAiming{.side = 0.36, .rise = 0.02, .back = 0.85};
 constexpr double kCrouched = 0.5;
 constexpr double kWallMargin = 0.1;
-constexpr double kHideWithin = 0.5;
-constexpr double kShowBeyond = 0.6;
+constexpr double kSideMargin = 0.2; // a wall nearer beside the eye fills that side of the picture
 
 constexpr double kAimEase = 0.35;
 constexpr double kHeadEase = 0.45;
@@ -68,9 +67,7 @@ void ShoulderCamera::arrive(bool eased) {
 }
 
 void ShoulderCamera::forget() {
-  const bool hidden = hidden_;
   *this = {};
-  hidden_ = hidden;
 }
 
 void ShoulderCamera::shake(const Vector3 &offset) {
@@ -99,14 +96,15 @@ Vector3 ShoulderCamera::standOff(Core &core, std::uint32_t player, const Matrix3
     return std::lerp(kFree.*part, kAiming.*part, aimShare_) * eyeHeight_;
   };
   const Vector3 head = along(pivot_, {0.0, -1.0, 0.0}, framed(&Framing::rise));
-  const double side = clearance(core, player, head, right, framed(&Framing::side), margin);
+  const double beside = kSideMargin * eyeHeight_;
+  const double side = clearance(core, player, head, right, framed(&Framing::side), beside);
   side_ = placed_ ? toward(side_, side) : side;
   const Vector3 shoulder = along(head, right, side_);
   // The eye and the corners of what is right before it.
   double free = framed(&Framing::back);
   for (const double across : {-1.0, 1.0}) {
     for (const double over : {-1.0, 1.0}) {
-      const Vector3 corner = along(along(shoulder, right, across * margin * 0.8), down, over * margin * 0.6);
+      const Vector3 corner = along(along(shoulder, right, across * beside * 0.8), down, over * margin * 0.6);
       free = std::min(free, clearance(core, player, corner, back, free, margin));
     }
   }
@@ -135,7 +133,6 @@ void ShoulderCamera::place(
       exact[axis] = std::lerp(exact[axis], core.mem_r16s(controller + kCameraControllerPosition + 2u * axis), share);
     }
   }
-  setHidden(core, player, distanceBetween(exact, pivot_) < (hidden_ ? kShowBeyond : kHideWithin) * eyeHeight_);
   eye_ = steadiestPlace(axes, pivot_, exact);
   const std::uint32_t source = core.mem_r32(core.mem_r32(kCameraPointerAddress) + kCameraSourceTransform);
   writeView(core, source, view);
@@ -144,24 +141,6 @@ void ShoulderCamera::place(
     core.mem_w32(source + kMatrixTranslation + 4u * axis, static_cast<std::uint32_t>(whole));
   }
   shake_ = {};
-}
-
-void ShoulderCamera::setHidden(Core &core, std::uint32_t player, bool hidden) {
-  if (hidden == hidden_) {
-    return;
-  }
-  hidden_ = hidden;
-  for (const std::uint32_t object : {player, core.mem_r32(player + kObjectHeld)}) {
-    const std::uint32_t slot = object != 0u ? core.mem_r32(object + kObjectSkeleton) : 0u;
-    if (slot != 0u) {
-      const std::uint32_t flags = core.mem_r32(slot) + kSkeletonFlags;
-      core.mem_w32(flags, hidden ? core.mem_r32(flags) | kSkeletonHidden : core.mem_r32(flags) & ~kSkeletonHidden);
-    }
-  }
-}
-
-void ShoulderCamera::show(Core &core, std::uint32_t player) {
-  setHidden(core, player, false);
 }
 
 } // namespace c12

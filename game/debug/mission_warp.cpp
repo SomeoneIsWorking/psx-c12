@@ -9,6 +9,18 @@
 namespace c12 {
 
 bool MissionWarp::legal(Core &core) {
+  if (core.mem_r32(kSceneStateAddress) != kSceneStateFrontEnd) {
+    return inPlay(core);
+  }
+  const std::uint32_t module = core.mem_r32(kModuleSlotAddress);
+  if (core.mem_r32(kLeaveRequestAddress) != 0u || module == 0u) {
+    return false;
+  }
+  const std::uint32_t state = core.mem_r32(module + kFrontEndState);
+  return state == kFrontEndStateTitle || state == kFrontEndStateMenu;
+}
+
+bool MissionWarp::inPlay(Core &core) {
   return core.mem_r32(kSceneStateAddress) == kSceneStateRunning && core.mem_r32(kGameModeAddress) == 0u &&
          core.mem_r32(kLeaveRequestAddress) == 0u && core.pc == kFrameLoopVSyncReturn;
 }
@@ -46,7 +58,7 @@ std::string MissionWarp::arm(std::uint32_t mission) {
 }
 
 std::string MissionWarp::enterSection(Core &core, std::uint32_t section) {
-  if (!legal(core)) {
+  if (!inPlay(core)) {
     return "a section is entered only in play";
   }
   const std::uint32_t world = core.mem_r32(kWorldAddress);
@@ -88,6 +100,9 @@ std::optional<std::uint32_t> MissionWarp::apply(Core &core) {
   armed_.reset();
   core.mem_w32(kMissionIndexAddress, mission);
   core.mem_w32(kMissionSectionAddress, 0u);
+  if (core.mem_r32(kSceneStateAddress) == kSceneStateFrontEnd) {
+    core.mem_w32(kSceneStateAddress, kSceneStateLoads); // as NEW GAME leaves it
+  }
   core.mem_w32(kLeaveRequestAddress, kLeaveNextMission);
   lucent::info("c12-warp", "mission {} requested", mission);
   return mission;
