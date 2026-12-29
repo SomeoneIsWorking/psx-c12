@@ -101,4 +101,5 @@ if(C12_BUILD_RUNTIME)
     HEADER entry/catalog.h
     SOURCES game/entry/catalog.cpp
     LIBRARIES c12_runtime)
+  psxport_add_first_run_page(c12_port DIR assets/first_run)
 endif()

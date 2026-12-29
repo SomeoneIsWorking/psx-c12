@@ -21,6 +21,7 @@ constexpr psx::host::TitleIdentity kTitleIdentity{
     .stackOffset = identity::kStackOffset,
     .discExecutablePath = identity::kDiscExecutablePath,
     .discCrc32 = "C6EF3D1F",
+    .firstRunPage = &psx::host::productFirstRunPage,
 };
 
 } // namespace
