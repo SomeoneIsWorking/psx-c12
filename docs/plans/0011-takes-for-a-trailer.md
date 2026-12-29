@@ -38,6 +38,3 @@ The street moves in equal steps in every measured 60 fps take. He himself does n
 `camera` before 125 is left out for that.
 
 Left out: mission 15 (he is killed while he waits), mission 18 (attacked while he stands), missions 19 and 20 (they start behind a closing door).
-
-`tools/trailer.py` steered the player by scripted button presses and was removed on 2026-12-30: nothing simulates a press (psxport issue
-0326). The next takes come from the title's own demos and from commands. What follows is how the first ones were made.
