@@ -31,6 +31,10 @@ constexpr double kPadTicksToTop = 14.0;
 constexpr double kOne = 4096.0;
 // The mouse turns the view by its distance, in the same angle steps as the follow camera.
 constexpr double kMouseUnitsPerCount = 1.0;
+// The right stick on a mounted gun, pushed fully, in units a tick: across as retail's left stick; retail's 9 up and
+// down take seconds for the gun's height.
+constexpr double kGunYawTopRate = 48.0;
+constexpr double kGunPitchTopRate = 24.0;
 
 struct Deflection {
   double x = 0.0;
@@ -77,6 +81,10 @@ double padAxis(Core &core, std::uint32_t negative, std::uint32_t positive) {
 
 std::int16_t fixed(double value) {
   return static_cast<std::int16_t>(std::lround(value * kOne));
+}
+
+void runGuestUpdate(Core &core) {
+  psx::cpu::callOriginalToReturn(core, kVisorAimUpdateAddress, psx::cpu::ExecutionBudget::currentTurn(core), kOwner);
 }
 
 // The crosshair stands where retail's would for the rate: twice it off the centre.
@@ -129,9 +137,52 @@ void VisorAim::updateOverride(Core *host) {
   } else {
     // The guest takes its angles from the camera's range as a signed half word.
     const RetailDepthRange range(core);
-    psx::cpu::callOriginalToReturn(core, kVisorAimUpdateAddress, psx::cpu::ExecutionBudget::currentTurn(core), kOwner);
+    if (core.mem_r16(kVisorModeAddress) == kVisorModeGun) {
+      visorAim(core).updateGun(core);
+    } else {
+      runGuestUpdate(core);
+    }
   }
   core.r[31] = link;
+}
+
+void VisorAim::updateGun(Core &core) {
+  const std::uint32_t gun = core.mem_r32(core.mem_r32(kVisorPlayerAddress) + kObjectState);
+  const psx::input::CameraLook stick = core.game->pad.cameraStick();
+  const psx::input::MouseMotion mouse = core.game->pad.mouseLook();
+  const std::uint16_t zoom = core.mem_r16(gun + kGunZoom);
+  // Squared for fine aiming, and slower the closer the gun looks.
+  const double push = std::hypot(stick.x, stick.y) * zoom / kGunNoZoom;
+  // Turns one angle and returns what the guest will find there.
+  const auto turned = [&core](Axis &axis, std::uint32_t word, double by, std::uint32_t least, std::uint32_t most) {
+    const std::int32_t before = core.mem_r16s(word);
+    axis.adopt(before, 0);
+    if (by != 0.0) {
+      axis.angle = std::clamp(
+          axis.angle + by, static_cast<double>(core.mem_r16s(least)), static_cast<double>(core.mem_r16s(most)));
+      core.mem_w16(word, static_cast<std::uint16_t>(axis.whole()));
+    }
+    return axis.whole() - before;
+  };
+  const std::int32_t yawBy = turned(yaw_,
+                                    kVisorYawAddress,
+                                    stick.x * push * kGunYawTopRate + mouse.x * kMouseUnitsPerCount,
+                                    gun + kGunYawLeast,
+                                    gun + kGunYawMost);
+  const std::int32_t pitchBy = turned(pitch_,
+                                      kVisorPitchAddress,
+                                      stick.y * push * kGunPitchTopRate - mouse.y * kMouseUnitsPerCount,
+                                      gun + kGunPitchLeast,
+                                      gun + kGunPitchMost);
+  const std::uint32_t motor = core.mem_r32(gun + kGunMotor);
+  const std::uint32_t motorStep = core.mem_r32(gun + kGunMotorStep);
+  runGuestUpdate(core);
+  // The guest runs the motor up only for a turn or a zoom of its own; otherwise it has just stopped it.
+  if ((yawBy != 0 || pitchBy != 0) && core.mem_r32(gun + kGunMotorStep) == 0u) {
+    const std::uint32_t step = motorStep + kGunMotorStepTurning;
+    core.mem_w32(gun + kGunMotorStep, step);
+    core.mem_w32(gun + kGunMotor, std::min(motor + step, kGunMotorMost));
+  }
 }
 
 void VisorAim::update(Core &core) {

@@ -583,6 +583,18 @@ inline constexpr std::uint32_t kGunSeatTakenAt = exe::GunSeatState_takenAt;
 inline constexpr std::uint16_t kKindMountedGun = 0x11u;
 inline constexpr std::uint32_t kVisorSetModeAddress = exe::Visor_SetMode; // (mode, object)
 inline constexpr std::uint32_t kVisorModeGun = 2u;
+// A mounted gun's limits (s16 angles), its zoom (u16, kGunNoZoom down to a third) and its motor, which speeds up while
+// the gun turns (words).
+inline constexpr std::uint32_t kGunYawLeast = exe::MountedGunState_yawLeast;
+inline constexpr std::uint32_t kGunYawMost = exe::MountedGunState_yawMost;
+inline constexpr std::uint32_t kGunPitchLeast = exe::MountedGunState_pitchLeast;
+inline constexpr std::uint32_t kGunPitchMost = exe::MountedGunState_pitchMost;
+inline constexpr std::uint32_t kGunZoom = exe::MountedGunState_zoom;
+inline constexpr double kGunNoZoom = 4096.0;
+inline constexpr std::uint32_t kGunMotor = exe::MountedGunState_motor;
+inline constexpr std::uint32_t kGunMotorMost = 0x1D00u;
+inline constexpr std::uint32_t kGunMotorStep = exe::MountedGunState_motorStep;
+inline constexpr std::uint32_t kGunMotorStepTurning = 8u;
 inline constexpr std::uint32_t kBodyExact = exe::Body_exact;
 inline constexpr std::uint32_t kBodyPosition = exe::Body_position;
 

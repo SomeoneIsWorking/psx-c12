@@ -1,10 +1,14 @@
-// visor_aim.h — the visor's aim on the left stick and the d-pad.
+// visor_aim.h — the visor's aim on the left stick, the d-pad and the mouse, and a mounted gun's on the mouse and the
+// right stick.
 //
 // VisorAim_Update turns the view by half the angle the crosshair is pushed off the centre. Retail pushes it by the
 // fourth power of a 32-step stick curve, so most of the stick's travel does nothing and the rest is near full speed,
 // in whole angle units. Here the turn follows the deflection past a small dead zone, squared, up to retail's top
 // speed, and the view keeps the fraction of a unit. A held d-pad direction gathers speed over half a second, so a tap
-// is a small turn. The exit and the mounted view stay the guest's.
+// is a small turn. The exit stays the guest's.
+//
+// On a mounted gun the guest's own update runs, with the left stick and the d-pad; the mouse and the right stick turn
+// its angles before it, within the gun's limits.
 #pragma once
 
 #include <cstdint>
@@ -33,6 +37,7 @@ private:
   static void updateOverride(Core *core);
   static bool ownsTick(Core &core);
   void update(Core &core);
+  void updateGun(Core &core);
 
   Axis yaw_;
   Axis pitch_;

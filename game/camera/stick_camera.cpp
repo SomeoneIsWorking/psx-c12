@@ -65,10 +65,10 @@ void StickCamera::manualInputOverride(Core *host) {
   if (shooterMode(core).leadCamera(core, controller)) {
     return;
   }
-  // The visor aims by the mouse while it is worn.
-  const psx::input::MouseSteps mouse = core.mem_r16(kVisorModeAddress) == kVisorModeWorn
-                                           ? psx::input::MouseSteps{}
-                                           : mouseTurn(core).take(core.game->pad.mouseLook(), kMouseStepsPerCount);
+  // The visor and a mounted gun aim by the mouse.
+  const std::uint16_t visor = core.mem_r16(kVisorModeAddress);
+  const psx::input::MouseSteps mouse =
+      visor != 0u ? psx::input::MouseSteps{} : mouseTurn(core).take(core.game->pad.mouseLook(), kMouseStepsPerCount);
   if (!rightStickCameraOn()) {
     runOriginal();
     turnByMouse(core, controller, mouse);
@@ -82,9 +82,11 @@ void StickCamera::manualInputOverride(Core *host) {
   // which looks up.
   const std::uint16_t x = core.mem_r16(kPadRightStickX);
   const std::uint16_t y = core.mem_r16(kPadRightStickY);
+  // The stick turns a mounted gun, and not the camera behind it.
   const psx::input::CameraLook look =
-      psx::input::cameraLookFrom({.x = static_cast<double>(static_cast<std::int16_t>(x)),
-                                  .y = -static_cast<double>(static_cast<std::int16_t>(y))});
+      visor == kVisorModeGun ? psx::input::CameraLook{}
+                             : psx::input::cameraLookFrom({.x = static_cast<double>(static_cast<std::int16_t>(x)),
+                                                           .y = -static_cast<double>(static_cast<std::int16_t>(y))});
   core.mem_w16(kPadRightStickX, static_cast<std::uint16_t>(static_cast<std::int16_t>(-look.x)));
   core.mem_w16(kPadRightStickY, static_cast<std::uint16_t>(static_cast<std::int16_t>(look.y)));
   runOriginal();
