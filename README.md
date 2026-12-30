@@ -11,6 +11,9 @@ Play *C-12: Final Resistance* on your PC, from your own PlayStation disc.
 - **60 fps.** The original runs at 30; the frames in between are drawn from the game's own movement.
 - **See further.** The street and its buildings are drawn twice as far away. The menu also has the original distance and four times it.
 - **Right-stick and mouse camera**, each with its own invert settings. The mouse also aims the visor, and both turn a mounted gun.
+- **Third-person shooter mode,** if you want it: the camera stands over the shoulder and shots go to the crosshair. Off until it is
+  turned on under Options.
+- **Straight textures.** Roads and walls no longer bend and swim as they do on the PlayStation.
 - **Sharper picture.** 3D is drawn at up to 8 times the original resolution.
 - **Quick save and quick load** at any moment, with F5 and F9.
 - **Autosave and Continue.** Where the original stops between chapters to ask about saving, the game saves by itself.
@@ -79,7 +82,7 @@ first and can be added under Options, Controls, Move Touch Buttons.
 
 ## Known problems
 
-In v0.3.7, the current release:
+In v0.4.0, the current release:
 
 - Nobody has confirmed a full playthrough of this version yet, so something later in the game may still break.
 - On the walkway the picture shakes by about a pixel; the original does it too.

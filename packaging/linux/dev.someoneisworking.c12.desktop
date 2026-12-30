@@ -10,3 +10,4 @@ Terminal=false
 Categories=Game;ActionGame;
 Keywords=C-12;PlayStation;Port;
 StartupNotify=true
+X-Psxport-Updates=true
