@@ -28,12 +28,12 @@ Frame loop: owned. Each step begins the logic frame, resumes the guest's update 
 | `VisorAim` | `game/camera/visor_aim.*` | `VisorAim_Update` (`0x800364A8`) while the visor is worn: the view turns by the mouse, by the stick's deflection, or by a held d-pad direction that gathers speed; on a mounted gun the mouse and the right stick turn its angles before the guest's own update; otherwise the guest's own, both under `RetailDepthRange` |
 | `CinemaSkip` | `game/cinema/cinema_skip.*` | After `Pad_Scan` (`0x80043DEC`, wrapped by `runtime/pad_scan.*`): Start bound to the cinema skip action while a cinema runs, so `Cinema_Update` takes its own skip on Start |
 | `ShooterMode` | `game/shooter/shooter_mode.*` | The third-person shooter mode (plan 0009): who has the camera and controls each tick, the hand-overs, and every guest function it stands in for |
-| `ShoulderCamera` | `game/shooter/shoulder_camera.*` | Its camera: framing and walls; written after the objects have moved, before `View_CollectCells` |
+| `ShoulderCamera` | `game/shooter/shoulder_camera.*` | Its camera on psxport's `shoulder/` (`ShoulderRig` stands it clear of walls, `ShoulderLook` is stick and mouse as one look): framing, easing and shake; written after the objects have moved, before `View_CollectCells` |
 | `ShooterAim` | `game/shooter/shooter_aim.*` | What the crosshair meets (`guest_trace.*`, the game's own shot rays), the `Targeting` record from it, and the weapon turned to it |
 | `TargetMarks` | `game/shooter/target_marks.*` | The visor's cross, target marks and readout over the shoulder (plan 0034): the game's HUD element 15, looking from past Vaughan |
 | `NearFade` | `game/shooter/near_fade.*` | Characters the camera comes too near to thin out (psxport `DepthTest::fadeModel`; `world_depth.*` names the model) |
 | `ShooterWalk` | `game/shooter/shooter_walk.*` | Movement relative to the view, through the guest's lock-on strafe |
-| `LookInput`, `VisorKey` | `game/shooter/look_input.*`, `visor_key.*` | Stick and mouse as one look (gyro goes there); the visor's own button while R2 aims |
+| `VisorKey` | `game/shooter/visor_key.*` | The visor's own button while R2 aims |
 | - | `game/camera/view_matrix.*`, `steady_place.*` | Yaw and pitch as a guest camera MATRIX and back; a camera's place in whole units that keeps its look-at still |
 | `completeCdReadySyncCommand` | `game/cd/cd_command_completion.*` | `CdReadySync` (`0x800ABD98`) and the command-status completion it owes |
 | `rebuildViewFrustumCorners` | `game/render/view_frustum.*` | `FUN_800660D8`, widened with the canvas |

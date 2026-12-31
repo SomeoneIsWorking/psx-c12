@@ -138,7 +138,7 @@ void ShooterMode::afterScan(Core &core) {
     steerPush(core);
     return;
   }
-  const ViewAngles turn = look_.turn(core, camera_.aimShare(), aim_.enemy() != 0u);
+  const ViewAngles turn = look_.turn(core, {.aiming = camera_.aimShare(), .onTarget = aim_.enemy() != 0u});
   view_.yaw = std::remainder(view_.yaw + turn.yaw, kUnitsPerTurn);
   levelling_ = levelling_ && turn.pitch == 0.0 && std::abs(view_.pitch - kPitchAtStart) > 1.0;
   const double level = levelling_ ? (kPitchAtStart - view_.pitch) * kLevelling : 0.0;

@@ -2,7 +2,6 @@
 
 #include "core.h"
 #include "facts/title_facts.h"
-#include "guest_call.h"
 
 #include <algorithm>
 #include <array>
@@ -14,7 +13,6 @@ namespace {
 using lucent::rotation::Vector3;
 
 constexpr const char *kOwner = "C-12 shooter trace";
-constexpr std::uint32_t kStackPointer = 29;
 constexpr std::uint32_t kFrom = 0x0;
 constexpr std::uint32_t kTo = 0x8;
 constexpr std::uint32_t kHit = 0x10;
@@ -53,23 +51,6 @@ std::optional<TraceHit> trace(Core &core,
 }
 
 } // namespace
-
-GuestCalls::GuestCalls(Core &core, std::uint32_t scratch) : core_(core) {
-  std::copy_n(core.r, 32, saved_);
-  core.r[kStackPointer] -= kScratch + ((scratch + 7u) & ~7u);
-}
-
-GuestCalls::~GuestCalls() {
-  std::copy_n(saved_, 32, core_.r);
-}
-
-std::uint32_t GuestCalls::scratch() const {
-  return core_.r[kStackPointer] + kScratch;
-}
-
-void GuestCalls::stackArgument(std::uint32_t index, std::uint32_t value) {
-  core_.mem_w32(core_.r[kStackPointer] + 4u * index, value);
-}
 
 std::optional<TraceHit> traceWorld(Core &core,
                                    const Vector3 &from,

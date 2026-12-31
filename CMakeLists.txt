@@ -77,7 +77,6 @@ if(C12_BUILD_RUNTIME)
     game/save/save_list.cpp
     game/save/stage_autosave.cpp
     game/shooter/guest_trace.cpp
-    game/shooter/look_input.cpp
     game/shooter/near_fade.cpp
     game/shooter/shooter_aim.cpp
     game/shooter/shooter_mode.cpp

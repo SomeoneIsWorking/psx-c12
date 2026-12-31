@@ -2,6 +2,7 @@
 #pragma once
 
 #include "camera/view_matrix.h"
+#include "shoulder/shoulder_rig.h"
 
 #include <lucent/rotation.h>
 
@@ -25,13 +26,13 @@ public:
 
   // Where the view turns about: his head.
   [[nodiscard]] const lucent::rotation::Vector3 &pivot() const {
-    return pivot_;
+    return rig_.pivot();
   }
   [[nodiscard]] const lucent::rotation::Vector3 &eye() const {
     return eye_;
   }
   [[nodiscard]] double eyeHeight() const {
-    return eyeHeight_;
+    return rig_.eyeHeight();
   }
   // 0 to 1: how far the closer view is in.
   [[nodiscard]] double aimShare() const {
@@ -40,18 +41,12 @@ public:
 
 private:
   void followHead(Core &core, std::uint32_t player);
-  [[nodiscard]] lucent::rotation::Vector3
-  standOff(Core &core, std::uint32_t player, const lucent::rotation::Matrix3 &axes);
 
-  lucent::rotation::Vector3 pivot_{};
+  psx::shoulder::ShoulderRig rig_;
   lucent::rotation::Vector3 eye_{};
   lucent::rotation::Vector3 shake_{};
-  double eyeHeight_ = 0.0;
   double aimShare_ = 0.0;
-  double side_ = 0.0; // the shoulder's distance from the head, and the eye's behind it, as the walls allow
-  double distance_ = 0.0;
   int arrival_ = 0; // ticks left of the way from the guest's camera
-  bool placed_ = false;
 };
 
 } // namespace c12

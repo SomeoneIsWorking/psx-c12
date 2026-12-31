@@ -89,3 +89,9 @@ It is one row on the Gameplay page, off by default; off is the present game. Dam
 hand changes the difficulty, so a light aim assist on the pad is judged at step 3.
 
 Decided 2026-12-29: Lock On is not offered while the mode is on.
+
+## Shared with Toy Story 2 (2026-12-31)
+
+The camera behind the shoulder and its walls, stick and mouse as one look, and the view's angles are psxport's
+`runtime/psx/shoulder/` now (psxport plan 0342), for Toy Story 2's mode uses them too. Framing, easing, shake, walking, aiming and the marks
+stay here. Seen in mission 3 on the shared code: looking with stick and mouse, walking, the closer aim, an attack.

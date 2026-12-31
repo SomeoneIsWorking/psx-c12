@@ -8,12 +8,12 @@
 #pragma once
 
 #include "camera/view_matrix.h"
-#include "shooter/look_input.h"
 #include "shooter/near_fade.h"
 #include "shooter/shooter_aim.h"
 #include "shooter/shooter_walk.h"
 #include "shooter/shoulder_camera.h"
 #include "shooter/visor_key.h"
+#include "shoulder/shoulder_look.h"
 
 #include <lucent/rotation.h>
 
@@ -85,7 +85,7 @@ private:
   NearFade nearFade_;
   ShooterAim aim_;
   ShooterWalk walk_;
-  LookInput look_;
+  psx::shoulder::ShoulderLook look_;
   VisorKey visorKey_;
   ViewAngles view_;
   std::uint32_t beamTarget_ = 0; // stands in for a target object while the beam starts
