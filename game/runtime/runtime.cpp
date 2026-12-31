@@ -19,9 +19,9 @@
 #include "runtime/controls.h"
 #include "runtime/pad_scan.h"
 #include "runtime/session.h"
-#include "shooter/target_marks.h"
 #include "save/save_list.h"
 #include "save/stage_autosave.h"
+#include "shooter/target_marks.h"
 #include "title/enhancements.h"
 
 #include "c12_menu_skin.h"
@@ -47,7 +47,6 @@ Runtime::Runtime()
              {.lastPositionAddress = kCdLastPositionAddress, .lastModeAddress = kCdLastModeAddress},
              kCdReadyCallbackSlotAddress,
              {.status = kCdReadyStatus}) {
-  applyPictureDefaults();
 }
 
 void Runtime::registerOverrides(Game &game) {

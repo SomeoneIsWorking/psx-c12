@@ -3,8 +3,6 @@
 #include "enhancement_gate.h"
 #include "title/game_options.h"
 
-#include <lucent/log.h>
-
 #include <array>
 #include <vector>
 
@@ -80,14 +78,6 @@ bool clearVisorOn() {
 psx::game::DrawDistance currentDrawDistance() {
   return psx::game::DrawDistance(kViewDistancePercent.at(
       static_cast<std::size_t>(kViewDistanceRange.clamp(psx::config::enh_int(cvViewDistance)))));
-}
-
-void applyPictureDefaults() {
-  // Affine texturing bends the long ground quads (issue 0016).
-  lucent::cvar::VarBase *const perspective = lucent::cvar::find("perspective");
-  if (perspective == nullptr || !perspective->apply("true", psx::config::Layer::Default)) {
-    lucent::error("c12", "the perspective setting did not take its default");
-  }
 }
 
 std::span<const psx::game::TitleIntSetting> titleIntSettings() {

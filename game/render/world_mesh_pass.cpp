@@ -669,7 +669,7 @@ std::uint16_t WorldMeshPass::buildSubdivisionVertex(std::uint32_t index, std::ui
   // The guest slides a new corner out of its edge's screen midpoint, where the console's flat texturing had that texel,
   // so a split does not show. With perspective texturing the texel is at the projection already: anywhere else the wall
   // bends at the split and swims while the camera nears it (issue 0031).
-  const bool flatTexture = core_.game->mods.perspective == 0 || projected.place().z <= 0.0f;
+  const bool flatTexture = core_.game->mods.steady3d == 0 || projected.place().z <= 0.0f;
   const bool refine =
       flatTexture && area_ < static_cast<std::int32_t>(kRefineAreaLimit) && (fine_ == 0 || index >= storedVertices_);
   if (refine) {
