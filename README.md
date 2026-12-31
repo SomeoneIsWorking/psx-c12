@@ -21,6 +21,8 @@ Play *C-12: Final Resistance* on your PC, from your own PlayStation disc.
 - **Clear visor.** An option gives a clear view through it.
 - **Speed up.** The game runs two, three or four times as fast while a key is held.
 - **Touch controls** with buttons made for the game, shown at the first touch.
+- **Steady 3D.** Textures stay straight and edges still; one switch in the menu brings the console's look back.
+- **Updates itself.** The menu says when a newer version is out, and installs it when you ask. On Windows and Linux.
 
 ## What you need
 
@@ -85,15 +87,17 @@ first and can be added under Options, Controls, Move Touch Buttons.
 
 ## Known problems
 
-In v0.4.0, the current release:
+In v0.4.1, the current release:
 
 - Nobody has confirmed a full playthrough of this version yet, so something later in the game may still break.
 - On the walkway the picture shakes by about a pixel; the original does it too.
 - The frame rate can drop near the keycard console.
 - The macOS version starts on an Apple silicon Mac, but has not been played there.
 
-Press B in the game to save a report of what went wrong, or [open an
-issue](https://github.com/SomeoneIsWorking/psx-c12/issues).
+Something wrong? Press B in the game, or choose Report a problem in the menu. Write what is wrong and press Save. Then open the folder it
+shows and attach `bug-report.zip` to a [new issue](https://github.com/SomeoneIsWorking/psx-c12/issues/new). After a crash, the port
+packs such a report by itself at the next start, in the same `bug-reports` folder. Nothing is sent on its own. The zip holds
+pictures of the game, the buttons pressed since the start and the memory card, and no copy of the game.
 
 ## Thanks
 
@@ -103,6 +107,10 @@ To the players who report problems through RecompLauncher: the new keyboard and 
 
 The port is C++ on [psxport](https://github.com/SomeoneIsWorking/psxport). [docs/development.md](docs/development.md)
 says how to build it, how it works and where everything is.
+
+## Credits
+
+Button pictures by Kenney (www.kenney.nl). Button Icons and Controls by Zacksly (CC BY 3.0, https://zacksly.itch.io), made into a font.
 
 ## Legal
 
