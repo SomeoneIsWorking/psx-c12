@@ -18,6 +18,9 @@ Play *C-12: Final Resistance* on your PC, from your own PlayStation disc.
 - **Quick save and quick load** at any moment, with F5 and F9.
 - **Autosave and Continue.** Where the original stops between chapters to ask about saving, the game saves by itself.
   It also saves when you walk up to a save point. The title menu starts with Continue.
+- **Clear visor.** An option gives a clear view through it.
+- **Speed up.** The game runs two, three or four times as fast while a key is held.
+- **Touch controls** with buttons made for the game, shown at the first touch.
 
 ## What you need
 
